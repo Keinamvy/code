@@ -131,17 +131,8 @@
   "app.action-bar.view-logs": {
     "message": "查看日志"
   },
-  "app.ads-consent.accept": {
-    "message": "全部接受"
-  },
-  "app.ads-consent.body": {
-    "message": "​广告维持着 Modrinth 的持续运营，并为创作者收益提供资金支持。我们的合作伙伴可能会在应用中存储或读取 Cookie，以提供个性化广告并评估广告效果。"
-  },
   "app.ads-consent.manage": {
     "message": "管理偏好设置"
-  },
-  "app.ads-consent.reject": {
-    "message": "全部拒绝"
   },
   "app.ads-consent.title": {
     "message": "您的隐私以及广告如何支持 Modrinth"
@@ -1567,9 +1558,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "Modrinth账户"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
   },
   "app.nav.remove-account": {
     "message": "移除账户"

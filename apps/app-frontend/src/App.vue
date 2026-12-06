@@ -10,7 +10,6 @@ import {
 	PlayIcon,
 	PlusIcon,
 	RefreshCwIcon,
-	ServerStackIcon,
 	SettingsIcon,
 	ShirtIcon,
 	SpinnerIcon,
@@ -69,8 +68,11 @@ import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
+import { useMaterialYou } from '@/app/runtime/use-material-you'
 import { useRouteLoading } from '@/app/runtime/use-route-loading'
 import { useSharedInstanceLockSync } from '@/app/runtime/use-shared-instance-lock-sync'
+import AppBackdrop from '@/app/shell/backdrop/app-backdrop.vue'
+import { resolveBackdropImageSrc } from '@/app/shell/backdrop/resolve-backdrop-src'
 import AppSidebar from '@/app/shell/sidebar/index.vue'
 import AppTitleBar from '@/app/shell/title-bar/index.vue'
 import { trackExternalFileDownload } from '@/components/ui/download-manager/external-file-downloads'
@@ -113,14 +115,6 @@ import AppSettingsModal from '@/features/settings/app-settings-modal/index.vue'
 import { provideSettingsActions } from '@/features/settings/settings-actions'
 import NewUpdateModal from '@/features/updates/new-update-modal/index.vue'
 import { getAccountAppearance, rememberAccountAppearance } from '@/helpers/account-appearance.ts'
-import {
-	hide_ads_window,
-	init_ads_window,
-	perform_ads_consent_action,
-	release_ads_window_hold,
-	should_show_ads_consent_popup,
-	take_ads_window_hold,
-} from '@/helpers/ads.js'
 import { check_reachable } from '@/helpers/auth.js'
 import { get_user, get_user_many, get_version } from '@/helpers/cache.js'
 import { gameSettingsQueryOptions } from '@/helpers/game-options'
@@ -143,6 +137,7 @@ import { mergeUrlQuery, parseModrinthLink } from '@/helpers/project-links.ts'
 import {
 	appSettingsKeys,
 	appSettingsQueryOptions,
+	DEFAULT_APPEARANCE_SETTINGS,
 	get as getSettings,
 	set as setSettings,
 } from '@/helpers/settings.ts'
@@ -207,6 +202,23 @@ import { AppPopupNotificationManager } from './providers/app-popup-notifications
 debugStartup('App setup entered')
 const appSettings = useAppSettings()
 const appTheme = useTheme()
+useMaterialYou({
+	seedColor: () =>
+		appSettings.appearance.dynamic_color_mode === 'custom'
+			? appSettings.appearance.custom_accent_color
+			: null,
+	seedImageUrl: () =>
+		appTheme.active !== 'retro' && appSettings.appearance.dynamic_color_mode === 'auto'
+			? resolveBackdropImageSrc(appSettings.appearance.background_image_path)
+			: null,
+	glassBlurPx: () => appSettings.appearance.background_blur,
+	glassOpacity: () => appSettings.appearance.glass_opacity,
+	bgScrimOpacity: () => appSettings.appearance.background_dim,
+})
+
+function syncAppearanceSettings(nextAppearance) {
+	Object.assign(appSettings.appearance, DEFAULT_APPEARANCE_SETTINGS, nextAppearance ?? {})
+}
 const quickInstances = useQuickInstanceLimit()
 const router = useRouter()
 const route = useRoute()
@@ -214,24 +226,6 @@ const { channel: appEventChannel, events: appEvents } = setupAppEventsProvider()
 useInstanceMetadataRefresh(appEvents)
 const breadcrumbManager = createBreadcrumbManager()
 provideBreadcrumbManager(breadcrumbManager)
-let fullscreenAdsWindowHold = false
-
-async function handleFullscreenChange() {
-	const fullscreen = document.fullscreenElement !== null
-	if (fullscreen === fullscreenAdsWindowHold) return
-
-	fullscreenAdsWindowHold = fullscreen
-	try {
-		if (fullscreen) {
-			await take_ads_window_hold()
-		} else {
-			await release_ads_window_hold()
-		}
-	} catch (error) {
-		fullscreenAdsWindowHold = !fullscreen
-		handleError(error)
-	}
-}
 
 const APP_LEFT_NAV_WIDTH = '4rem'
 const APP_SIDEBAR_WIDTH = 300
@@ -298,8 +292,6 @@ useAppEvent(
 const popupNotificationManager = new AppPopupNotificationManager()
 providePopupNotificationManager(popupNotificationManager)
 const { addPopupNotification } = popupNotificationManager
-let adsConsentPopupId = null
-useAppEvent('ads_consent_required', handleAdsConsentRequired, appEvents)
 
 const tauriApiClient = createAppClient()
 provideModrinthClient(tauriApiClient)
@@ -339,10 +331,8 @@ const hasPlus = computed(
 		(hasMidasBadge(credentials.value.user) ||
 			hasActivePride26Midas(authenticatedModrinthUser.value?.campaigns?.pride_26)),
 )
-const showAd = computed(
-	() => sidebarVisible.value && !hasPlus.value && credentials.value !== undefined,
-)
-const adConsentAvailable = computed(() => credentials.value !== undefined && !hasPlus.value)
+const showAd = computed(() => false)
+const adConsentAvailable = computed(() => false)
 providePageContext({
 	hierarchicalSidebarAvailable: ref(true),
 	showAds: showAd,
@@ -361,8 +351,6 @@ providePageContext({
 })
 provideModalBehavior({
 	noblur: computed(() => !appTheme.advancedRendering),
-	onShow: () => take_ads_window_hold(),
-	onHide: () => release_ads_window_hold(),
 })
 
 const creationIconEditorModal = ref(null)
@@ -443,7 +431,27 @@ window.addEventListener('online', () => {
 const os = ref('')
 const isDevEnvironment = ref(false)
 
+const queryClient = useQueryClient()
 const stateInitialized = ref(false)
+const appSettingsQuery = useQuery(
+	computed(() => ({
+		...appSettingsQueryOptions(),
+		enabled: stateInitialized.value,
+	})),
+)
+watch(
+	() => appSettingsQuery.data.value?.appearance,
+	(nextAppearance) => {
+		if (
+			nextAppearance &&
+			!appSettings.hasPendingAppearanceEdit &&
+			queryClient.isMutating({ mutationKey: appSettingsKeys.update }) === 0
+		) {
+			syncAppearanceSettings(nextAppearance)
+		}
+	},
+	{ deep: true },
+)
 const globalSyncedOptionsQuery = useQuery({
 	...globalSyncedOptionsQueryOptions(),
 	enabled: computed(() => stateInitialized.value),
@@ -451,7 +459,6 @@ const globalSyncedOptionsQuery = useQuery({
 useQueries({
 	queries: computed(() =>
 		[
-			appSettingsQueryOptions(),
 			instanceListQueryOptions(),
 			maxMemoryQueryOptions(),
 			gameSettingsQueryOptions(),
@@ -516,16 +523,10 @@ onMounted(async () => {
 	}
 
 	await useCheckDisableMouseover()
-	try {
-		handleAdsConsentRequired(await should_show_ads_consent_popup())
-	} catch (error) {
-		handleError(error)
-	}
 
 	document.querySelector('body').addEventListener('click', handleClick)
 	document.querySelector('body').addEventListener('auxclick', handleAuxClick)
 	document.querySelector('body').addEventListener('contextmenu', handleContextMenu)
-	document.addEventListener('fullscreenchange', handleFullscreenChange)
 
 	checkUpdates()
 })
@@ -534,14 +535,9 @@ onUnmounted(async () => {
 	document.querySelector('body').removeEventListener('click', handleClick)
 	document.querySelector('body').removeEventListener('auxclick', handleAuxClick)
 	document.querySelector('body').removeEventListener('contextmenu', handleContextMenu)
-	document.removeEventListener('fullscreenchange', handleFullscreenChange)
 	unlistenEditMenu?.()
 	clearDelayedUpdatePopup()
 
-	if (fullscreenAdsWindowHold) {
-		fullscreenAdsWindowHold = false
-		await release_ads_window_hold().catch(handleError)
-	}
 	await unlistenUpdateDownload?.()
 })
 
@@ -571,34 +567,9 @@ const messages = defineMessages({
 		defaultMessage:
 			'Minecraft authentication servers may be down right now. Check your internet connection and try again later.',
 	},
-	adsConsentTitle: {
-		id: 'app.ads-consent.title',
-		defaultMessage: 'Your privacy and how ads support Modrinth',
-	},
-	adsConsentBody: {
-		id: 'app.ads-consent.body',
-		defaultMessage:
-			'Ads make Modrinth possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance.',
-	},
-	adsConsentManage: {
-		id: 'app.ads-consent.manage',
-		defaultMessage: 'Manage preferences',
-	},
-	adsConsentReject: {
-		id: 'app.ads-consent.reject',
-		defaultMessage: 'Reject all',
-	},
-	adsConsentAccept: {
-		id: 'app.ads-consent.accept',
-		defaultMessage: 'Accept all',
-	},
 	home: {
 		id: 'app.nav.home',
 		defaultMessage: 'Home',
-	},
-	modrinthHosting: {
-		id: 'app.nav.modrinth-hosting',
-		defaultMessage: 'Modrinth Hosting',
 	},
 	screenshots: {
 		id: 'app.nav.screenshots',
@@ -650,55 +621,6 @@ const messages = defineMessages({
 	},
 })
 
-function handleAdsConsentRequired(required) {
-	if (!required) {
-		if (adsConsentPopupId !== null) {
-			popupNotificationManager.removeNotification(adsConsentPopupId)
-			adsConsentPopupId = null
-		}
-		return
-	}
-
-	if (
-		adsConsentPopupId !== null &&
-		popupNotificationManager.getNotifications().some((item) => item.id === adsConsentPopupId)
-	) {
-		return
-	}
-
-	const notification = addPopupNotification({
-		contentType: 'standard',
-		title: formatMessage(messages.adsConsentTitle),
-		text: formatMessage(messages.adsConsentBody),
-		type: 'info',
-		hideIcon: true,
-		autoCloseMs: null,
-		dismissible: false,
-		buttons: [
-			{
-				label: formatMessage(messages.adsConsentManage),
-				action: () => perform_ads_consent_action('manage').catch(handleError),
-				color: 'standard',
-				keepOpen: true,
-			},
-			{
-				label: formatMessage(messages.adsConsentReject),
-				action: () => perform_ads_consent_action('reject').catch(handleError),
-				color: 'brand',
-				keepOpen: true,
-			},
-			{
-				label: formatMessage(messages.adsConsentAccept),
-				action: () => perform_ads_consent_action('accept').catch(handleError),
-				color: 'brand',
-				keepOpen: true,
-			},
-		],
-	})
-
-	adsConsentPopupId = notification.id
-}
-
 async function setupApp() {
 	tags.initialize()
 	await traceStartupStep('Initialize onboarding checklist', () => onboardingChecklist.initialize())
@@ -733,8 +655,11 @@ async function setupApp() {
 		friends_pending_collapsed,
 		developer_mode,
 		feature_flags,
+		appearance,
 		pending_update_toast_for_version,
 	} = await traceStartupStep('Read startup settings', getSettings)
+
+	syncAppearanceSettings(appearance)
 
 	// Initialize locale from saved settings
 	if (locale) {
@@ -860,8 +785,6 @@ const handleClose = async () => {
 	await saveWindowState(StateFlags.ALL)
 	await getCurrentWindow().close()
 }
-
-const queryClient = useQueryClient()
 
 watch(
 	() => stateInitialized.value && credentials.value?.session,
@@ -1377,24 +1300,6 @@ async function fetchIntercomToken() {
 	}
 	return await response.json()
 }
-
-watch(
-	[stateInitialized, showAd, adConsentAvailable],
-	async ([ready, showAds, canManageConsent]) => {
-		if (!ready) return
-
-		if (showAds) {
-			await init_ads_window(true)
-			return
-		}
-
-		await hide_ads_window(true)
-		if (canManageConsent) {
-			await init_ads_window()
-		}
-	},
-	{ immediate: true },
-)
 
 onMounted(() => {
 	invoke('show_window')
@@ -1975,6 +1880,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 	<SplashScreen v-if="!stateFailed" ref="splashScreen" data-tauri-drag-region />
 	<div id="teleports"></div>
 	<AccountSwitchOverlay :show="isSwitchingAccount" />
+	<AppBackdrop v-if="stateInitialized" />
 	<div
 		v-if="stateInitialized"
 		class="app-grid-layout relative"
@@ -1984,7 +1890,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 			<div
 				v-if="restarting"
 				data-tauri-drag-region
-				class="inset-0 fixed bg-black/80 backdrop-blur z-[200] flex items-center justify-center"
+				class="app-restarting-overlay inset-0 fixed bg-black/80 backdrop-blur z-[200] flex items-center justify-center"
 			>
 				<span
 					data-tauri-drag-region
@@ -2030,6 +1936,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		<SharedInstanceModals ref="sharedInstanceModals" />
 		<div
 			class="app-grid-navbar bg-bg-raised flex flex-col p-[0.5rem] pt-0 gap-[0.25rem] w-[--left-bar-width]"
+			:class="{ 'm3-glass-chrome': appTheme.active !== 'retro' }"
 		>
 			<NavButton
 				v-tooltip.right="formatMessage(messages.home)"
@@ -2065,18 +1972,6 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				to="/screenshots"
 			>
 				<ImageIcon />
-			</NavButton>
-			<NavButton
-				v-tooltip.right="formatMessage(messages.modrinthHosting)"
-				to="/hosting/manage"
-				:is-primary="(r) => r.path === '/hosting/manage' || r.path === '/hosting/manage/'"
-				:is-subpage="
-					(r) =>
-						(r.path.startsWith('/hosting/manage/') && r.path !== '/hosting/manage/') ||
-						((r.path.startsWith('/browse') || r.path.startsWith('/project')) && r.query.sid)
-				"
-			>
-				<ServerStackIcon />
 			</NavButton>
 			<suspense>
 				<QuickInstanceSwitcher>
@@ -2447,13 +2342,79 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		opacity: 0;
 	}
 }
+
+html.app-frosted:not(.retro-mode) .app-grid-layout {
+	background-color: transparent;
+}
+
+html.app-frosted:not(.retro-mode) .app-grid-navbar {
+	border-width: 0 1px 0 0;
+	border-style: solid;
+	border-color: var(--glass-border);
+	padding-top: 0.5rem;
+}
+
+html.app-frosted:not(.retro-mode) .app-contents {
+	background-color: transparent;
+	border-top-left-radius: 0;
+
+	&::before {
+		display: none;
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -20;
+		pointer-events: none;
+		background-color: color-mix(in srgb, var(--md-sys-color-surface) 28%, transparent);
+	}
+
+	&.sidebar-enabled::after {
+		right: var(--right-bar-width);
+	}
+}
+
+html.app-frosted:not(.retro-mode) .loading-indicator-container,
+html.app-frosted:not(.retro-mode) #background-teleport-target {
+	border-top-left-radius: 0;
+}
+
+html.app-frosted:not(.retro-mode) .app-restarting-overlay {
+	background-color: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
+	backdrop-filter: blur(var(--glass-blur));
+	-webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .app-contents::after {
+	background-color: var(--md-sys-color-surface);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .app-restarting-overlay {
+	background-color: var(--md-sys-color-surface);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .app-contents::after {
+		background-color: var(--md-sys-color-surface);
+	}
+
+	html.app-frosted:not(.retro-mode) .app-restarting-overlay {
+		background-color: var(--md-sys-color-surface);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
 </style>
 <style>
 .os-theme-dark,
 .os-theme-light {
 	--os-handle-bg: var(--color-scrollbar) !important;
-	--os-handle-bg-hover: var(--color-scrollbar) !important;
-	--os-handle-bg-active: var(--color-scrollbar) !important;
+	--os-handle-bg-hover: var(--color-scrollbar-hover, var(--color-scrollbar)) !important;
+	--os-handle-bg-active: var(--color-scrollbar-hover, var(--color-scrollbar)) !important;
 }
 
 .windows {

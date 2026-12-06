@@ -131,17 +131,8 @@
   "app.action-bar.view-logs": {
     "message": "Переглянути журнали"
   },
-  "app.ads-consent.accept": {
-    "message": "Прийняти всі"
-  },
-  "app.ads-consent.body": {
-    "message": "Реклама підтримує існування Modrinth і фінансує виплати творцям. Наші партнери можуть зберігати й отримувати доступ до cookie в застосунку, щоб персоналізувати рекламу та збирати метрики."
-  },
   "app.ads-consent.manage": {
     "message": "Налаштувати"
-  },
-  "app.ads-consent.reject": {
-    "message": "Відхилити всі"
   },
   "app.ads-consent.title": {
     "message": "Ваша приватність і як реклама підтримує Modrinth"
@@ -1558,9 +1549,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "Обліковий запис Modrinth"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
   },
   "app.nav.remove-account": {
     "message": "Вилучити обліковий запис"

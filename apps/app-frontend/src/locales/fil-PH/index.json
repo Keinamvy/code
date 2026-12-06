@@ -128,17 +128,8 @@
   "app.action-bar.view-logs": {
     "message": "Tignan ang logs"
   },
-  "app.ads-consent.accept": {
-    "message": "Tanggapin lahat"
-  },
-  "app.ads-consent.body": {
-    "message": "Ginagawang posible ng mga advertisement ang Modrinth at pinopondohan nito ang mga bayad sa mga creator. Maaaring mag-imbak o mag-access ng cookies ang aming mga partner sa app upang i-personalize ang mga advertisement at sukatin ang pagsasagawa."
-  },
   "app.ads-consent.manage": {
     "message": "Pamahalaan ang mga kagustuhan"
-  },
-  "app.ads-consent.reject": {
-    "message": "Tanggihan lahat"
   },
   "app.ads-consent.title": {
     "message": "Iyong pagkapribado at kung paano sinusuportahan ng mga ad ang Modrinth\n"

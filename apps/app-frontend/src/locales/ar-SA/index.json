@@ -128,17 +128,8 @@
   "app.action-bar.view-logs": {
     "message": "عرض السجلات"
   },
-  "app.ads-consent.accept": {
-    "message": "قبول الكل"
-  },
-  "app.ads-consent.body": {
-    "message": "تُتيح الإعلانات استمرارية Modrinth وتُمول مدفوعات المنشئين. قد يقوم شركاؤنا بتخزين أو الوصول إلى ملفات تعريف الارتباط (cookies) في التطبيق لتخصيص الإعلانات وقياس الأداء."
-  },
   "app.ads-consent.manage": {
     "message": "إدارة التفضيلات"
-  },
-  "app.ads-consent.reject": {
-    "message": "رفض الكل"
   },
   "app.ads-consent.title": {
     "message": "خصوصيتك وكيف تساهم الإعلانات في دعم Modrinth"
@@ -1354,9 +1345,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "حساب Modrinth"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "استضافة Modrinth"
   },
   "app.nav.remove-account": {
     "message": "إزالة الحساب"

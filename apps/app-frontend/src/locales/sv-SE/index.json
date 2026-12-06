@@ -131,17 +131,8 @@
   "app.action-bar.view-logs": {
     "message": "Visa loggar"
   },
-  "app.ads-consent.accept": {
-    "message": "Godkänn alla"
-  },
-  "app.ads-consent.body": {
-    "message": "Annonser gör Modrinth möjligt och finansierar utbetalningar till skapare. Våra partner kan lagra eller komma åt kakor i appen för att rikta annonser och mäta statistik."
-  },
   "app.ads-consent.manage": {
     "message": "Hantera inställningar"
-  },
-  "app.ads-consent.reject": {
-    "message": "Avvisa alla"
   },
   "app.ads-consent.title": {
     "message": "Din integritet och hur annonser stödjer Modrinth"
@@ -1516,9 +1507,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "Modrinth-konto"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
   },
   "app.nav.remove-account": {
     "message": "Ta bort konto"

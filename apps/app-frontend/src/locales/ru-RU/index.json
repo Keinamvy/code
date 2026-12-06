@@ -131,17 +131,8 @@
   "app.action-bar.view-logs": {
     "message": "Посмотреть журнал"
   },
-  "app.ads-consent.accept": {
-    "message": "Принять всё"
-  },
-  "app.ads-consent.body": {
-    "message": "Реклама обеспечивает работу Modrinth и выплаты авторам. Для персонализации и анализа рекламы наши партнёры могут использовать куки."
-  },
   "app.ads-consent.manage": {
     "message": "Настроить"
-  },
-  "app.ads-consent.reject": {
-    "message": "Отклонить всё"
   },
   "app.ads-consent.title": {
     "message": "Конфиденциальность и реклама на Modrinth"
@@ -1555,9 +1546,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "Аккаунт Modrinth"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
   },
   "app.nav.remove-account": {
     "message": "Удалить аккаунт"

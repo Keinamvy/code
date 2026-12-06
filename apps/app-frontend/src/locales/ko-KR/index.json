@@ -128,17 +128,8 @@
   "app.action-bar.view-logs": {
     "message": "로그 보기"
   },
-  "app.ads-consent.accept": {
-    "message": "모두 수락"
-  },
-  "app.ads-consent.body": {
-    "message": "광고는 Modrinth가 운영될 수 있도록 하며, 크리에이터에게 지급되는 보상을 지원합니다. 저희의 파트너는 개인에 맞는 광고를 제공하고 성과를 측정하기 위해 쿠키를 저장하거나 접근할 수 있습니다."
-  },
   "app.ads-consent.manage": {
     "message": "환경설정 관리"
-  },
-  "app.ads-consent.reject": {
-    "message": "모두 거절"
   },
   "app.ads-consent.title": {
     "message": "개인정보 및 광고가 Modrinth를 지원하는 방식"
@@ -1558,9 +1549,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "Modrinth 계정"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
   },
   "app.nav.remove-account": {
     "message": "계정 제거"

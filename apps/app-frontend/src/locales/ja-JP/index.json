@@ -131,17 +131,8 @@
   "app.action-bar.view-logs": {
     "message": "ログを表示"
   },
-  "app.ads-consent.accept": {
-    "message": "すべて受け入れる"
-  },
-  "app.ads-consent.body": {
-    "message": "Modrinthは広告収益によって運営され、クリエイターへの報酬もその収益から支払われています。当社のパートナーは、広告のパーソナライズや効果測定のために、アプリ内でCookieを保存・利用する場合があります。"
-  },
   "app.ads-consent.manage": {
     "message": "設定の管理"
-  },
-  "app.ads-consent.reject": {
-    "message": "すべて拒否する"
   },
   "app.ads-consent.title": {
     "message": "プライバシーと広告がModrinthを支える仕組み"
@@ -1567,9 +1558,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "Modrinthアカウント"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
   },
   "app.nav.remove-account": {
     "message": "アカウントを削除"

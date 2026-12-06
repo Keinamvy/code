@@ -131,17 +131,8 @@
   "app.action-bar.view-logs": {
     "message": "查看紀錄"
   },
-  "app.ads-consent.accept": {
-    "message": "全部接受"
-  },
-  "app.ads-consent.body": {
-    "message": "廣告使 Modrinth 得以營運，並為創作者提供收益。我們的合作夥伴可能會在應用程式中儲存或存取 Cookie，以實現個人化廣告並衡量廣告成效。"
-  },
   "app.ads-consent.manage": {
     "message": "管理偏好設定"
-  },
-  "app.ads-consent.reject": {
-    "message": "全部拒絕"
   },
   "app.ads-consent.title": {
     "message": "關於你的隱私，以及廣告如何幫助 Modrinth"
@@ -1555,9 +1546,6 @@
   },
   "app.nav.modrinth-account": {
     "message": "Modrinth 帳號"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
   },
   "app.nav.remove-account": {
     "message": "移除帳號"
