@@ -15,7 +15,7 @@
 					v-for="(project, index) in visibleProjects"
 					:key="project.id"
 					v-tooltip="project.name"
-					class="absolute top-0 flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border-[1.5px] border-solid border-surface-3 bg-surface-4"
+					class="m3-selected-project-chip absolute top-0 flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border-[1.5px] border-solid border-surface-3 bg-surface-4"
 					:style="{ left: `${index * iconStackOffset}px`, zIndex: visibleProjects.length - index }"
 				>
 					<Avatar
@@ -29,17 +29,19 @@
 				</div>
 				<div
 					v-if="overflowCount > 0"
-					class="absolute top-0 flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-solid border-surface-3 bg-surface-4 text-xs font-bold text-contrast"
+					class="m3-selected-project-overflow absolute top-0 flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-solid border-surface-3 bg-surface-4 text-xs font-bold text-contrast"
 					:style="{ left: `${visibleProjects.length * iconStackOffset}px`, zIndex: 0 }"
 				>
 					+{{ overflowCount }}
 				</div>
 			</div>
 
-			<span class="px-3 py-2 text-base font-semibold text-contrast tabular-nums">
+			<span
+				class="m3-floating-bar-count px-3 py-2 text-base font-semibold text-contrast tabular-nums"
+			>
 				{{ selectedCountText }}
 			</span>
-			<div class="mx-0.5 h-6 w-px bg-surface-5" />
+			<div class="m3-floating-bar-divider mx-0.5 h-6 w-px bg-surface-5" />
 			<Button
 				type="quiet"
 				native-type="button"
@@ -136,5 +138,30 @@ function installSelected() {
 <style scoped>
 :deep(.selected-project-avatar) {
 	background-color: var(--color-button-bg);
+}
+
+html.app-frosted:not(.retro-mode) .m3-selected-project-chip {
+	border-color: var(--glass-border);
+	background-color: var(--md-sys-color-surface-container-high);
+	border-radius: var(--md-sys-shape-corner-small, 0.5rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-selected-project-overflow {
+	border-color: var(--glass-border);
+	background-color: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+	border-radius: var(--md-sys-shape-corner-small, 0.5rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-floating-bar-count {
+	margin-inline: 0.375rem 0.25rem;
+	padding: 0.375rem 0.875rem;
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	background-color: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .m3-floating-bar-divider {
+	background-color: var(--glass-border);
 }
 </style>

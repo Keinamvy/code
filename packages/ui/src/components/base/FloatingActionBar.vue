@@ -235,7 +235,7 @@ defineOptions({
 					ref="toolbarEl"
 					role="toolbar"
 					:aria-label="ariaLabel"
-					class="relative overflow-clip flex items-center gap-1.5 rounded-[20px] bg-surface-3 border border-surface-5 border-solid px-3 py-2.5 shadow-[0px_1px_3px_0px_rgba(0,0,0,0.3),0px_6px_10px_0px_rgba(0,0,0,0.15)]"
+					class="floating-action-bar-surface m3-glass-chrome relative overflow-clip flex items-center gap-1.5 rounded-[20px] bg-surface-3 border border-surface-5 border-solid px-3 py-2.5 shadow-[0px_1px_3px_0px_rgba(0,0,0,0.3),0px_6px_10px_0px_rgba(0,0,0,0.15)]"
 					:class="[
 						{
 							'bar-compact': compact,
@@ -319,6 +319,54 @@ defineOptions({
 @media (prefers-reduced-motion: reduce) {
 	.floating-action-bar-attention {
 		animation: none;
+	}
+
+	.floating-action-bar,
+	.floating-action-bar-enter-active,
+	.floating-action-bar-leave-active {
+		transition: none !important;
+	}
+
+	.floating-action-bar-enter-from,
+	.floating-action-bar-leave-to {
+		transform: none;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .floating-action-bar-surface {
+	background: var(--glass-surface-chrome);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .floating-action-bar-enter-active {
+	transition:
+		transform var(--md-sys-motion-duration-medium, 320ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)),
+		opacity var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html.app-frosted:not(.retro-mode) .floating-action-bar-leave-active {
+	transition:
+		transform var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		opacity 160ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .floating-action-bar-surface {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .floating-action-bar-surface {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
 	}
 }
 </style>

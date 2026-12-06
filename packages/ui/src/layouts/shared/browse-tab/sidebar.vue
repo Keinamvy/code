@@ -156,19 +156,19 @@ function getFilterOpenByDefault(filterId: string): boolean {
 		@dismiss="onPhotosensitivityWarningDismiss"
 	/>
 
-	<div v-if="ctx.filtersMenuOpen?.value" class="fixed inset-0 z-40 bg-bg" />
+	<div v-if="ctx.filtersMenuOpen?.value" class="m3-browse-drawer-scrim fixed inset-0 z-40 bg-bg" />
 
 	<div
 		class="flex flex-col"
 		:class="{
 			'gap-3': !isApp,
-			'fixed inset-0 z-50 m-4 mb-0 overflow-auto rounded-t-3xl bg-bg-raised':
+			'm3-browse-drawer fixed inset-0 z-50 m-4 mb-0 overflow-auto rounded-t-3xl bg-bg-raised':
 				ctx.filtersMenuOpen?.value,
 		}"
 	>
 		<div
 			v-if="ctx.filtersMenuOpen?.value"
-			class="sticky top-0 z-10 mx-1 flex items-center justify-between gap-3 border-0 border-b-[1px] border-solid border-divider bg-bg-raised px-6 py-4"
+			class="m3-browse-drawer-header sticky top-0 z-10 mx-1 flex items-center justify-between gap-3 border-0 border-b-[1px] border-solid border-divider bg-bg-raised px-6 py-4"
 		>
 			<h3 class="m-0 text-lg text-contrast">{{ formatMessage(commonMessages.filtersLabel) }}</h3>
 			<IconButton label="Close" @click="closeFiltersMenu">
@@ -327,3 +327,37 @@ function getFilterOpenByDefault(filterId: string): boolean {
 		</template>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-browse-drawer-scrim {
+	background-color: var(--md-sys-color-scrim);
+	opacity: 0.55;
+}
+
+html.app-frosted:not(.retro-mode) .m3-browse-drawer {
+	background-color: var(--md-sys-color-surface-container-low);
+	border: 1px solid var(--glass-border);
+	border-bottom: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-browse-drawer-header {
+	background-color: var(--glass-surface-elevated);
+	border-bottom-color: var(--glass-border);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-browse-drawer-header {
+	background-color: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-browse-drawer-header {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

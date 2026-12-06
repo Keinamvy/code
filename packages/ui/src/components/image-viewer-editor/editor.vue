@@ -465,7 +465,7 @@ defineExpose({ markSaved })
 	</template>
 	<div
 		v-else
-		class="absolute bottom-6 left-1/2 z-10 flex max-w-[calc(100%_-_3rem)] -translate-x-1/2 items-center gap-2 rounded-[20px] border border-solid border-white/10 bg-surface-3 p-2 shadow-[0_1rem_3rem_rgb(0_0_0_/_32%)]"
+		class="editor-toolbar absolute bottom-6 left-1/2 z-10 flex max-w-[calc(100%_-_3rem)] -translate-x-1/2 items-center gap-2 rounded-[20px] border border-solid border-white/10 bg-surface-3 p-2 shadow-[0_1rem_3rem_rgb(0_0_0_/_32%)]"
 		@click.stop
 	>
 		<div v-if="count > 1" class="flex items-center gap-2">
@@ -483,7 +483,7 @@ defineExpose({ markSaved })
 				<RightArrowIcon aria-hidden="true" />
 			</IconButton>
 		</div>
-		<div v-if="count > 1" class="h-6 w-px bg-white/10" />
+		<div v-if="count > 1" class="editor-toolbar-divider h-6 w-px bg-white/10" />
 		<div class="flex items-center gap-2">
 			<IconButton
 				v-tooltip="formatMessage(messages.zoomOut)"
@@ -512,7 +512,7 @@ defineExpose({ markSaved })
 				<ZoomInIcon aria-hidden="true" />
 			</IconButton>
 		</div>
-		<div class="h-6 w-px bg-white/10" />
+		<div class="editor-toolbar-divider h-6 w-px bg-white/10" />
 		<IconButton
 			v-if="canEdit"
 			v-tooltip="formatMessage(messages.edit)"
@@ -525,7 +525,7 @@ defineExpose({ markSaved })
 		<div class="flex items-center gap-2">
 			<slot name="actions" :metadata="imageMetadata" />
 		</div>
-		<div class="h-6 w-px bg-white/10" />
+		<div class="editor-toolbar-divider h-6 w-px bg-white/10" />
 		<IconButton :label="formatMessage(messages.close)" type="quiet" @click="emit('close')">
 			<XIcon aria-hidden="true" />
 		</IconButton>
@@ -577,5 +577,40 @@ defineExpose({ markSaved })
 
 .editor-viewport.is-panning :deep(.upper-canvas) {
 	cursor: grabbing !important;
+}
+
+html.app-frosted:not(.retro-mode) .editor-toolbar {
+	padding: 0.5rem 0.625rem;
+	background-color: var(--glass-surface-overlay);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+	backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+}
+
+html.app-frosted:not(.retro-mode) .editor-toolbar-divider {
+	background-color: var(--glass-border);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .editor-toolbar {
+	background-color: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .editor-toolbar {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .editor-toolbar {
+		transition: none;
+	}
 }
 </style>

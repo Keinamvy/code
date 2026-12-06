@@ -23,7 +23,7 @@ function toggle() {
 
 <template>
 	<SmartClickable
-		class="flex w-full flex-col overflow-clip rounded-2xl border border-solid border-surface-4 bg-surface-3"
+		class="m3-toggle-card flex w-full flex-col overflow-clip rounded-2xl border border-solid border-surface-4 bg-surface-3"
 		:disabled="isToggleLocked"
 	>
 		<template #clickable>
@@ -54,7 +54,9 @@ function toggle() {
 		<Transition name="toggle-card-content">
 			<div v-if="value && $slots.expanded" class="smart-clickable:allow-pointer-events">
 				<div>
-					<div class="border-0 border-t border-solid border-surface-4 bg-surface-2 p-4">
+					<div
+						class="m3-toggle-card-sub border-0 border-t border-solid border-surface-4 bg-surface-2 p-4"
+					>
 						<slot name="expanded" />
 					</div>
 				</div>
@@ -62,7 +64,7 @@ function toggle() {
 		</Transition>
 		<div
 			v-if="$slots.footer"
-			class="smart-clickable:allow-pointer-events border-0 border-t bg-surface-3 border-solid border-surface-4 px-4 py-3"
+			class="m3-toggle-card-footer smart-clickable:allow-pointer-events border-0 border-t bg-surface-3 border-solid border-surface-4 px-4 py-3"
 		>
 			<slot name="footer" />
 		</div>
@@ -83,5 +85,68 @@ function toggle() {
 .toggle-card-content-enter-from,
 .toggle-card-content-leave-to {
 	grid-template-rows: 0fr;
+}
+
+html.app-frosted:not(.retro-mode) .m3-toggle-card {
+	background-color: var(--glass-surface-card);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+}
+
+html.app-frosted:not(.retro-mode) .m3-toggle-card-sub {
+	background-color: var(--glass-surface-card-low);
+	border-top-color: var(--glass-border);
+}
+
+html.app-frosted:not(.retro-mode) .m3-toggle-card-footer {
+	background-color: var(--glass-surface-card-hover);
+	border-top-color: var(--glass-border);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-toggle-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-toggle-card-sub {
+	background-color: var(--md-sys-color-surface-container-low);
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-toggle-card-footer {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-toggle-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-toggle-card-sub {
+		background-color: var(--md-sys-color-surface-container-low);
+		border-top-color: var(--md-sys-color-outline-variant);
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-toggle-card-footer {
+		background-color: var(--md-sys-color-surface-container-high);
+		border-top-color: var(--md-sys-color-outline-variant);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toggle-card-content-enter-active,
+	.toggle-card-content-leave-active {
+		transition: none !important;
+	}
 }
 </style>

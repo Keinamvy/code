@@ -3,7 +3,7 @@
 		ref="triggerRef"
 		v-tooltip="label"
 		type="button"
-		class="relative flex shrink-0 cursor-pointer items-center justify-center rounded-xl transition-[filter,box-shadow] hover:brightness-125 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-shadow disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100"
+		class="color-picker-trigger relative flex shrink-0 cursor-pointer items-center justify-center rounded-xl transition-[filter,box-shadow] hover:brightness-125 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-shadow disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100"
 		:class="triggerSizeClass"
 		:disabled="disabled"
 		:aria-label="label"
@@ -25,7 +25,7 @@
 				:id="panelId"
 				ref="panelRef"
 				popover="manual"
-				class="fixed isolate z-[9999] m-0 w-56 rounded-[14px] border-0 bg-surface-3 p-3 text-primary shadow-lg ring-1 ring-surface-5"
+				class="color-picker-panel m3-glass-elevated fixed isolate z-[9999] m-0 w-56 rounded-[14px] border-0 bg-surface-3 p-3 text-primary shadow-lg ring-1 ring-surface-5"
 				:style="panelStyle"
 				role="dialog"
 				:aria-label="label"
@@ -357,6 +357,41 @@ defineExpose({ open: openPicker, close: closePicker })
 		border-radius: 999px;
 		background: transparent;
 		box-shadow: 0 0 0 1px rgb(0 0 0 / 40%);
+	}
+}
+
+html.app-frosted:not(.retro-mode) .color-picker-panel {
+	background: var(--glass-surface-elevated);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	--tw-ring-shadow: 0 0 #0000;
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .color-picker-trigger:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: 2px;
+	--tw-ring-shadow: 0 0 #0000;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .color-picker-panel {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .color-picker-panel {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.color-picker-trigger {
+		transition: none !important;
 	}
 }
 </style>

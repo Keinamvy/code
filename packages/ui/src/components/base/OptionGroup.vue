@@ -1,7 +1,7 @@
 <template>
 	<nav
 		ref="scrollContainer"
-		class="card-shadow relative flex w-fit overflow-x-auto rounded-full bg-bg-raised p-1 text-sm font-bold"
+		class="option-group card-shadow relative flex w-fit overflow-x-auto rounded-full bg-bg-raised p-1 text-sm font-bold"
 	>
 		<Button
 			v-for="(option, index) in options"
@@ -9,9 +9,9 @@
 			ref="optionButtons"
 			type="quiet"
 			interaction="none"
-			class="z-[1] !h-auto !gap-2 !rounded-full !px-4 !py-2"
+			class="option-group-btn z-[1] !h-auto !gap-2 !rounded-full !px-4 !py-2"
 			:class="{
-				'!text-brand': modelValue === option,
+				'option-group-btn--selected !text-brand': modelValue === option,
 				'!text-primary': modelValue !== option,
 			}"
 			@click="setOption(option)"
@@ -19,7 +19,7 @@
 			<slot :option="option" :selected="modelValue === option" />
 		</Button>
 		<div
-			class="navtabs-transition pointer-events-none absolute h-[calc(100%-0.5rem)] overflow-hidden rounded-full bg-button-bgSelected p-1"
+			class="option-group-indicator navtabs-transition pointer-events-none absolute h-[calc(100%-0.5rem)] overflow-hidden rounded-full bg-button-bgSelected p-1"
 			:style="{
 				left: sliderLeftPx,
 				top: sliderTopPx,
@@ -128,5 +128,44 @@ onMounted(() => {
 
 .card-shadow {
 	box-shadow: var(--shadow-card);
+}
+
+html.app-frosted:not(.retro-mode) .option-group {
+	background-color: var(--md-sys-color-surface-container-high);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	box-shadow: none;
+}
+
+html.app-frosted:not(.retro-mode) .option-group-indicator {
+	background-color: var(--md-sys-color-primary-container);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.app-frosted:not(.retro-mode) .option-group-btn {
+	color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+html.app-frosted:not(.retro-mode) .option-group-btn.option-group-btn--selected {
+	color: var(--md-sys-color-on-primary-container) !important;
+}
+
+html.app-frosted:not(.retro-mode) .navtabs-transition {
+	transition:
+		left var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)),
+		right var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)),
+		top var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)),
+		bottom var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)),
+		opacity 200ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.navtabs-transition {
+		transition: none !important;
+		transition-delay: 0s !important;
+	}
 }
 </style>

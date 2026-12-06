@@ -100,4 +100,44 @@ function toggleItem(item: T) {
 		border: 1px solid var(--color-brand);
 	}
 }
+
+html.app-frosted:not(.retro-mode) .chips {
+	.btn {
+		border-radius: var(--md-sys-shape-corner-full, 9999px);
+		background-color: var(--md-sys-color-surface-container-high);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface);
+
+		&:hover:not(:disabled) {
+			filter: none !important;
+			background-color: var(--md-sys-color-surface-container-highest);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--md-sys-color-primary);
+			outline-offset: 2px;
+		}
+	}
+
+	.selected {
+		color: var(--md-sys-color-on-primary-container);
+		background-color: var(--md-sys-color-primary-container);
+		border-color: transparent;
+
+		svg {
+			color: var(--md-sys-color-on-primary-container) !important;
+		}
+
+		&:hover:not(:disabled) {
+			background-color: var(--md-sys-color-primary-container);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chips .btn {
+		transition: none !important;
+		transform: none !important;
+	}
+}
 </style>

@@ -155,7 +155,7 @@
 			<div
 				v-if="isAddMenuOpen && !isMobileActiveSubmenu"
 				ref="menuContainer"
-				class="fixed z-[9999] flex flex-col overflow-x-hidden overflow-y-auto rounded-[14px] border border-solid border-surface-5 bg-surface-4 shadow-2xl"
+				class="filterbar-menu m3-glass-elevated fixed z-[9999] flex flex-col overflow-x-hidden overflow-y-auto rounded-[14px] border border-solid border-surface-5 bg-surface-4 shadow-2xl"
 				:style="addMenuStyle"
 				role="menu"
 				@pointerdown.stop
@@ -168,7 +168,7 @@
 					:key="category.key"
 					:ref="(element) => setCategoryButtonRef(category.key, element)"
 					type="button"
-					class="group/filter-menu-button flex h-12 w-full appearance-none items-center justify-between gap-1 border-0 px-4 text-left text-base font-semibold text-primary shadow-none transition-all duration-150 hover:brightness-110 focus:brightness-110 bg-surface-4"
+					class="filterbar-menu-btn group/filter-menu-button flex h-12 w-full appearance-none items-center justify-between gap-1 border-0 px-4 text-left text-base font-semibold text-primary shadow-none transition-all duration-150 hover:brightness-110 focus:brightness-110 bg-surface-4"
 					:class="
 						category.key === activeCategoryKey || isDirectCategorySelected(category)
 							? '!brightness-110'
@@ -198,7 +198,7 @@
 			<div
 				v-if="isAddMenuOpen && activeCategory && (isMobileAddMenuLayout || hasSubmenuPosition)"
 				ref="submenu"
-				class="fixed z-[10000] flex max-h-[min(70vh,32rem)] max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-[14px] border border-solid border-surface-5 bg-surface-4 shadow-2xl"
+				class="filterbar-submenu m3-glass-elevated fixed z-[10000] flex max-h-[min(70vh,32rem)] max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-[14px] border border-solid border-surface-5 bg-surface-4 shadow-2xl"
 				:class="activeCategory.submenuClass ?? DEFAULT_SUBMENU_CLASS"
 				:style="submenuStyle"
 				@mouseenter="handleSubmenuMouseEnter"
@@ -208,7 +208,7 @@
 			>
 				<div
 					v-if="isMobileAddMenuLayout"
-					class="flex items-center border-0 border-b border-solid border-b-surface-5 bg-surface-4"
+					class="filterbar-subbar flex items-center border-0 border-b border-solid border-b-surface-5 bg-surface-4"
 				>
 					<button
 						type="button"
@@ -277,7 +277,7 @@
 				</div>
 				<div
 					ref="activeCategoryOptionsScrollbar"
-					class="dropdown-filter-bar-options-scrollbar min-h-0 flex-1 bg-surface-4"
+					class="dropdown-filter-bar-options-scrollbar filterbar-scrollbar min-h-0 flex-1 bg-surface-4"
 					data-overlayscrollbars-initialize
 				>
 					<div
@@ -340,7 +340,7 @@
 								<button
 									v-else
 									type="button"
-									class="flex w-full cursor-pointer items-center gap-2.5 border-0 px-4 py-3.5 text-left text-contrast shadow-none transition-all duration-150 bg-surface-4 hover:brightness-[115%] focus-visible:brightness-[115%] focus-visible:outline-none"
+									class="filterbar-option flex w-full cursor-pointer items-center gap-2.5 border-0 px-4 py-3.5 text-left text-contrast shadow-none transition-all duration-150 bg-surface-4 hover:brightness-[115%] focus-visible:brightness-[115%] focus-visible:outline-none"
 									:class="[
 										shouldVirtualizeActiveCategoryOptions ? 'h-12' : undefined,
 										{
@@ -2018,5 +2018,82 @@ onBeforeUnmount(() => {
 	--os-handle-bg: var(--color-scrollbar, var(--color-surface-5));
 	--os-handle-bg-hover: var(--color-scrollbar, var(--color-surface-5));
 	--os-handle-bg-active: var(--color-scrollbar, var(--color-surface-5));
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-menu,
+html.app-frosted:not(.retro-mode) .filterbar-submenu {
+	background: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-subbar,
+html.app-frosted:not(.retro-mode) .filterbar-scrollbar {
+	background-color: transparent;
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-submenu .border-b-surface-5,
+html.app-frosted:not(.retro-mode) .filterbar-submenu .border-surface-5 {
+	border-color: var(--glass-border);
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-menu-btn,
+html.app-frosted:not(.retro-mode) .filterbar-option {
+	background-color: transparent;
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-menu-btn:is(:hover, :focus-visible),
+html.app-frosted:not(.retro-mode) .filterbar-option:is(:hover, :focus-visible) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-option[aria-checked='true'] {
+	background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 72%, transparent);
+	color: var(--md-sys-color-on-primary-container);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-menu-btn:focus-visible,
+html.app-frosted:not(.retro-mode) .filterbar-option:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-submenu .bg-brand.text-brand-inverted {
+	background-color: var(--md-sys-color-primary);
+	border-color: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+}
+
+html.app-frosted:not(.retro-mode) .filterbar-submenu .bg-surface-2.border-surface-5 {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .filterbar-menu,
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .filterbar-submenu {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .filterbar-menu,
+	html.app-frosted:not(.retro-mode) .filterbar-submenu {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.filterbar-menu-btn,
+	.filterbar-option {
+		transition: none !important;
+	}
 }
 </style>

@@ -1936,4 +1936,116 @@ defineExpose({
 .modrinth-date-picker :deep(.flatpickr-time .flatpickr-am-pm) {
 	@apply flex w-14 items-center justify-center bg-surface-4 px-3;
 }
+
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker:not(.calendar-only)
+	:deep(.flatpickr-calendar) {
+	background: var(--glass-surface-elevated);
+	backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.4);
+	-webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.4);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .modrinth-date-picker.calendar-only :deep(.flatpickr-calendar) {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker
+	:deep(.flatpickr-current-month input.cur-year),
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker
+	:deep(.flatpickr-current-month .flatpickr-monthDropdown-months),
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-time .numInputWrapper),
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-time .flatpickr-am-pm) {
+	background-color: var(--md-sys-color-surface-container-high);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted.light-mode:not(.retro-mode)
+	.modrinth-date-picker
+	:deep(.flatpickr-current-month .flatpickr-monthDropdown-months) {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191d19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-weekday) {
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-prev-month:hover),
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-next-month:hover),
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker
+	:deep(.flatpickr-day:not(.selected):not(.startRange):not(.endRange):not(.inRange):hover) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-day.selected),
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-day.startRange),
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-day.endRange) {
+	background-color: var(--md-sys-color-primary);
+	border-color: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+}
+
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker.show-today
+	:deep(.flatpickr-day.today::after) {
+	background-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker.show-today
+	:deep(.flatpickr-day.today.selected::after),
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker.show-today
+	:deep(.flatpickr-day.today.startRange::after),
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker.show-today
+	:deep(.flatpickr-day.today.endRange::after) {
+	background-color: var(--md-sys-color-on-primary);
+}
+
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-day.inRange) {
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-day.inRange::before),
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker
+	:deep(.flatpickr-day.startRange:not(.endRange)::before),
+html.app-frosted:not(.retro-mode)
+	.modrinth-date-picker
+	:deep(.flatpickr-day.endRange:not(.startRange)::before) {
+	background: var(--md-sys-color-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .modrinth-date-picker :deep(.flatpickr-time) {
+	border-top-color: var(--glass-border);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode)
+	.modrinth-date-picker:not(.calendar-only)
+	:deep(.flatpickr-calendar) {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode)
+		.modrinth-date-picker:not(.calendar-only)
+		:deep(.flatpickr-calendar) {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
 </style>

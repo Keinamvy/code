@@ -37,7 +37,7 @@
 				<InputClearButton v-if="showClearButton" :label="clearLabel" @click="clear" />
 				<button
 					type="button"
-					class="relative flex size-5 shrink-0 touch-manipulation cursor-pointer select-none items-center justify-center border-none bg-transparent p-0 text-secondary opacity-60 transition-colors before:absolute before:-inset-2 hover:text-contrast hover:opacity-100 focus-visible:text-contrast focus-visible:opacity-100 group-focus-within/input:text-contrast group-focus-within/input:opacity-100 disabled:pointer-events-none"
+					class="m3-date-picker-trigger relative flex size-5 shrink-0 touch-manipulation cursor-pointer select-none items-center justify-center border-none bg-transparent p-0 text-secondary opacity-60 transition-colors before:absolute before:-inset-2 hover:text-contrast hover:opacity-100 focus-visible:text-contrast focus-visible:opacity-100 group-focus-within/input:text-contrast group-focus-within/input:opacity-100 disabled:pointer-events-none"
 					:aria-label="pickerLabel"
 					:disabled="disabled || readonly"
 					@click="openPicker"
@@ -140,3 +140,21 @@ function openPicker() {
 	}
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-date-picker-trigger {
+	opacity: 0.85;
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-date-picker-trigger:is(:hover, :focus-visible) {
+	opacity: 1;
+	color: var(--md-sys-color-on-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.m3-date-picker-trigger {
+		transition: none !important;
+	}
+}
+</style>

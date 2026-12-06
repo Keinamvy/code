@@ -7,7 +7,7 @@
 		<button
 			v-for="filter in options"
 			:key="`filter-${filter.id}`"
-			:class="`px-2 py-1 rounded-full font-semibold leading-none border-none cursor-pointer active:scale-[0.97] duration-100 transition-all ${selectedFilters.includes(filter.id) ? 'bg-brand-highlight text-brand' : 'bg-bg-raised text-secondary'}`"
+			:class="`filter-bar-chip px-2 py-1 rounded-full font-semibold leading-none border-none cursor-pointer active:scale-[0.97] duration-100 transition-all ${selectedFilters.includes(filter.id) ? 'filter-bar-chip--active bg-brand-highlight text-brand' : 'bg-bg-raised text-secondary'}`"
 			@click="toggleFilter(filter.id)"
 		>
 			{{ formatMessage(filter.message) }}
@@ -55,3 +55,34 @@ function toggleFilter(option: string) {
 	}
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .filter-bar-chip {
+	background-color: var(--md-sys-color-surface-container-high);
+	color: var(--md-sys-color-on-surface-variant);
+	border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .filter-bar-chip:hover:not(.filter-bar-chip--active) {
+	background-color: var(--md-sys-color-surface-container-highest);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .filter-bar-chip.filter-bar-chip--active {
+	background-color: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+	border-color: transparent;
+}
+
+html.app-frosted:not(.retro-mode) .filter-bar-chip:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.filter-bar-chip {
+		transition: none !important;
+		transform: none !important;
+	}
+}
+</style>

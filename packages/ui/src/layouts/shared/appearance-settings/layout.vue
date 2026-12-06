@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import Toggle from '#ui/components/base/Toggle.vue'
 import { useVIntl } from '#ui/composables'
 
 import AppearanceSettingsThemeSelector from './components/appearance-settings-theme-selector.vue'
 import AppearanceSettingRow from './components/AppearanceSettingRow.vue'
+import BackgroundAppearanceSection from './components/BackgroundAppearanceSection.vue'
+import MaterialYouSection from './components/MaterialYouSection.vue'
 import ProjectLayoutSelector from './components/ProjectLayoutSelector.vue'
 import { appearanceSettingsMessages as messages } from './messages'
 import { injectAppearanceSettings } from './providers'
@@ -27,6 +31,13 @@ const externalLinksNewTab = appearance.externalLinksNewTab
 const externalLinksNewTabValue = externalLinksNewTab?.value
 const sidebarPreferences = appearance.sidebarPreferences
 const sidebarPreferenceValues = sidebarPreferences?.value
+const background = appearance.background
+const dynamicColor = appearance.dynamicColor
+const isRetroActive = computed(
+	() =>
+		currentTheme.value === 'retro' ||
+		(currentTheme.value === 'system' && systemTheme.value === 'retro'),
+)
 </script>
 
 <template>
@@ -96,6 +107,19 @@ const sidebarPreferenceValues = sidebarPreferences?.value
 				/>
 			</div>
 		</section>
+
+		<BackgroundAppearanceSection
+			v-if="background && !isRetroActive"
+			class="mt-8 border-0 border-t border-solid border-divider pt-6"
+			:background="background"
+			:advanced-rendering="advancedRendering"
+		/>
+
+		<MaterialYouSection
+			v-if="dynamicColor && !isRetroActive"
+			class="mt-8 border-0 border-t border-solid border-divider pt-6"
+			:dynamic-color="dynamicColor"
+		/>
 
 		<div class="mt-8 border-0 border-t border-solid border-divider pt-6">
 			<div class="flex flex-col gap-6">

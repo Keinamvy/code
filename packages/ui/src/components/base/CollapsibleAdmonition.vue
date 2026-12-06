@@ -6,7 +6,7 @@
 			class="collapsible-admonition flex flex-col rounded-2xl border border-solid text-contrast overflow-hidden"
 		>
 			<div
-				class="flex w-full cursor-pointer items-center gap-6 p-4 transition-[padding] duration-300 ease-in-out"
+				class="collapsible-admonition__header flex w-full cursor-pointer items-center gap-6 p-4 transition-[padding] duration-300 ease-in-out"
 				:class="[headerBgClasses[type], expanded && $slots.default && 'pb-2']"
 				@click="expanded = !expanded"
 			>
@@ -205,5 +205,112 @@ const buttonHoverClasses = {
 .collapsible-admonition-leave-to {
 	opacity: 0;
 	transform: translateY(-10px);
+}
+
+html.app-frosted:not(.retro-mode) .collapsible-admonition {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .collapsible-admonition[data-type='critical'] {
+	border-color: color-mix(
+		in srgb,
+		var(--md-sys-color-error) 55%,
+		var(--md-sys-color-outline-variant)
+	);
+}
+
+html.app-frosted:not(.retro-mode)
+	.collapsible-admonition[data-type='critical']
+	.collapsible-admonition__header,
+html.app-frosted:not(.retro-mode)
+	.collapsible-admonition[data-type='critical']
+	.collapsible-admonition__item {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-error-container) 78%,
+		var(--md-sys-color-surface-container)
+	);
+	border-top-color: color-mix(
+		in srgb,
+		var(--md-sys-color-error) 45%,
+		var(--md-sys-color-outline-variant)
+	);
+}
+
+html.app-frosted:not(.retro-mode) .collapsible-admonition[data-type='info'] {
+	border-color: color-mix(in srgb, var(--color-blue) 45%, var(--md-sys-color-outline-variant));
+}
+
+html.app-frosted:not(.retro-mode)
+	.collapsible-admonition[data-type='info']
+	.collapsible-admonition__header,
+html.app-frosted:not(.retro-mode)
+	.collapsible-admonition[data-type='info']
+	.collapsible-admonition__item {
+	background-color: color-mix(
+		in srgb,
+		var(--color-blue) 12%,
+		var(--md-sys-color-surface-container)
+	);
+	border-top-color: color-mix(in srgb, var(--color-blue) 40%, var(--md-sys-color-outline-variant));
+}
+
+html.app-frosted:not(.retro-mode) .collapsible-admonition[data-type='warning'] {
+	border-color: color-mix(in srgb, var(--color-orange) 45%, var(--md-sys-color-outline-variant));
+}
+
+html.app-frosted:not(.retro-mode)
+	.collapsible-admonition[data-type='warning']
+	.collapsible-admonition__header,
+html.app-frosted:not(.retro-mode)
+	.collapsible-admonition[data-type='warning']
+	.collapsible-admonition__item {
+	background-color: color-mix(
+		in srgb,
+		var(--color-orange) 12%,
+		var(--md-sys-color-surface-container)
+	);
+	border-top-color: color-mix(
+		in srgb,
+		var(--color-orange) 40%,
+		var(--md-sys-color-outline-variant)
+	);
+}
+
+html.app-frosted:not(.retro-mode) .collapsible-admonition[data-type='success'] {
+	border-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary) 45%,
+		var(--md-sys-color-outline-variant)
+	);
+}
+
+html.app-frosted:not(.retro-mode)
+	.collapsible-admonition[data-type='success']
+	.collapsible-admonition__header,
+html.app-frosted:not(.retro-mode)
+	.collapsible-admonition[data-type='success']
+	.collapsible-admonition__item {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary-container) 72%,
+		var(--md-sys-color-surface-container)
+	);
+	border-top-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary) 40%,
+		var(--md-sys-color-outline-variant)
+	);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.collapsible-admonition-enter-active,
+	.collapsible-admonition-leave-active,
+	.collapsible-admonition__header,
+	.collapsible-admonition :deep(.transition-transform),
+	.collapsible-admonition :deep(.transition-\[grid-template-rows\]) {
+		transition: none !important;
+	}
 }
 </style>

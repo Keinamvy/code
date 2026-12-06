@@ -66,7 +66,10 @@
 					:color="page === item ? 'brand' : undefined"
 					:interaction="page === item ? 'filled' : undefined"
 					:aria-current="page === item ? 'page' : undefined"
-					:class="['!min-w-9 !rounded-full', page === item ? '!bg-brand-highlight' : '']"
+					:class="[
+						'pagination-btn !min-w-9 !rounded-full',
+						page === item ? 'pagination-btn--active !bg-brand-highlight' : '',
+					]"
 					@click.prevent="page !== item ? switchPage(item) : null"
 				>
 					{{ item }}
@@ -77,7 +80,10 @@
 					:color="page === item ? 'brand' : undefined"
 					:interaction="page === item ? 'filled' : undefined"
 					:aria-current="page === item ? 'page' : undefined"
-					:class="['!min-w-9 !rounded-full', page === item ? '!bg-brand-highlight' : '']"
+					:class="[
+						'pagination-btn !min-w-9 !rounded-full',
+						page === item ? 'pagination-btn--active !bg-brand-highlight' : '',
+					]"
 					@click="page !== item ? switchPage(item) : null"
 				>
 					{{ item }}
@@ -210,3 +216,10 @@ const messages = defineMessages({
 	},
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .pagination-btn.pagination-btn--active {
+	background-color: var(--md-sys-color-primary-container) !important;
+	color: var(--md-sys-color-on-primary-container) !important;
+}
+</style>

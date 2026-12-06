@@ -9,7 +9,7 @@
 		>
 			<nav
 				ref="scrollContainer"
-				class="relative flex w-fit rounded-full bg-bg-raised p-1 text-xs sm:text-sm font-bold"
+				class="navtabs-bar relative flex w-fit rounded-full bg-bg-raised p-1 text-xs sm:text-sm font-bold"
 				:class="{
 					'card-shadow border border-solid border-surface-4': mode === 'navigation',
 					'tab-color-delayed': colorChangeDelayed,
@@ -24,7 +24,7 @@
 						ref="tabLinkElements"
 						:replace="replace"
 						:to="query ? (link.href ? `?${query}=${link.href}` : '?') : link.href"
-						class="button-animation z-[1] flex flex-row items-center gap-2 px-4 py-2 focus:rounded-full"
+						class="navtabs-tab button-animation z-[1] flex flex-row items-center gap-2 px-4 py-2 focus:rounded-full"
 						:class="getSSRFallbackClasses(index)"
 						@mouseenter="link.onHover?.()"
 						@focus="link.onHover?.()"
@@ -47,7 +47,7 @@
 						v-show="link.shown ?? true"
 						:key="link.href"
 						ref="tabLinkElements"
-						class="button-animation z-[1] flex flex-row items-center gap-2 px-4 py-2 hover:cursor-pointer focus:rounded-full"
+						class="navtabs-tab button-animation z-[1] flex flex-row items-center gap-2 px-4 py-2 hover:cursor-pointer focus:rounded-full"
 						:class="getSSRFallbackClasses(index)"
 						@click="emit('tabClick', index, link)"
 					>
@@ -65,9 +65,9 @@
 
 				<div
 					v-if="sliderReady && currentActiveIndex !== -1"
-					class="pointer-events-none absolute rounded-full"
+					class="navtabs-indicator pointer-events-none absolute rounded-full"
 					:class="[
-						subpageSelected ? 'bg-button-bg' : 'bg-button-bgSelected',
+						subpageSelected ? 'bg-button-bg navtabs-indicator--subpage' : 'bg-button-bgSelected',
 						{ 'navtabs-transition': transitionsEnabled },
 					]"
 					:style="sliderStyle"
@@ -424,5 +424,76 @@ watch(
 
 .tab-color-delayed .tab-color {
 	transition-delay: 100ms;
+}
+
+html.app-frosted:not(.retro-mode) .navtabs-bar {
+	background: var(--glass-surface-chrome);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.4);
+	-webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.4);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+}
+
+html.app-frosted:not(.retro-mode) .navtabs-indicator {
+	background-color: var(--md-sys-color-primary-container);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.app-frosted:not(.retro-mode) .navtabs-indicator.navtabs-indicator--subpage {
+	background-color: var(--md-sys-color-surface-container-highest);
+}
+
+html.app-frosted:not(.retro-mode) .navtabs-tab .text-button-textSelected {
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .navtabs-tab:hover:not(:has(.text-button-textSelected)) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	border-radius: 9999px;
+}
+
+html.app-frosted:not(.retro-mode) .navtabs-tab:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: 2px;
+	border-radius: 9999px;
+}
+
+html.app-frosted:not(.retro-mode) .navtabs-transition {
+	transition:
+		left var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)) v-bind(leftDelay),
+		right var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)) v-bind(rightDelay),
+		top var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)) v-bind(topDelay),
+		bottom var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)) v-bind(bottomDelay);
+}
+
+html.app-frosted:not(.retro-mode) .tab-color {
+	transition: color 140ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .navtabs-bar {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .navtabs-bar {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.navtabs-tab,
+	.navtabs-transition,
+	.tab-color {
+		transition: none !important;
+		transition-delay: 0s !important;
+	}
 }
 </style>

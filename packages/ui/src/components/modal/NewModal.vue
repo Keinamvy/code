@@ -60,7 +60,7 @@
 					<div
 						v-if="!hideHeader"
 						data-tauri-drag-region
-						class="grid grid-cols-[1fr_auto] items-center gap-4 p-6 border-solid border-0 border-b-[1px] border-surface-5 max-w-full"
+						class="modal-header grid grid-cols-[1fr_auto] items-center gap-4 p-6 border-solid border-0 border-b-[1px] border-surface-5 max-w-full"
 					>
 						<div :id="headerId" class="flex text-wrap break-words items-center gap-3 min-w-0">
 							<slot name="title">
@@ -106,7 +106,7 @@
 						>
 							<div
 								v-if="showTopFade"
-								class="pointer-events-none absolute left-0 right-0 top-0 z-10 h-6 bg-gradient-to-b from-bg-raised to-transparent"
+								class="modal-scroll-fade-top pointer-events-none absolute left-0 right-0 top-0 z-10 h-6 bg-gradient-to-b from-bg-raised to-transparent"
 							/>
 						</Transition>
 
@@ -138,7 +138,7 @@
 						>
 							<div
 								v-if="showBottomFade"
-								class="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-6 bg-gradient-to-t from-bg-raised to-transparent"
+								class="modal-scroll-fade-bottom pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-6 bg-gradient-to-t from-bg-raised to-transparent"
 							/>
 						</Transition>
 					</div>
@@ -162,7 +162,7 @@
 							'pt-4 border-0 border-t border-solid border-surface-5': actionsDivider,
 							'pt-3': !actionsDivider && !props.noPadding,
 						}"
-						class="p-4"
+						class="modal-actions p-4"
 					>
 						<slot name="actions" />
 					</div>
@@ -1011,6 +1011,133 @@ defineOptions({
 
 	.modal-container.mobile-sheet.shown > .modal-body {
 		translate: 0 0;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .modal-overlay {
+	&.standard {
+		background: color-mix(in srgb, var(--md-sys-color-scrim, #000000) 48%, transparent);
+	}
+
+	&.warning {
+		background: color-mix(
+			in srgb,
+			color-mix(in srgb, var(--md-sys-color-scrim, #000000) 88%, var(--color-orange, #ffa347) 12%)
+				60%,
+			transparent
+		);
+	}
+
+	&.danger {
+		background: color-mix(
+			in srgb,
+			color-mix(
+					in srgb,
+					var(--md-sys-color-scrim, #000000) 88%,
+					var(--md-sys-color-error, #ffb4ab) 12%
+				)
+				62%,
+			transparent
+		);
+	}
+
+	&.shown:not(.noblur) {
+		backdrop-filter: blur(calc(var(--glass-blur, 20px) * 0.6));
+		-webkit-backdrop-filter: blur(calc(var(--glass-blur, 20px) * 0.6));
+	}
+}
+
+html.app-frosted:not(.retro-mode) .modal-container {
+	&.shown {
+		transition: transform var(--md-sys-motion-duration-medium, 320ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1));
+	}
+
+	> .modal-body {
+		background-color: var(--md-sys-color-surface-container-low);
+		border-color: var(--glass-border);
+		border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+		color: var(--md-sys-color-on-surface);
+		box-shadow:
+			var(--glass-specular),
+			0 24px 56px rgba(0, 0, 0, 0.34);
+		transition:
+			opacity var(--md-sys-motion-duration-fast, 150ms)
+				var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+			visibility var(--md-sys-motion-duration-fast, 150ms) linear,
+			scale var(--md-sys-motion-duration-medium, 320ms)
+				var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)),
+			translate var(--md-sys-motion-duration-medium, 320ms)
+				var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1));
+
+		&.resizing,
+		&.changing-stage {
+			transition: none;
+		}
+	}
+}
+
+html.app-frosted:not(.retro-mode) .modal-header {
+	background: var(--glass-surface-elevated);
+	backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.3);
+	-webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.3);
+	border-bottom-color: var(--glass-border);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.app-frosted:not(.retro-mode) .modal-actions {
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .modal-scroll-fade-top {
+	background: linear-gradient(to bottom, var(--md-sys-color-surface-container-low), transparent);
+}
+
+html.app-frosted:not(.retro-mode) .modal-scroll-fade-bottom {
+	background: linear-gradient(to top, var(--md-sys-color-surface-container-low), transparent);
+}
+
+@media screen and (max-width: 640px) {
+	html.app-frosted:not(.retro-mode) .modal-container.mobile-sheet > .modal-body {
+		border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem)
+			var(--md-sys-shape-corner-extra-large, 1.75rem) 0 0;
+
+		> .sheet-handle {
+			background: var(--md-sys-color-outline-variant);
+		}
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .modal-overlay.shown:not(.noblur) {
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .modal-header {
+	background: var(--md-sys-color-surface-container);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .modal-overlay.shown:not(.noblur) {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .modal-header {
+		background: var(--md-sys-color-surface-container);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .modal-container,
+	html.app-frosted:not(.retro-mode) .modal-container.shown,
+	html.app-frosted:not(.retro-mode) .modal-container > .modal-body,
+	html.app-frosted:not(.retro-mode) .modal-overlay {
+		transition: none !important;
 	}
 }
 </style>

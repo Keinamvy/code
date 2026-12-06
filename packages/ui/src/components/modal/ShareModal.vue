@@ -192,7 +192,7 @@ defineExpose({
 						v-if="link"
 						v-tooltip="'Copy Link'"
 						type="button"
-						class="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border-none bg-button-bg px-3 pr-1.5 text-primary transition-all hover:bg-button-bg-hover hover:brightness-125 active:scale-95"
+						class="share-modal-copy-btn flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border-none bg-button-bg px-3 pr-1.5 text-primary transition-all hover:bg-button-bg-hover hover:brightness-125 active:scale-95"
 						@click="copyText"
 					>
 						<span class="min-w-0 cursor-pointer truncate text-left font-semibold text-primary">
@@ -264,3 +264,29 @@ defineExpose({
 		</div>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .share-modal-copy-btn {
+	background-color: var(--md-sys-color-surface-container-high);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .share-modal-copy-btn:hover {
+	background-color: var(--md-sys-color-surface-container-highest);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .share-modal-copy-btn:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.share-modal-copy-btn {
+		transition: none !important;
+		transform: none !important;
+	}
+}
+</style>

@@ -95,7 +95,7 @@ defineExpose({
 		:class="$attrs.class"
 		:placement="menuPlacement"
 		:disabled="disabled"
-		panel-class="rounded-[14px] bg-surface-3 text-primary shadow-lg ring-1 ring-surface-5"
+		panel-class="teleport-popout-panel m3-glass-elevated rounded-[14px] bg-surface-3 text-primary shadow-lg ring-1 ring-surface-5"
 		@open="onOpen"
 		@close="onClose"
 	>
@@ -131,3 +131,28 @@ defineExpose({
 		</template>
 	</FloatingMenu>
 </template>
+
+<style scoped>
+:global(html.app-frosted:not(.retro-mode) .teleport-popout-panel) {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	background: var(--glass-surface-elevated);
+	border: 1px solid var(--glass-border);
+	--tw-ring-shadow: 0 0 #0000;
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+	color: var(--md-sys-color-on-surface);
+}
+
+:global(html.app-frosted.app-frosted-opaque:not(.retro-mode) .teleport-popout-panel) {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:global(html.app-frosted:not(.retro-mode) .teleport-popout-panel) {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

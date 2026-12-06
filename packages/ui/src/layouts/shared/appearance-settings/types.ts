@@ -7,6 +7,15 @@ export type ProjectLayout = Labrinth.Users.v3.LayoutOption
 export type SidebarPreferences = Labrinth.Users.v3.SidebarPreferences
 export type AppearanceRef<T> = Ref<T> | ComputedRef<T>
 export type AppearanceSetter<T> = (value: T) => void | Promise<void>
+export type DynamicColorMode = 'auto' | 'custom' | 'brand'
+
+export interface MaterialYouPalettePreview {
+	primary: string
+	primaryContainer: string
+	secondary: string
+	tertiary: string
+	surfaceContainer: string
+}
 
 export const projectDisplayLocations = [
 	'mod',

@@ -46,7 +46,7 @@ defineExpose({ element })
 			:id="props.panelId"
 			ref="element"
 			v-bind="$attrs"
-			:class="buttonMenuPanelClasses"
+			:class="[buttonMenuPanelClasses, 'button-menu-panel m3-glass-elevated']"
 			:style="[props.panelStyle, expandStyle]"
 			role="menu"
 			:aria-label="props.label"
@@ -160,5 +160,59 @@ defineExpose({ element })
 	right: 0;
 	bottom: calc(-1 * var(--button-menu-bridge-size));
 	height: var(--button-menu-bridge-size);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-panel {
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+	background: var(--glass-surface-elevated);
+	border: 1px solid var(--glass-border);
+	--tw-ring-shadow: 0 0 #0000;
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-panel .button-menu-arrow::before {
+	background-color: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-menu-panel
+	.button-menu-arrow[data-side='bottom']::before {
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-panel .button-menu-arrow[data-side='top']::before {
+	clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-panel .button-menu-arrow[data-side='right']::before {
+	clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-panel .button-menu-arrow[data-side='left']::before {
+	clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .button-menu-panel {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .button-menu-panel .button-menu-arrow::before {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .button-menu-panel {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .button-menu-panel .button-menu-arrow::before {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
 }
 </style>

@@ -59,4 +59,30 @@ function toggleCollapsed() {
 	margin-left: auto;
 	margin-right: 0;
 }
+
+html.app-frosted:not(.retro-mode) .card {
+	background-color: var(--glass-surface-card);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
 </style>

@@ -111,7 +111,7 @@
 				<div
 					v-if="isOpen"
 					ref="dropdownRef"
-					class="fixed z-[9999] flex flex-col overflow-hidden rounded-[14px] bg-surface-4 border border-solid border-surface-5"
+					class="multiselect-dropdown m3-glass-elevated fixed z-[9999] flex flex-col overflow-hidden rounded-[14px] bg-surface-4 border border-solid border-surface-5"
 					:class="[
 						openDirection === 'up' ? 'shadow-[0_-25px_50px_-12px_rgb(0,0,0,0.25)]' : 'shadow-2xl',
 					]"
@@ -154,9 +154,12 @@
 
 						<div
 							v-if="hasFilteredOptions || shouldShowSelectAll"
-							class="flex flex-col bg-surface-4 border-0 border-solid border-b border-b-surface-5 empty:hidden"
+							class="multiselect-subbar flex flex-col bg-surface-4 border-0 border-solid border-b border-b-surface-5 empty:hidden"
 						>
-							<div v-if="shouldShowSelectAll" class="sticky top-0 z-10 bg-surface-4">
+							<div
+								v-if="shouldShowSelectAll"
+								class="multiselect-subbar sticky top-0 z-10 bg-surface-4"
+							>
 								<span
 									class="flex w-full items-center gap-2.5 cursor-pointer px-4 py-3 text-left transition-all duration-150 text-contrast hover:brightness-[115%]"
 									:class="{ 'brightness-[115%]': focusedIndex === -2 }"
@@ -208,7 +211,7 @@
 						<div
 							v-if="shouldShowSelectionActions && hasFilteredOptions"
 							ref="selectionActionsRef"
-							class="flex items-center justify-between gap-3 border-0 border-b border-solid border-b-surface-5 bg-surface-4 px-4 py-2.5 text-sm"
+							class="multiselect-subbar flex items-center justify-between gap-3 border-0 border-b border-solid border-b-surface-5 bg-surface-4 px-4 py-2.5 text-sm"
 						>
 							<span class="font-semibold text-secondary">{{ selectionActionsLabel }}</span>
 							<button
@@ -232,7 +235,7 @@
 					<div
 						v-if="hasFilteredOptions"
 						ref="optionsScrollbarRef"
-						class="multi-select-options-scrollbar bg-surface-4"
+						class="multi-select-options-scrollbar multiselect-scrollbar bg-surface-4"
 						data-overlayscrollbars-initialize
 					>
 						<div
@@ -286,7 +289,7 @@
 											:aria-disabled="item.disabled || undefined"
 											:data-option-index="index"
 											:data-focused="focusedIndex === index"
-											class="flex w-full cursor-pointer items-center gap-2.5 px-4 py-3 outline-none focus-visible:outline-none text-left text-contrast transition-all duration-150 bg-surface-4 hover:brightness-[115%] focus-visible:brightness-[115%]"
+											class="multiselect-option flex w-full cursor-pointer items-center gap-2.5 px-4 py-3 outline-none focus-visible:outline-none text-left text-contrast transition-all duration-150 bg-surface-4 hover:brightness-[115%] focus-visible:brightness-[115%]"
 											:class="[
 												item.class,
 												shouldVirtualizeOptions ? 'h-12' : undefined,
@@ -1544,5 +1547,76 @@ watch(
 	--os-handle-bg: var(--color-scrollbar, var(--surface-5));
 	--os-handle-bg-hover: var(--color-scrollbar, var(--surface-5));
 	--os-handle-bg-active: var(--color-scrollbar, var(--surface-5));
+}
+
+html.app-frosted:not(.retro-mode) .multiselect-dropdown {
+	background: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .multiselect-subbar,
+html.app-frosted:not(.retro-mode) .multiselect-scrollbar {
+	background-color: transparent;
+}
+
+html.app-frosted:not(.retro-mode) .multiselect-dropdown .border-b-surface-5,
+html.app-frosted:not(.retro-mode) .multiselect-dropdown .border-surface-5 {
+	border-color: var(--glass-border);
+}
+
+html.app-frosted:not(.retro-mode) .multiselect-option {
+	background-color: transparent;
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode)
+	.multiselect-option:is(:hover, :focus-visible, [data-focused='true']) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .multiselect-option[aria-selected='true'] {
+	background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 72%, transparent);
+	color: var(--md-sys-color-on-primary-container);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .multiselect-option:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+}
+
+html.app-frosted:not(.retro-mode) .multiselect-dropdown .bg-brand.text-brand-inverted {
+	background-color: var(--md-sys-color-primary);
+	border-color: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+}
+
+html.app-frosted:not(.retro-mode) .multiselect-dropdown .bg-surface-2.border-surface-5 {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .multiselect-dropdown {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .multiselect-dropdown {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.multiselect-option {
+		transition: none !important;
+	}
 }
 </style>

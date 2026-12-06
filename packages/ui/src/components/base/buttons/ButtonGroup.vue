@@ -82,4 +82,14 @@ withDefaults(
 	) {
 	--button-group-leading-clip: 1px;
 }
+
+html.app-frosted:not(.retro-mode) .button-group > :deep([data-button]:not(:first-child)) {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+html.app-frosted:not(.retro-mode) .button-group > :deep([data-button]:not(:last-child)) {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
 </style>

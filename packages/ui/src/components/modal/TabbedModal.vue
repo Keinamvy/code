@@ -278,12 +278,12 @@ function tabClasses(tab: Tab, index: number) {
 	const isSelected = isTabSelected(tab, index)
 	if (tab.color === 'orange') {
 		return isSelected
-			? 'bg-highlight-orange text-orange'
-			: 'bg-transparent text-orange hover:bg-highlight-orange'
+			? 'tabbed-modal-tab tabbed-modal-tab--selected tabbed-modal-tab--orange bg-highlight-orange text-orange'
+			: 'tabbed-modal-tab tabbed-modal-tab--orange bg-transparent text-orange hover:bg-highlight-orange'
 	}
 	return isSelected
-		? 'bg-[color-mix(in_srgb,var(--color-brand)_30%,transparent)] text-brand'
-		: 'bg-transparent text-primary hover:bg-surface-4 hover:text-contrast'
+		? 'tabbed-modal-tab tabbed-modal-tab--selected bg-[color-mix(in_srgb,var(--color-brand)_30%,transparent)] text-brand'
+		: 'tabbed-modal-tab bg-transparent text-primary hover:bg-surface-4 hover:text-contrast'
 }
 
 function tabElementAttrs(tab: Tab) {
@@ -390,7 +390,7 @@ defineExpose({ show, hide, selectedTab, setTab })
 		:disable-close="disableClose"
 		:hide-header="isMobile"
 		v-bind="isMobile ? { 'aria-labelledby': mobileHeadingId } : {}"
-		:class="['!bg-surface-3', { '!rounded-[20px]': !isMobile }]"
+		:class="['tabbed-modal !bg-surface-3', { '!rounded-[20px]': !isMobile }]"
 		mobile-sheet
 		no-padding
 	>
@@ -408,7 +408,7 @@ defineExpose({ show, hide, selectedTab, setTab })
 		<div
 			v-if="isMobile"
 			data-sheet-drag-handle
-			class="flex touch-none items-center gap-3 border-0 border-b border-solid border-surface-5 pb-4 pr-4 pt-2.5"
+			class="tabbed-modal-mobile-header flex touch-none items-center gap-3 border-0 border-b border-solid border-surface-5 pb-4 pr-4 pt-2.5"
 			:class="showMobileDetail ? 'pl-3' : 'pl-5'"
 		>
 			<button
@@ -451,13 +451,13 @@ defineExpose({ show, hide, selectedTab, setTab })
 		<div ref="layoutRoot" class="relative min-h-0 overflow-hidden" :class="gridClass">
 			<div
 				v-show="!showMobileDetail"
-				class="relative flex min-h-0 min-w-0 flex-col bg-surface-3"
+				class="tabbed-modal-sidebar relative flex min-h-0 min-w-0 flex-col bg-surface-3"
 				:class="sidebarClass"
 			>
 				<div
 					v-if="!isMobile"
 					aria-hidden="true"
-					class="pointer-events-none absolute inset-y-0 right-0 border-0 border-r border-solid border-surface-5"
+					class="tabbed-modal-sidebar-divider pointer-events-none absolute inset-y-0 right-0 border-0 border-r border-solid border-surface-5"
 				/>
 				<slot name="sidebar-header" />
 				<div v-if="layout === 'rail'" class="flex shrink-0 flex-col gap-1 px-3 pb-1">
@@ -498,7 +498,7 @@ defineExpose({ show, hide, selectedTab, setTab })
 					>
 						<div
 							v-if="showSidebarTopFade"
-							class="pointer-events-none absolute left-0 right-0 top-0 z-10 h-4 bg-gradient-to-b from-surface-3 to-transparent"
+							class="tabbed-modal-sidebar-fade pointer-events-none absolute left-0 right-0 top-0 z-10 h-4 bg-gradient-to-b from-surface-3 to-transparent"
 						/>
 					</Transition>
 
@@ -583,7 +583,7 @@ defineExpose({ show, hide, selectedTab, setTab })
 								{{ formatMessage(group[0].tab.category) }}
 							</div>
 							<div
-								class="flex flex-col overflow-hidden rounded-2xl border border-solid border-surface-5 bg-surface-2"
+								class="tabbed-modal-mobile-group flex flex-col overflow-hidden rounded-2xl border border-solid border-surface-5 bg-surface-2"
 							>
 								<component
 									:is="tab.href ? 'a' : 'button'"
@@ -679,7 +679,7 @@ defineExpose({ show, hide, selectedTab, setTab })
 			</div>
 			<div
 				v-show="showContent"
-				class="relative min-h-0 min-w-0 bg-surface-2"
+				class="tabbed-modal-content relative min-h-0 min-w-0 bg-surface-2"
 				:class="{ 'flex-1': isMobile }"
 			>
 				<Transition
@@ -692,7 +692,7 @@ defineExpose({ show, hide, selectedTab, setTab })
 				>
 					<div
 						v-if="showTopFade"
-						class="pointer-events-none absolute left-0 right-0 top-0 z-10 h-4 bg-gradient-to-b from-surface-2 to-transparent"
+						class="tabbed-modal-content-fade-top pointer-events-none absolute left-0 right-0 top-0 z-10 h-4 bg-gradient-to-b from-surface-2 to-transparent"
 					/>
 				</Transition>
 
@@ -730,7 +730,7 @@ defineExpose({ show, hide, selectedTab, setTab })
 				>
 					<div
 						v-if="showBottomFade"
-						class="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-14 bg-gradient-to-t from-surface-2 to-transparent"
+						class="tabbed-modal-content-fade-bottom pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-14 bg-gradient-to-t from-surface-2 to-transparent"
 					/>
 				</Transition>
 			</div>
@@ -762,5 +762,105 @@ defineExpose({ show, hide, selectedTab, setTab })
 .tabbed-modal-scrollbar::-webkit-scrollbar-thumb {
 	border-radius: 8px;
 	background: var(--surface-5);
+}
+
+:global(html.app-frosted:not(.retro-mode) .tabbed-modal.modal-body) {
+	background-color: var(--md-sys-color-surface-container-low) !important;
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem) !important;
+}
+
+@media screen and (max-width: 640px) {
+	:global(html.app-frosted:not(.retro-mode) .tabbed-modal.modal-body) {
+		border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem)
+			var(--md-sys-shape-corner-extra-large, 1.75rem) 0 0 !important;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-mobile-header {
+	background: var(--glass-surface-elevated);
+	backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.3);
+	-webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.3);
+	border-bottom-color: var(--glass-border);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-sidebar {
+	background-color: var(--md-sys-color-surface-container);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-sidebar-divider {
+	border-right-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-sidebar-fade {
+	background: linear-gradient(to bottom, var(--md-sys-color-surface-container), transparent);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-mobile-group {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-tab {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+html.app-frosted:not(.retro-mode)
+	.tabbed-modal-tab:hover:not(.tabbed-modal-tab--selected):not(.tabbed-modal-tab--orange) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode)
+	.tabbed-modal-tab.tabbed-modal-tab--selected:not(.tabbed-modal-tab--orange) {
+	background-color: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-tab:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-content {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-content-fade-top {
+	background: linear-gradient(to bottom, var(--md-sys-color-surface-container-low), transparent);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-content-fade-bottom {
+	background: linear-gradient(to top, var(--md-sys-color-surface-container-low), transparent);
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-scrollbar {
+	scrollbar-color: var(--md-sys-color-outline-variant) transparent;
+}
+
+html.app-frosted:not(.retro-mode) .tabbed-modal-scrollbar::-webkit-scrollbar-thumb {
+	background: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .tabbed-modal-mobile-header {
+	background: var(--md-sys-color-surface-container);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .tabbed-modal-mobile-header {
+		background: var(--md-sys-color-surface-container);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tabbed-modal-tab {
+		transition: none !important;
+		transform: none !important;
+	}
 }
 </style>

@@ -15,8 +15,15 @@ const messages = defineMessages({
 </script>
 
 <template>
-	<div class="mb-2 flex gap-2 px-3 text-sm text-secondary opacity-80">
+	<div class="m3-persistence-note mb-2 flex gap-2 px-3 text-sm text-secondary opacity-80">
 		<InfoIcon class="mt-0.5 size-4 shrink-0" />
 		<span>{{ formatMessage(messages.persistenceNote) }}</span>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-persistence-note {
+	color: var(--md-sys-color-on-surface-variant);
+	opacity: 1;
+}
+</style>

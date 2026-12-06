@@ -155,7 +155,7 @@ function getProjectCardTags(result: Labrinth.Search.v3.ResultSearchProject, disp
 	<template v-if="ctx.installContext?.value && ctx.variant !== 'web'">
 		<div
 			ref="stickyInstallHeaderRef"
-			class="sticky top-0 z-20 -mx-6 -mt-6 mb-4 rounded-tl-[--radius-xl] border-0 border-b border-solid bg-surface-1 px-6 py-4 border-surface-5"
+			class="m3-sticky-install-header sticky top-0 z-20 -mx-6 -mt-6 mb-4 rounded-tl-[--radius-xl] border-0 border-b border-solid bg-surface-1 px-6 py-4 border-surface-5"
 			:class="[isInstallHeaderStuck ? 'border-t' : '']"
 		>
 			<BrowseInstallHeader />
@@ -170,112 +170,119 @@ function getProjectCardTags(result: Labrinth.Search.v3.ResultSearchProject, disp
 		animate-collapse
 	/>
 
-	<Input
-		v-model="ctx.query.value"
-		:icon="SearchIcon"
-		type="text"
-		autocomplete="off"
-		:placeholder="
-			formatMessage(messages.searchPlaceholder, {
-				projectType: formatProjectTypeSentence(formatMessage, ctx.projectType.value, 2),
-			})
-		"
-		clearable
-		wrapper-class="w-full"
-		size="large"
-		@clear="ctx.clearSearch()"
-	/>
-
-	<Admonition
-		v-if="ctx.linkOverridesAdvancedPrefs.value"
-		type="info"
-		:header="formatMessage(messages.linkOverridingPreferences)"
-		inline-actions
-		center-content
+	<div
+		class="m3-browse-filter-chrome flex flex-col gap-2"
+		:class="{
+			'm3-browse-filter-chrome--sticky': !ctx.installContext?.value && ctx.variant !== 'web',
+		}"
 	>
-		<template #actions>
-			<Button type="colored" color="blue" @click="ctx.applySavedAdvancedPrefs()">
-				<RotateCounterClockwiseIcon />
-				{{ formatMessage(messages.applySavedPreferences) }}
-			</Button>
-		</template>
-	</Admonition>
-
-	<div class="flex flex-wrap items-center gap-2">
-		<Combobox
-			:model-value="ctx.effectiveCurrentSortType.value"
-			:options="sortOptions"
-			trigger-type="base"
-			:class="
-				ctx.variant === 'web'
-					? '!w-[16rem] min-w-max max-w-full flex-grow md:flex-grow-0'
-					: '!w-[16rem] min-w-max max-w-full'
+		<Input
+			v-model="ctx.query.value"
+			:icon="SearchIcon"
+			type="text"
+			autocomplete="off"
+			:placeholder="
+				formatMessage(messages.searchPlaceholder, {
+					projectType: formatProjectTypeSentence(formatMessage, ctx.projectType.value, 2),
+				})
 			"
-			@update:model-value="(val: SortType) => (ctx.effectiveCurrentSortType.value = val)"
-		>
-			<template #prefix>
-				<span class="font-semibold text-primary">{{
-					formatMessage(commonMessages.sortByLabel)
-				}}</span>
-			</template>
-		</Combobox>
+			clearable
+			wrapper-class="w-full"
+			size="large"
+			@clear="ctx.clearSearch()"
+		/>
 
-		<Combobox
-			:model-value="ctx.maxResults.value"
-			:options="maxResultsOptions"
-			trigger-type="base"
-			:class="
-				ctx.variant === 'web'
-					? '!w-[9rem] min-w-max max-w-full flex-grow md:flex-grow-0'
-					: '!w-[9rem] min-w-max max-w-full'
-			"
-			:placeholder="formatMessage(commonMessages.viewLabel)"
-			@update:model-value="(val: number) => (ctx.maxResults.value = val)"
+		<Admonition
+			v-if="ctx.linkOverridesAdvancedPrefs.value"
+			type="info"
+			:header="formatMessage(messages.linkOverridingPreferences)"
+			inline-actions
+			center-content
 		>
-			<template #prefix>
-				<span class="font-semibold text-primary">{{ formatMessage(messages.viewPrefix) }}</span>
+			<template #actions>
+				<Button type="colored" color="blue" @click="ctx.applySavedAdvancedPrefs()">
+					<RotateCounterClockwiseIcon />
+					{{ formatMessage(messages.applySavedPreferences) }}
+				</Button>
 			</template>
-		</Combobox>
+		</Admonition>
 
-		<div v-if="ctx.filtersMenuOpen && !ctx.filtersMenuOpen.value" class="lg:hidden">
-			<Button @click="ctx.filtersMenuOpen.value = true">
-				{{ formatMessage(messages.filterResults) }}
-			</Button>
+		<div class="flex flex-wrap items-center gap-2">
+			<Combobox
+				:model-value="ctx.effectiveCurrentSortType.value"
+				:options="sortOptions"
+				trigger-type="base"
+				:class="
+					ctx.variant === 'web'
+						? '!w-[16rem] min-w-max max-w-full flex-grow md:flex-grow-0'
+						: '!w-[16rem] min-w-max max-w-full'
+				"
+				@update:model-value="(val: SortType) => (ctx.effectiveCurrentSortType.value = val)"
+			>
+				<template #prefix>
+					<span class="font-semibold text-primary">{{
+						formatMessage(commonMessages.sortByLabel)
+					}}</span>
+				</template>
+			</Combobox>
+
+			<Combobox
+				:model-value="ctx.maxResults.value"
+				:options="maxResultsOptions"
+				trigger-type="base"
+				:class="
+					ctx.variant === 'web'
+						? '!w-[9rem] min-w-max max-w-full flex-grow md:flex-grow-0'
+						: '!w-[9rem] min-w-max max-w-full'
+				"
+				:placeholder="formatMessage(commonMessages.viewLabel)"
+				@update:model-value="(val: number) => (ctx.maxResults.value = val)"
+			>
+				<template #prefix>
+					<span class="font-semibold text-primary">{{ formatMessage(messages.viewPrefix) }}</span>
+				</template>
+			</Combobox>
+
+			<div v-if="ctx.filtersMenuOpen && !ctx.filtersMenuOpen.value" class="lg:hidden">
+				<Button @click="ctx.filtersMenuOpen.value = true">
+					{{ formatMessage(messages.filterResults) }}
+				</Button>
+			</div>
+
+			<IconButton
+				v-if="ctx.cycleDisplayMode"
+				label="Change display mode"
+				@click="ctx.cycleDisplayMode!()"
+			>
+				<slot name="display-mode-icon" />
+			</IconButton>
+
+			<Pagination
+				:page="ctx.currentPage.value"
+				:count="ctx.pageCount.value"
+				:class="ctx.variant === 'web' ? 'mx-auto sm:ml-auto sm:mr-0' : 'ml-auto'"
+				@switch-page="ctx.setPage"
+			/>
 		</div>
 
-		<IconButton
-			v-if="ctx.cycleDisplayMode"
-			label="Change display mode"
-			@click="ctx.cycleDisplayMode!()"
-		>
-			<slot name="display-mode-icon" />
-		</IconButton>
-
-		<Pagination
-			:page="ctx.currentPage.value"
-			:count="ctx.pageCount.value"
-			:class="ctx.variant === 'web' ? 'mx-auto sm:ml-auto sm:mr-0' : 'ml-auto'"
-			@switch-page="ctx.setPage"
+		<SearchFilterControl
+			v-if="ctx.isServerType.value"
+			v-model:selected-filters="ctx.serverCurrentFilters.value"
+			:filters="ctx.serverFilterTypes.value"
+			:project-type="ctx.projectType.value"
+			:provided-filters="[]"
+			:overridden-provided-filter-types="[]"
+		/>
+		<SearchFilterControl
+			v-else
+			v-model:selected-filters="activeFilterSelection"
+			:filters="activeFilterTypes"
+			:project-type="ctx.projectType.value"
+			:provided-filters="ctx.providedFilters?.value ?? []"
+			:overridden-provided-filter-types="ctx.overriddenProvidedFilterTypes.value"
+			:provided-message="lockedMessages?.providedBy"
 		/>
 	</div>
-
-	<SearchFilterControl
-		v-if="ctx.isServerType.value"
-		v-model:selected-filters="ctx.serverCurrentFilters.value"
-		:filters="ctx.serverFilterTypes.value"
-		:project-type="ctx.projectType.value"
-		:provided-filters="[]"
-		:overridden-provided-filter-types="[]"
-	/>
-	<SearchFilterControl
-		v-else
-		v-model:selected-filters="activeFilterSelection"
-		:filters="activeFilterTypes"
-		:project-type="ctx.projectType.value"
-		:provided-filters="ctx.providedFilters?.value ?? []"
-		:overridden-provided-filter-types="ctx.overriddenProvidedFilterTypes.value"
-		:provided-message="lockedMessages?.providedBy"
-	/>
 
 	<div class="search mt-1 [overflow-anchor:none]">
 		<section v-if="ctx.loading.value" class="offline">
@@ -447,3 +454,48 @@ function getProjectCardTags(result: Labrinth.Search.v3.ResultSearchProject, disp
 
 	<slot name="after" />
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-sticky-install-header {
+	border-top-left-radius: 0;
+	background-color: var(--glass-surface-chrome);
+	border-color: var(--glass-border);
+	box-shadow: var(--glass-specular);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+}
+
+html.app-frosted:not(.retro-mode) .m3-browse-filter-chrome {
+	padding: 0.75rem;
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	background-color: var(--glass-surface-chrome);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+}
+
+@media (min-height: 540px) {
+	html.app-frosted:not(.retro-mode) .m3-browse-filter-chrome--sticky {
+		position: sticky;
+		top: 0.5rem;
+		z-index: 15;
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-sticky-install-header,
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-browse-filter-chrome {
+	background-color: var(--md-sys-color-surface-container-low);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-sticky-install-header,
+	html.app-frosted:not(.retro-mode) .m3-browse-filter-chrome {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

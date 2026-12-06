@@ -105,4 +105,192 @@ export const appearanceSettingsMessages = defineMessages({
 		defaultMessage:
 			"Use your operating system's title bar and window controls. Requires an app restart.",
 	},
+	backgroundTitle: {
+		id: 'app.appearance-settings.background.title',
+		defaultMessage: 'Custom background',
+	},
+	backgroundDescription: {
+		id: 'app.appearance-settings.background.description',
+		defaultMessage:
+			'Display a custom wallpaper behind frosted desktop surfaces and tune glass blur and opacity.',
+	},
+	backgroundPreviewAriaLabel: {
+		id: 'app.appearance-settings.background.preview.aria-label',
+		defaultMessage: 'Custom background and frosted glass preview',
+	},
+	backgroundPreviewPillLabel: {
+		id: 'app.appearance-settings.background.preview.pill-label',
+		defaultMessage: 'Frosted glass preview',
+	},
+	backgroundPreviewEmptyLabel: {
+		id: 'app.appearance-settings.background.preview.empty-label',
+		defaultMessage: 'No background image selected',
+	},
+	backgroundPreviewOpaqueBadge: {
+		id: 'app.appearance-settings.background.preview.opaque-badge',
+		defaultMessage: 'Opaque fallback',
+	},
+	backgroundPreviewReadout: {
+		id: 'app.appearance-settings.background.preview.readout',
+		defaultMessage: '{blur} px · {opacity}%',
+	},
+	backgroundChooseImage: {
+		id: 'app.appearance-settings.background.choose-image',
+		defaultMessage: 'Choose image',
+	},
+	backgroundReset: {
+		id: 'app.appearance-settings.background.reset',
+		defaultMessage: 'Reset background',
+	},
+	backgroundBlurTitle: {
+		id: 'app.appearance-settings.background.blur.title',
+		defaultMessage: 'Blur intensity',
+	},
+	backgroundBlurDescription: {
+		id: 'app.appearance-settings.background.blur.description',
+		defaultMessage: 'Controls how strongly frosted chrome blurs the background behind it.',
+	},
+	backgroundBlurValue: {
+		id: 'app.appearance-settings.background.blur.value',
+		defaultMessage: '{value} px',
+	},
+	backgroundGlassOpacityTitle: {
+		id: 'app.appearance-settings.background.glass-opacity.title',
+		defaultMessage: 'Frosted glass opacity',
+	},
+	backgroundGlassOpacityDescription: {
+		id: 'app.appearance-settings.background.glass-opacity.description',
+		defaultMessage: 'Adjusts the surface tint density over the blurred backdrop.',
+	},
+	backgroundDimTitle: {
+		id: 'app.appearance-settings.background.dim.title',
+		defaultMessage: 'Background dim',
+	},
+	backgroundDimDescription: {
+		id: 'app.appearance-settings.background.dim.description',
+		defaultMessage: 'Darkens the wallpaper scrim so content cards and labels remain legible.',
+	},
+	backgroundPercentValue: {
+		id: 'app.appearance-settings.background.percent-value',
+		defaultMessage: '{value}%',
+	},
+	backgroundOpaqueFallbackAdvancedOff: {
+		id: 'app.appearance-settings.background.opaque-fallback.advanced-off',
+		defaultMessage:
+			'Advanced rendering is disabled, so glass blur uses the opaque Material 3 fallback.',
+	},
+	backgroundOpaqueFallbackReducedTransparency: {
+		id: 'app.appearance-settings.background.opaque-fallback.reduced-transparency',
+		defaultMessage:
+			'Reduced transparency is active in your system settings, so glass blur uses the opaque Material 3 fallback.',
+	},
+	dynamicColorTitle: {
+		id: 'app.appearance-settings.dynamic-color.title',
+		defaultMessage: 'Dynamic color',
+	},
+	dynamicColorDescription: {
+		id: 'app.appearance-settings.dynamic-color.description',
+		defaultMessage:
+			'Generate Material You accent and tonal surfaces from your background, a custom accent color, or Modrinth green.',
+	},
+	dynamicColorModeAriaLabel: {
+		id: 'app.appearance-settings.dynamic-color.mode.aria-label',
+		defaultMessage: 'Dynamic color source',
+	},
+	dynamicColorModeAuto: {
+		id: 'app.appearance-settings.dynamic-color.mode.auto',
+		defaultMessage: 'Auto from background',
+	},
+	dynamicColorModeCustom: {
+		id: 'app.appearance-settings.dynamic-color.mode.custom',
+		defaultMessage: 'Custom accent',
+	},
+	dynamicColorModeBrand: {
+		id: 'app.appearance-settings.dynamic-color.mode.brand',
+		defaultMessage: 'Modrinth green',
+	},
+	dynamicColorCustomPickerLabel: {
+		id: 'app.appearance-settings.dynamic-color.custom.picker-label',
+		defaultMessage: 'Accent color',
+	},
+	dynamicColorCustomPickerAriaLabel: {
+		id: 'app.appearance-settings.dynamic-color.custom.picker-aria-label',
+		defaultMessage: 'Choose custom accent color',
+	},
+	dynamicColorCustomHexLabel: {
+		id: 'app.appearance-settings.dynamic-color.custom.hex-label',
+		defaultMessage: 'Hex color',
+	},
+	dynamicColorCustomHexPlaceholder: {
+		id: 'app.appearance-settings.dynamic-color.custom.hex-placeholder',
+		defaultMessage: '#1BD96A',
+	},
+	dynamicColorCustomHexError: {
+		id: 'app.appearance-settings.dynamic-color.custom.hex-error',
+		defaultMessage: 'Enter a valid 3- or 6-digit hex color such as #1BD96A.',
+	},
+	dynamicColorSwatchesLabel: {
+		id: 'app.appearance-settings.dynamic-color.swatches.label',
+		defaultMessage: 'Curated presets',
+	},
+	dynamicColorPaletteTitle: {
+		id: 'app.appearance-settings.dynamic-color.palette.title',
+		defaultMessage: 'Active Material You palette',
+	},
+	dynamicColorSeedLabel: {
+		id: 'app.appearance-settings.dynamic-color.palette.seed',
+		defaultMessage: 'Seed {hex}',
+	},
+	dynamicColorRolePrimary: {
+		id: 'app.appearance-settings.dynamic-color.role.primary',
+		defaultMessage: 'Primary',
+	},
+	dynamicColorRoleContainer: {
+		id: 'app.appearance-settings.dynamic-color.role.container',
+		defaultMessage: 'Container',
+	},
+	dynamicColorRoleSecondary: {
+		id: 'app.appearance-settings.dynamic-color.role.secondary',
+		defaultMessage: 'Secondary',
+	},
+	dynamicColorRoleTertiary: {
+		id: 'app.appearance-settings.dynamic-color.role.tertiary',
+		defaultMessage: 'Tertiary',
+	},
+	dynamicColorRoleSurface: {
+		id: 'app.appearance-settings.dynamic-color.role.surface',
+		defaultMessage: 'Surface',
+	},
+	swatchModrinthGreen: {
+		id: 'app.appearance-settings.dynamic-color.swatch.modrinth-green',
+		defaultMessage: 'Modrinth Green',
+	},
+	swatchOceanBlue: {
+		id: 'app.appearance-settings.dynamic-color.swatch.ocean-blue',
+		defaultMessage: 'Ocean Blue',
+	},
+	swatchCobaltIndigo: {
+		id: 'app.appearance-settings.dynamic-color.swatch.cobalt-indigo',
+		defaultMessage: 'Cobalt Indigo',
+	},
+	swatchAmethystViolet: {
+		id: 'app.appearance-settings.dynamic-color.swatch.amethyst-violet',
+		defaultMessage: 'Amethyst Violet',
+	},
+	swatchRoseBerry: {
+		id: 'app.appearance-settings.dynamic-color.swatch.rose-berry',
+		defaultMessage: 'Rose Berry',
+	},
+	swatchCrimsonCoral: {
+		id: 'app.appearance-settings.dynamic-color.swatch.crimson-coral',
+		defaultMessage: 'Crimson Coral',
+	},
+	swatchAmberGold: {
+		id: 'app.appearance-settings.dynamic-color.swatch.amber-gold',
+		defaultMessage: 'Amber Gold',
+	},
+	swatchSeafoamTeal: {
+		id: 'app.appearance-settings.dynamic-color.swatch.seafoam-teal',
+		defaultMessage: 'Seafoam Teal',
+	},
 })

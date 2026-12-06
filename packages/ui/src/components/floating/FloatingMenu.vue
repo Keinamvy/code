@@ -269,7 +269,9 @@ defineExpose({ show, hide: close })
 					<div
 						:class="[
 							'relative overflow-visible',
-							bare ? undefined : 'v-popper__inner text-sm font-medium text-contrast',
+							bare
+								? undefined
+								: 'v-popper__inner floating-menu-surface m3-glass-elevated text-sm font-medium text-contrast',
 							panelClass,
 						]"
 					>
@@ -288,3 +290,41 @@ defineExpose({ show, hide: close })
 		</Teleport>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .floating-menu-surface {
+	background: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .floating-menu-surface > .tooltip-arrow {
+	background-color: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .floating-menu-surface {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .floating-menu-surface > .tooltip-arrow {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .floating-menu-surface {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .floating-menu-surface > .tooltip-arrow {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+</style>

@@ -304,4 +304,43 @@ defineExpose({ show, edit, hide, next, previous, markSavedAndView })
 .viewer-heading-text {
 	filter: drop-shadow(0 2px 3px rgb(0 0 0 / 90%));
 }
+
+html.app-frosted:not(.retro-mode) .viewer-heading-text {
+	padding: 0.625rem 1rem;
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	background-color: var(--glass-surface-overlay);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+	backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .viewer-heading-text h2 {
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .viewer-heading-text p {
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .viewer-heading-text {
+	background-color: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .viewer-heading-text {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .viewer-heading-text {
+		transition: none;
+	}
+}
 </style>

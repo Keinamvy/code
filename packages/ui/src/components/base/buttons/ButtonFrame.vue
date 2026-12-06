@@ -12,7 +12,7 @@ import type {
 
 const baseClasses = [
 	// Base
-	'relative inline-flex min-w-0 shrink-0 items-center justify-center',
+	'button-frame relative inline-flex min-w-0 shrink-0 items-center justify-center',
 	'whitespace-nowrap border-0 no-underline',
 	// Interactions
 	'touch-manipulation cursor-pointer select-none transition-[background-color,color,box-shadow,filter,opacity,transform] duration-150 ease-out',
@@ -123,6 +123,8 @@ defineExpose({ element })
 		:is="as"
 		ref="element"
 		data-button
+		:data-color="props.color ?? 'brand'"
+		:data-interaction="props.type === 'quiet' ? props.interaction : undefined"
 		:type="props.nativeType"
 		:class="classes"
 		:style="style"
@@ -169,5 +171,224 @@ defineExpose({ element })
 
 .button-frame--quiet {
 	color: var(--button-color, var(--color-base));
+}
+
+html.app-frosted:not(.retro-mode) .button-frame {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	transition:
+		background-color 180ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		background-image 180ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		color 180ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		border-color 180ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		box-shadow 180ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		transform var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1));
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-frame:not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible) {
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-frame:not(:disabled):not([aria-disabled='true']):focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: 2px;
+	--tw-ring-shadow: 0 0 #0000;
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--base {
+	background-color: var(--md-sys-color-surface-container-high);
+	color: var(--md-sys-color-on-surface);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-frame--base:not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible) {
+	background-color: var(--md-sys-color-surface-container-highest);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--base > svg {
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored {
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.14),
+		0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored::before {
+	display: none;
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-frame--colored:not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible) {
+	background-image: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08));
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.22),
+		0 2px 6px rgba(0, 0, 0, 0.24);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored[data-color='brand'] {
+	background-color: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored[data-color='red'] {
+	background-color: var(--md-sys-color-error);
+	color: var(--md-sys-color-on-error);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored[data-color='orange'] {
+	color: #140d04;
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored[data-color='medal_promotion'] {
+	background-color: var(--md-sys-color-tertiary);
+	color: var(--md-sys-color-on-tertiary);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored[data-color='green'] {
+	color: #042111;
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--colored[data-color='blue'],
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--colored[data-color='purple'] {
+	color: #ffffff;
+}
+
+html.app-frosted:is(.dark-mode, .oled-mode):not(.retro-mode)
+	.button-frame--colored[data-color='blue'] {
+	color: #08192e;
+}
+
+html.app-frosted:is(.dark-mode, .oled-mode):not(.retro-mode)
+	.button-frame--colored[data-color='purple'] {
+	color: #1c0933;
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored-text {
+	border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 70%, transparent);
+	box-shadow: none;
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-frame--colored-text:not(:disabled):not([aria-disabled='true']):is(
+		:hover,
+		:focus-visible
+	) {
+	background-image: linear-gradient(
+		color-mix(in srgb, currentColor 8%, transparent),
+		color-mix(in srgb, currentColor 8%, transparent)
+	);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored-text[data-color='brand'] {
+	background-color: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--colored-text[data-color='red'] {
+	background-color: var(--md-sys-color-error-container);
+	color: var(--md-sys-color-on-error-container);
+}
+
+html.app-frosted.light-mode:not(.retro-mode)
+	.button-frame--colored-text:not([data-color='brand']):not([data-color='red']) {
+	color: var(--md-sys-color-on-surface);
+	background-color: color-mix(
+		in srgb,
+		var(--button-color) 18%,
+		var(--md-sys-color-surface-container-high)
+	);
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-frame--colored-text:not([data-color='brand']):not([data-color='red']) {
+	color: var(--button-color);
+	background-color: color-mix(
+		in srgb,
+		var(--button-color) 16%,
+		var(--md-sys-color-surface-container-high)
+	);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--outlined {
+	border: 1px solid var(--button-color, var(--md-sys-color-outline));
+	color: var(--button-color, var(--md-sys-color-on-surface));
+	box-shadow: none;
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-frame--outlined:not(:disabled):not([aria-disabled='true']):is(:hover, :focus-visible) {
+	background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='brand'],
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--quiet[data-color='brand'] {
+	color: var(--md-sys-color-primary);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='brand'] {
+	border-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='red'],
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--quiet[data-color='red'] {
+	color: var(--md-sys-color-error);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='red'] {
+	border-color: var(--md-sys-color-error);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='orange'],
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--quiet[data-color='orange'] {
+	color: var(--color-orange-700);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='orange'] {
+	border-color: var(--color-orange-600);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='medal_promotion'],
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--quiet[data-color='medal_promotion'] {
+	color: var(--md-sys-color-tertiary);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='medal_promotion'] {
+	border-color: var(--md-sys-color-tertiary);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='green'],
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--quiet[data-color='green'] {
+	color: var(--color-green-800);
+}
+
+html.app-frosted.light-mode:not(.retro-mode) .button-frame--outlined[data-color='green'] {
+	border-color: var(--color-green-700);
+}
+
+html.app-frosted:not(.retro-mode) .button-frame--quiet {
+	color: var(--button-color, var(--md-sys-color-on-surface-variant));
+}
+
+html.app-frosted:not(.retro-mode)
+	.button-frame--quiet[data-interaction='surface']:not(:disabled):not([aria-disabled='true']):is(
+		:hover,
+		:focus-visible
+	) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.button-frame {
+		transition: none !important;
+		transform: none !important;
+	}
 }
 </style>

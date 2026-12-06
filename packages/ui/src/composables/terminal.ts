@@ -18,14 +18,29 @@ export function getCssVar(name: string, fallback: string): string {
 }
 
 function buildTerminalTheme() {
+	const rootClasses = typeof document !== 'undefined' ? document.documentElement.classList : null
+	const isFrostedLight =
+		Boolean(rootClasses?.contains('app-frosted')) &&
+		Boolean(rootClasses?.contains('light-mode')) &&
+		!rootClasses?.contains('retro-mode')
+
 	const surface2 = getCssVar('--surface-2', '#1d1f23')
 	const surface5 = getCssVar('--surface-5', '#42444a')
-	const textDefault = getCssVar('--color-text-default', '#b0bac5')
+	const rawTextDefault = getCssVar('--color-text-default', '#b0bac5')
+	const textDefault = rawTextDefault.startsWith('color-mix(')
+		? getCssVar('--md-sys-color-on-surface', '#dfe4dc')
+		: rawTextDefault
 	const textTertiary = getCssVar('--color-text-tertiary', '#96a2b0')
 	const textPrimary = getCssVar('--color-text-primary', '#ffffff')
-	const red = getCssVar('--color-red', '#ff496e')
-	const orange = getCssVar('--color-orange', '#ffa347')
-	const green = getCssVar('--color-green', '#1bd96a')
+	const red = isFrostedLight
+		? getCssVar('--color-red-700', '#b7193d')
+		: getCssVar('--color-red', '#ff496e')
+	const orange = isFrostedLight
+		? getCssVar('--color-orange-700', '#a44419')
+		: getCssVar('--color-orange', '#ffa347')
+	const green = isFrostedLight
+		? getCssVar('--color-green-800', '#0a7141')
+		: getCssVar('--color-green', '#1bd96a')
 	const blue = getCssVar('--color-blue', '#4a9eff')
 	const purple = getCssVar('--color-purple', '#bc3fbc')
 
@@ -87,6 +102,7 @@ export function useTerminal(options: UseTerminalOptions): UseTerminalReturn {
 
 	let resizeObserver: ResizeObserver | null = null
 	let themeObserver: MutationObserver | null = null
+	let themeRefreshFrame: number | null = null
 	let wheelHandler: ((e: WheelEvent) => void) | null = null
 	let hasWritten = false
 	const pendingWrites: Array<{ data: string; newline: boolean }> = []
@@ -244,11 +260,17 @@ export function useTerminal(options: UseTerminalOptions): UseTerminalReturn {
 		resizeObserver.observe(container)
 
 		themeObserver = new MutationObserver(() => {
-			term.options.theme = buildTerminalTheme()
+			if (themeRefreshFrame !== null) return
+			themeRefreshFrame = requestAnimationFrame(() => {
+				themeRefreshFrame = null
+				if (terminal.value) {
+					terminal.value.options.theme = buildTerminalTheme()
+				}
+			})
 		})
 		themeObserver.observe(document.documentElement, {
 			attributes: true,
-			attributeFilter: ['data-theme', 'class'],
+			attributeFilter: ['data-theme', 'class', 'style'],
 		})
 
 		options.onReady?.(term)
@@ -258,6 +280,10 @@ export function useTerminal(options: UseTerminalOptions): UseTerminalReturn {
 		if (wheelHandler && options.container.value) {
 			options.container.value.removeEventListener('wheel', wheelHandler)
 			wheelHandler = null
+		}
+		if (themeRefreshFrame !== null) {
+			cancelAnimationFrame(themeRefreshFrame)
+			themeRefreshFrame = null
 		}
 		resizeObserver?.disconnect()
 		resizeObserver = null

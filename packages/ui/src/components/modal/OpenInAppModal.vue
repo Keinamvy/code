@@ -34,9 +34,11 @@
 					</h2>
 
 					<div
-						class="flex flex-col items-center gap-4 bg-surface-3 rounded-3xl border border-solid border-surface-5 p-6"
+						class="open-in-app-card flex flex-col items-center gap-4 bg-surface-3 rounded-3xl border border-solid border-surface-5 p-6"
 					>
-						<div class="flex items-center gap-3 rounded-xl bg-surface-2 p-3 w-full">
+						<div
+							class="open-in-app-server-pill flex items-center gap-3 rounded-xl bg-surface-2 p-3 w-full"
+						>
 							<Avatar :src="serverProject.icon" :alt="serverProject.name" size="48px" />
 							<div class="flex flex-col gap-1">
 								<span class="font-semibold text-contrast">{{ serverProject.name }}</span>
@@ -329,5 +331,57 @@ defineExpose({ show, hide, open })
 	font-weight: 700;
 	color: var(--color-contrast);
 	z-index: 1;
+}
+
+html.app-frosted:not(.retro-mode) .fullscreen-overlay {
+	background: color-mix(in srgb, var(--md-sys-color-scrim, #000000) 56%, transparent);
+	backdrop-filter: blur(calc(var(--glass-blur, 20px) * 0.6));
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur, 20px) * 0.6));
+}
+
+html.app-frosted:not(.retro-mode) .open-in-app-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .open-in-app-server-pill {
+	background-color: var(--md-sys-color-surface-container-high);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .countdown-bg {
+	stroke: var(--md-sys-color-surface-container-highest);
+}
+
+html.app-frosted:not(.retro-mode) .countdown-progress {
+	stroke: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) .countdown-number {
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .fullscreen-overlay {
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .fullscreen-overlay {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fullscreen-overlay,
+	.modal-content,
+	.countdown-progress {
+		transition: none !important;
+	}
 }
 </style>

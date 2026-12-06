@@ -287,8 +287,10 @@ function onInput(event: Event) {
 
 .slider-value :deep(input[type='number']) {
 	-moz-appearance: textfield;
+	appearance: textfield;
 	flex: none;
-	width: calc(var(--value-chars) * 1ch);
+	font-variant-numeric: tabular-nums;
+	width: calc(var(--value-chars) * 1ch + 0.5rem);
 
 	&::-webkit-inner-spin-button,
 	&::-webkit-outer-spin-button {
@@ -309,5 +311,24 @@ function onInput(event: Event) {
 	@media (prefers-reduced-motion) {
 		transition: none;
 	}
+}
+
+html.app-frosted:not(.retro-mode) .slider-track {
+	background-color: var(--md-sys-color-surface-container-highest);
+}
+
+html.app-frosted:not(.retro-mode) .filled-slider-track,
+html.app-frosted:not(.retro-mode) .snap-points-filled .bg-brand {
+	background-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) .slider-thumb {
+	background-color: var(--md-sys-color-primary);
+	box-shadow: 0 0 0 2px var(--md-sys-color-surface);
+}
+
+html.app-frosted:not(.retro-mode) input[type='range']:focus-visible ~ .slider-track .slider-thumb {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: 3px;
 }
 </style>

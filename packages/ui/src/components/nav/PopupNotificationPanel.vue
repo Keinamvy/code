@@ -75,7 +75,7 @@
 				/>
 				<div
 					v-else
-					class="flex w-full flex-col gap-3 overflow-hidden rounded-2xl bg-bg-raised shadow-xl border-surface-5 border-solid border p-4"
+					class="popup-notification-card m3-glass-elevated flex w-full flex-col gap-3 overflow-hidden rounded-2xl bg-bg-raised shadow-xl border-surface-5 border-solid border p-4"
 				>
 					<div class="flex flex-col gap-2 w-full">
 						<div class="flex items-center justify-between gap-2.5">
@@ -438,5 +438,53 @@ withDefaults(
 .popup-downloads-leave-to {
 	opacity: 0;
 	transform: translateX(100%);
+}
+
+html.app-frosted:not(.retro-mode) .popup-notification-card {
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	background: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .popup-notifs-enter-active,
+html.app-frosted:not(.retro-mode) .popup-notifs-leave-active,
+html.app-frosted:not(.retro-mode) .popup-notifs-move,
+html.app-frosted:not(.retro-mode) .popup-downloads-move,
+html.app-frosted:not(.retro-mode) .popup-downloads-leave-active {
+	transition: all var(--md-sys-motion-duration-medium, 320ms)
+		var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1));
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .popup-notification-card {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .popup-notification-card {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.popup-notification-group,
+	.popup-notifs-enter-active,
+	.popup-notifs-leave-active,
+	.popup-notifs-move,
+	.popup-downloads-move,
+	.popup-downloads-leave-active {
+		transition: none !important;
+	}
+
+	.popup-notifs-enter-from,
+	.popup-notifs-leave-to,
+	.popup-downloads-leave-to {
+		transform: none !important;
+	}
 }
 </style>

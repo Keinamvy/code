@@ -281,10 +281,10 @@ defineExpose({ show, hide })
 		</div>
 		<div
 			ref="contentContainer"
-			class="relative flex h-[643px] max-h-[643px] min-h-0 shrink overflow-clip bg-surface-2"
+			class="update-all-modal-body relative flex h-[643px] max-h-[643px] min-h-0 shrink overflow-clip bg-surface-2"
 		>
 			<div
-				class="flex w-full min-h-0 min-w-0 flex-col bg-surface-3"
+				class="update-all-modal-sidebar flex w-full min-h-0 min-w-0 flex-col bg-surface-3"
 				:class="{
 					'hidden @[720px]:flex @[720px]:w-[240px] @[940px]:w-[304px] @[1080px]:w-[360px]':
 						compactTable,
@@ -737,5 +737,24 @@ defineExpose({ show, hide })
 	min-height: 0;
 	flex-direction: column;
 	overflow-y: auto;
+}
+
+html.app-frosted:not(.retro-mode) .update-all-modal.modal-body {
+	background-color: var(--md-sys-color-surface-container-low) !important;
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem) !important;
+}
+
+html.app-frosted:not(.retro-mode) .update-all-modal-body {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+
+html.app-frosted:not(.retro-mode) .update-all-modal-sidebar,
+html.app-frosted:not(.retro-mode) .update-all-modal-scroll-header {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .update-all-modal-scroll-header::after {
+	background: linear-gradient(to bottom, var(--md-sys-color-surface-container-low), transparent);
 }
 </style>

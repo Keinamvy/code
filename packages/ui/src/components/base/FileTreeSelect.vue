@@ -1,11 +1,14 @@
 <template>
 	<div class="flex w-full min-w-0 flex-col gap-2">
 		<div
-			class="flex w-full min-w-0 flex-col overflow-clip"
-			:class="{ 'rounded-[20px] border border-solid border-surface-4 shadow-sm': !flush }"
+			class="m3-file-tree flex w-full min-w-0 flex-col overflow-clip"
+			:class="{
+				'm3-file-tree--framed rounded-[20px] border border-solid border-surface-4 shadow-sm':
+					!flush,
+			}"
 		>
 			<div
-				class="flex w-full min-w-0 select-none flex-row items-center justify-between bg-surface-3 p-3 font-medium"
+				class="m3-file-tree-header flex w-full min-w-0 select-none flex-row items-center justify-between bg-surface-3 p-3 font-medium"
 			>
 				<div class="flex min-w-0 flex-1 items-center gap-2.5">
 					<Checkbox
@@ -729,3 +732,16 @@ function formatModified(entry: FileTreeSelectEntry) {
 	return formatDateTime(new Date(entry.modified * 1000))
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-file-tree--framed {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-file-tree-header {
+	background-color: var(--md-sys-color-surface-container-high);
+	color: var(--md-sys-color-on-surface);
+}
+</style>

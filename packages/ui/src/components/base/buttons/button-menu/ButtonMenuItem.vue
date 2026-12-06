@@ -182,3 +182,25 @@ function handleFocus(event: FocusEvent) {
 		</button>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .button-menu-item {
+	border-radius: var(--md-sys-shape-corner-small, 0.5rem);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-item:not([data-tone]):is(:hover, :focus-visible) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-item:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.button-menu-item {
+		transition: none !important;
+	}
+}
+</style>

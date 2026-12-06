@@ -15,7 +15,7 @@ defineProps<{
 	<component
 		:is="to ? RouterLink : 'div'"
 		:to="to ?? undefined"
-		class="@container relative isolate min-h-[145px] w-full overflow-hidden rounded-[20px] border border-solid border-surface-4 bg-surface-3 p-5"
+		class="m3-server-stat-card @container relative isolate min-h-[145px] w-full overflow-hidden rounded-[20px] border border-solid border-surface-4 bg-surface-3 p-5"
 		:class="
 			to
 				? 'cursor-pointer transition-transform duration-100 hover:brightness-125 active:scale-95'
@@ -51,5 +51,37 @@ defineProps<{
 <style scoped>
 .stat-drop-shadow {
 	filter: drop-shadow(0 4px 6px var(--surface-3));
+}
+
+html.app-frosted:not(.retro-mode) .m3-server-stat-card {
+	background-color: var(--glass-surface-card);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+}
+
+html.app-frosted:not(.retro-mode) .m3-server-stat-card:is(a):hover {
+	background-color: var(--glass-surface-card-hover);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-server-stat-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-server-stat-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
 }
 </style>

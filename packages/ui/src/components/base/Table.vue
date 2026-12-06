@@ -1,14 +1,14 @@
 <template>
-	<div class="overflow-hidden rounded-2xl border border-solid border-surface-4">
+	<div class="m3-table-wrapper overflow-hidden rounded-2xl border border-solid border-surface-4">
 		<div
 			v-if="hasHeaderSlot"
-			class="border-solid border-0 border-b border-surface-4 bg-surface-3 p-4"
+			class="m3-table-top border-solid border-0 border-b border-surface-4 bg-surface-3 p-4"
 		>
 			<slot name="header" />
 		</div>
 		<div class="overflow-x-auto overflow-y-hidden">
 			<table
-				class="w-full border-separate border-spacing-0 border-surface-4"
+				class="m3-table w-full border-separate border-spacing-0 border-surface-4"
 				:class="tableLayout === 'auto' ? 'table-auto' : 'table-fixed'"
 				:style="tableMinWidth ? { minWidth: tableMinWidth } : undefined"
 			>
@@ -21,7 +21,7 @@
 					/>
 				</colgroup>
 				<thead class="">
-					<tr class="bg-surface-3">
+					<tr class="m3-table-head-row bg-surface-3">
 						<th v-if="showSelection" class="w-12">
 							<Checkbox
 								:model-value="allSelected"
@@ -129,7 +129,7 @@
 					</template>
 				</TransitionGroup>
 				<tbody v-else :ref="setListContainer">
-					<tr v-if="data.length === 0" class="bg-surface-2">
+					<tr v-if="data.length === 0" class="m3-table-row-even bg-surface-2">
 						<td :colspan="columnSpan" class="border-solid border-0 border-t border-surface-4 p-0">
 							<slot name="empty-state">
 								<div class="text-secondary flex h-64 items-center justify-center">
@@ -381,7 +381,8 @@ function isRowBelowVisible(row: T, rowIndex: number): boolean {
 }
 
 function getRowClass(row: T, rowIndex: number): string[] {
-	const baseClass = rowIndex % 2 === 0 ? 'bg-surface-2' : 'bg-surface-1.5'
+	const baseClass =
+		rowIndex % 2 === 0 ? 'm3-table-row-even bg-surface-2' : 'm3-table-row-odd bg-surface-1.5'
 	const customClass =
 		typeof props.rowClass === 'function' ? props.rowClass(row, rowIndex) : props.rowClass
 
@@ -390,7 +391,7 @@ function getRowClass(row: T, rowIndex: number): string[] {
 
 function getRowBelowClass(row: T, rowIndex: number): string[] {
 	const classes = [
-		rowIndex % 2 === 0 ? 'bg-surface-2' : 'bg-surface-1.5',
+		rowIndex % 2 === 0 ? 'm3-table-row-even bg-surface-2' : 'm3-table-row-odd bg-surface-1.5',
 		'table-row-below',
 		'transition-[filter]',
 	]
@@ -491,3 +492,30 @@ function getOppositeSortDirection(direction: SortDirection): SortDirection {
 	return direction === 'asc' ? 'desc' : 'asc'
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-table-wrapper {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	border-color: var(--md-sys-color-outline-variant);
+	background-color: var(--md-sys-color-surface-container);
+}
+
+html.app-frosted:not(.retro-mode) .m3-table-top,
+html.app-frosted:not(.retro-mode) .m3-table-head-row {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-table-row-even {
+	background-color: var(--md-sys-color-surface-container);
+}
+
+html.app-frosted:not(.retro-mode) .m3-table-row-odd {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+
+html.app-frosted:not(.retro-mode) .m3-table td,
+html.app-frosted:not(.retro-mode) .m3-table th {
+	border-color: var(--md-sys-color-outline-variant);
+}
+</style>

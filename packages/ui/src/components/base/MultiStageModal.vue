@@ -22,12 +22,16 @@
 				class="relative w-full"
 			>
 				<div
-					class="pointer-events-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-bg-raised to-transparent z-10 transition-opacity duration-200"
+					class="multistage-breadcrumb-fade pointer-events-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-bg-raised to-transparent z-10 transition-opacity duration-200"
 					:class="showLeftShadow ? 'opacity-100' : 'opacity-0'"
 				/>
 				<div
 					ref="breadcrumbScroller"
-					class="flex w-full overflow-x-auto overflow-y-hidden scrollbar-hide pr-6"
+					class="multistage-breadcrumb-scroller flex w-full overflow-x-auto overflow-y-hidden scrollbar-hide pr-6"
+					:class="{
+						'multistage-fade-left': showLeftShadow,
+						'multistage-fade-right': showRightShadow,
+					}"
 					@wheel.prevent="onBreadcrumbWheel"
 					@scroll="updateScrollShadows"
 				>
@@ -37,9 +41,10 @@
 							class="flex w-max items-center"
 						>
 							<button
-								class="bg-transparent active:scale-95 font-bold text-secondary p-0 w-max py-3 px-1"
+								class="multistage-breadcrumb-btn bg-transparent active:scale-95 font-bold text-secondary p-0 w-max py-3 px-1"
 								:class="{
-									'!text-contrast font-bold': resolveCtxFn(currentStage.id, context) === stage.id,
+									'multistage-breadcrumb-btn--active !text-contrast font-bold':
+										resolveCtxFn(currentStage.id, context) === stage.id,
 									'font-bold': resolveCtxFn(currentStage.id, context) !== stage.id,
 									'opacity-50 cursor-not-allowed': cannotNavigateToStage(index),
 								}"
@@ -57,7 +62,7 @@
 					</template>
 				</div>
 				<div
-					class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-bg-raised to-transparent z-10 transition-opacity duration-200"
+					class="multistage-breadcrumb-fade pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-bg-raised to-transparent z-10 transition-opacity duration-200"
 					:class="showRightShadow ? 'opacity-100' : 'opacity-0'"
 				/>
 			</div>
@@ -490,5 +495,68 @@ progress::-moz-progress-bar {
 
 .scrollbar-hide::-webkit-scrollbar {
 	display: none;
+}
+
+html.app-frosted:not(.retro-mode) .multistage-breadcrumb-fade {
+	display: none;
+}
+
+html.app-frosted:not(.retro-mode) .multistage-breadcrumb-scroller.multistage-fade-left {
+	mask-image: linear-gradient(to right, transparent, black 2rem, black 100%);
+	-webkit-mask-image: linear-gradient(to right, transparent, black 2rem, black 100%);
+}
+
+html.app-frosted:not(.retro-mode) .multistage-breadcrumb-scroller.multistage-fade-right {
+	mask-image: linear-gradient(to right, black 0, black calc(100% - 2rem), transparent);
+	-webkit-mask-image: linear-gradient(to right, black 0, black calc(100% - 2rem), transparent);
+}
+
+html.app-frosted:not(.retro-mode)
+	.multistage-breadcrumb-scroller.multistage-fade-left.multistage-fade-right {
+	mask-image: linear-gradient(
+		to right,
+		transparent,
+		black 2rem,
+		black calc(100% - 2rem),
+		transparent
+	);
+	-webkit-mask-image: linear-gradient(
+		to right,
+		transparent,
+		black 2rem,
+		black calc(100% - 2rem),
+		transparent
+	);
+}
+
+html.app-frosted:not(.retro-mode) .multistage-breadcrumb-btn {
+	color: var(--md-sys-color-on-surface-variant);
+	border-radius: var(--md-sys-shape-corner-small, 0.5rem);
+}
+
+html.app-frosted:not(.retro-mode) .multistage-breadcrumb-btn--active {
+	color: var(--md-sys-color-on-surface) !important;
+}
+
+html.app-frosted:not(.retro-mode) progress {
+	background-color: var(--md-sys-color-surface-container-highest);
+}
+
+html.app-frosted:not(.retro-mode) progress::-webkit-progress-bar {
+	background-color: var(--md-sys-color-surface-container-highest);
+}
+
+html.app-frosted:not(.retro-mode) progress::-webkit-progress-value {
+	background-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) progress::-moz-progress-bar {
+	background-color: var(--md-sys-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.multistage-breadcrumb-btn {
+		transform: none !important;
+	}
 }
 </style>

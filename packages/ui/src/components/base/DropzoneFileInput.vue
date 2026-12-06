@@ -2,12 +2,14 @@
 	<label
 		ref="dropTargetRef"
 		:class="[
-			'flex flex-col items-center justify-center border-2 text-contrast transition-colors',
+			'm3-dropzone flex flex-col items-center justify-center border-2 text-contrast transition-colors',
 			size === 'small' ? 'p-5' : size === 'medium' ? 'p-10' : 'p-12',
 			size === 'small' ? 'gap-2' : 'gap-4',
 			size === 'small' ? 'rounded-2xl' : 'rounded-3xl',
 			isProcessing ? 'border-solid cursor-default' : 'border-dashed cursor-pointer',
-			isHighlighted ? 'border-brand bg-brand-highlight' : 'border-surface-5 bg-surface-4',
+			isHighlighted
+				? 'm3-dropzone--highlighted border-brand bg-brand-highlight'
+				: 'border-surface-5 bg-surface-4',
 		]"
 		:aria-busy="isProcessing || undefined"
 		:data-highlighted="isHighlighted || undefined"
@@ -19,7 +21,7 @@
 	>
 		<div
 			:class="[
-				'grid place-content-center  text-brand border-brand border-solid border bg-brand-highlight',
+				'm3-dropzone-icon grid place-content-center text-brand border-brand border-solid border bg-brand-highlight',
 				size === 'small' ? 'w-10 h-10' : 'h-14 w-14',
 				size === 'small' ? 'rounded-xl' : 'rounded-2xl',
 			]"
@@ -209,3 +211,37 @@ function handleChange(e: Event) {
 	addFiles(input.files)
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-dropzone {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .m3-dropzone.m3-dropzone--highlighted {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary-container) 55%,
+		var(--md-sys-color-surface-container)
+	);
+	border-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) .m3-dropzone-icon {
+	background-color: var(--md-sys-color-primary-container);
+	border-color: transparent;
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .m3-dropzone-icon svg {
+	color: var(--md-sys-color-on-primary-container);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.m3-dropzone {
+		transition: none !important;
+	}
+}
+</style>

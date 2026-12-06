@@ -277,7 +277,7 @@ defineExpose({
 				<div
 					v-if="isOpen"
 					ref="panelRef"
-					class="fixed z-[9995] w-fit rounded-[14px] border border-surface-5 bg-surface-3 border-solid border-px p-3 shadow-2xl"
+					class="floating-panel-surface m3-glass-elevated fixed z-[9995] w-fit rounded-[14px] border border-surface-5 bg-surface-3 border-solid border-px p-3 shadow-2xl"
 					:class="panelClass"
 					:style="[panelStyle, { transformOrigin }]"
 					role="dialog"
@@ -313,4 +313,66 @@ defineExpose({
 	transform: scale(1);
 	opacity: 1;
 } */
+
+html.app-frosted:not(.retro-mode) .floating-panel-surface {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	background: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-enter-active {
+	transition:
+		transform var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)),
+		opacity var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-leave-active {
+	transition:
+		transform var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		opacity var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-enter-from,
+html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-leave-to {
+	transform: scale(0.94);
+	opacity: 0;
+}
+
+html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-enter-to,
+html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-leave-from {
+	transform: scale(1);
+	opacity: 1;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .floating-panel-surface {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .floating-panel-surface {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-enter-active,
+	html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-leave-active {
+		transition: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-enter-from,
+	html.app-frosted:not(.retro-mode) .floating-panel-surface.floating-panel-leave-to {
+		transform: none;
+	}
+}
 </style>

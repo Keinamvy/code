@@ -100,12 +100,12 @@ onUnmounted(() => resizeObserver?.disconnect())
 		ref="container"
 		role="radiogroup"
 		:aria-label="ariaLabel"
-		class="relative h-9 items-center gap-0.5 rounded-xl border border-solid border-surface-5 p-px shadow-[0_1px_3px_rgba(0,0,0,0.15)]"
+		class="segmented-control relative h-9 items-center gap-0.5 rounded-xl border border-solid border-surface-5 p-px shadow-[0_1px_3px_rgba(0,0,0,0.15)]"
 		:class="[layoutClass, { 'opacity-50': disabled }]"
 	>
 		<div
 			v-if="indicator"
-			class="indicator pointer-events-none absolute inset-y-px rounded-[10px]"
+			class="indicator segmented-indicator pointer-events-none absolute inset-y-px rounded-[10px]"
 			:class="{ 'indicator-transition': transitionsEnabled }"
 			:data-tone="indicatorTone"
 			:style="{ left: `${indicator.left}px`, right: `${indicator.right}px` }"
@@ -120,10 +120,11 @@ onUnmounted(() => resizeObserver?.disconnect())
 			role="radio"
 			:aria-checked="index === selectedIndex"
 			:interaction="index === selectedIndex ? 'none' : 'surface'"
-			class="relative z-[1] !rounded-[10px] !px-3 !font-medium disabled:!opacity-100"
+			:data-tone="indicatorTone"
+			class="segmented-item relative z-[1] !rounded-[10px] !px-3 !font-medium disabled:!opacity-100"
 			:class="[
 				index === selectedIndex && indicatorTone === 'green' ? '!text-green' : '!text-contrast',
-				{ 'flex-1': fullWidth },
+				{ 'segmented-item--selected': index === selectedIndex, 'flex-1': fullWidth },
 			]"
 			:disabled="disabled"
 			@click="selected = item"
@@ -150,5 +151,59 @@ onUnmounted(() => resizeObserver?.disconnect())
 		right 80ms cubic-bezier(0.4, 0, 0.2, 1) v-bind(rightDelay),
 		background-color 100ms ease,
 		box-shadow 100ms ease;
+}
+
+html.app-frosted:not(.retro-mode) .segmented-control {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline-variant);
+	box-shadow: none;
+	padding: 2px;
+}
+
+html.app-frosted:not(.retro-mode) .segmented-indicator {
+	top: 2px;
+	bottom: 2px;
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+html.app-frosted:not(.retro-mode) .segmented-indicator[data-tone='green'] {
+	background-color: var(--md-sys-color-primary-container);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.app-frosted:not(.retro-mode) .segmented-indicator[data-tone='neutral'] {
+	background-color: var(--md-sys-color-surface-container-highest);
+	box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .segmented-item {
+	border-radius: var(--md-sys-shape-corner-full, 9999px) !important;
+	color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+html.app-frosted:not(.retro-mode) .segmented-item.segmented-item--selected[data-tone='green'] {
+	color: var(--md-sys-color-on-primary-container) !important;
+}
+
+html.app-frosted:not(.retro-mode) .segmented-item.segmented-item--selected[data-tone='neutral'] {
+	color: var(--md-sys-color-on-surface) !important;
+}
+
+html.app-frosted:not(.retro-mode) .indicator-transition {
+	transition:
+		left var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)) v-bind(leftDelay),
+		right var(--md-sys-motion-duration-medium, 280ms)
+			var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1)) v-bind(rightDelay),
+		background-color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.indicator-transition {
+		transition: none !important;
+		transition-delay: 0s !important;
+	}
 }
 </style>

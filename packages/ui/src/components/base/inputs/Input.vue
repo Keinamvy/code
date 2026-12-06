@@ -69,7 +69,7 @@
 				</div>
 				<span
 					v-if="$slots.suffix"
-					class="shrink-0 select-none font-medium text-secondary opacity-60"
+					class="m3-input-suffix shrink-0 select-none font-medium text-secondary opacity-60"
 					:class="size === 'small' ? 'text-sm' : 'text-base'"
 				>
 					<slot name="suffix" />
@@ -187,3 +187,10 @@ function clear() {
 	emit('clear')
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-input-suffix {
+	opacity: 1;
+	color: var(--md-sys-color-on-surface-variant);
+}
+</style>

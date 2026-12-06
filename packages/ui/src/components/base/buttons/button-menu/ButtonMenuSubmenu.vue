@@ -168,7 +168,11 @@ function handlePanelKeydown(event: KeyboardEvent) {
 		@mouseleave="handleMouseLeave"
 	>
 		<template v-for="(child, index) in options" :key="child.id ?? `${child.type}-${index}`">
-			<div v-if="isDivider(child)" role="separator" class="my-1 h-px bg-surface-5" />
+			<div
+				v-if="isDivider(child)"
+				role="separator"
+				class="button-menu-divider my-1 h-px bg-surface-5"
+			/>
 
 			<div
 				v-else-if="isHeading(child)"
@@ -186,3 +190,29 @@ function handlePanelKeydown(event: KeyboardEvent) {
 		</template>
 	</ButtonMenuPanel>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .button-menu-item {
+	border-radius: var(--md-sys-shape-corner-small, 0.5rem);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-item:is(:hover, :focus-visible) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-item:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+}
+
+html.app-frosted:not(.retro-mode) .button-menu-divider {
+	background-color: var(--glass-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.button-menu-item {
+		transition: none !important;
+	}
+}
+</style>

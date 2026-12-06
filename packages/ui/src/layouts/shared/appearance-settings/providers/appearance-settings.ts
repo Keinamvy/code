@@ -8,6 +8,8 @@ import type {
 	AppearanceSetter,
 	AppearanceTheme,
 	AppearanceThemeSelection,
+	DynamicColorMode,
+	MaterialYouPalettePreview,
 	ProjectDisplayLocation,
 	ProjectLayout,
 	ProjectLayoutSetting,
@@ -15,7 +17,7 @@ import type {
 	WritableAppearanceSetting,
 } from '../types'
 
-interface AppearanceSetting<T> {
+export interface AppearanceSetting<T> {
 	value: AppearanceRef<T>
 	update: AppearanceSetter<T>
 	disabled?: AppearanceRef<boolean>
@@ -40,6 +42,42 @@ interface SidebarSettings {
 	update: (key: keyof SidebarPreferences, enabled: boolean) => Promise<void>
 }
 
+export interface BackgroundSettings {
+	imagePath: AppearanceRef<string | null>
+	previewUrl: AppearanceRef<string | null>
+	blur: AppearanceSetting<number>
+	glassOpacity: AppearanceSetting<number>
+	dim: AppearanceSetting<number>
+	reducedTransparency?: AppearanceRef<boolean>
+	pickImage: () => Promise<void>
+	clearImage: () => Promise<void>
+}
+
+export interface DynamicColorSettings {
+	mode: AppearanceSetting<DynamicColorMode>
+	customColor: AppearanceSetting<string>
+	activeSeedHex: AppearanceRef<string>
+	palettePreview: AppearanceRef<MaterialYouPalettePreview>
+}
+
+export interface BackgroundProviderOptions {
+	imagePath: AppearanceRef<string | null>
+	previewUrl: AppearanceRef<string | null>
+	blur: WritableAppearanceSetting<number>
+	glassOpacity: WritableAppearanceSetting<number>
+	dim: WritableAppearanceSetting<number>
+	reducedTransparency?: AppearanceRef<boolean>
+	pickImage: () => Promise<void>
+	clearImage: () => Promise<void>
+}
+
+export interface DynamicColorProviderOptions {
+	mode: WritableAppearanceSetting<DynamicColorMode>
+	customColor: WritableAppearanceSetting<string>
+	activeSeedHex: AppearanceRef<string>
+	palettePreview: AppearanceRef<MaterialYouPalettePreview>
+}
+
 export interface AppearanceSettingsContext {
 	theme: ThemeSettings
 	advancedRendering: AppearanceSetting<boolean>
@@ -47,6 +85,8 @@ export interface AppearanceSettingsContext {
 	projectLayouts?: ProjectLayoutSettings
 	externalLinksNewTab?: AppearanceSetting<boolean>
 	sidebarPreferences?: SidebarSettings
+	background?: BackgroundSettings
+	dynamicColor?: DynamicColorSettings
 }
 
 export interface AppearanceSettingsProviderOptions {
@@ -70,6 +110,8 @@ export interface AppearanceSettingsProviderOptions {
 		value: AppearanceRef<SidebarPreferences>
 		set: (key: keyof SidebarPreferences, enabled: boolean) => void | Promise<void>
 	}
+	background?: BackgroundProviderOptions
+	dynamicColor?: DynamicColorProviderOptions
 	updatePreferences: (
 		preferences: Labrinth.Users.v3.PartialUserPreferences,
 	) => Promise<Labrinth.Users.v3.UserPreferences | undefined>
@@ -219,6 +261,26 @@ export function provideAppearanceSettings(
 			? {
 					value: sidebarPreferences.value,
 					update: updateSidebarPreference,
+				}
+			: undefined,
+		background: options.background
+			? {
+					imagePath: options.background.imagePath,
+					previewUrl: options.background.previewUrl,
+					blur: createSetting(options.background.blur),
+					glassOpacity: createSetting(options.background.glassOpacity),
+					dim: createSetting(options.background.dim),
+					reducedTransparency: options.background.reducedTransparency,
+					pickImage: options.background.pickImage,
+					clearImage: options.background.clearImage,
+				}
+			: undefined,
+		dynamicColor: options.dynamicColor
+			? {
+					mode: createSetting(options.dynamicColor.mode),
+					customColor: createSetting(options.dynamicColor.customColor),
+					activeSeedHex: options.dynamicColor.activeSeedHex,
+					palettePreview: options.dynamicColor.palettePreview,
 				}
 			: undefined,
 	}

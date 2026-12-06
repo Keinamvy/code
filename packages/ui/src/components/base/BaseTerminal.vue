@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="flex w-full flex-col bg-surface-2 overflow-hidden rounded-[20px] border border-solid border-surface-4"
+		class="m3-terminal flex w-full flex-col bg-surface-2 overflow-hidden rounded-[20px] border border-solid border-surface-4"
 		:class="minLogHeight ? 'min-h-min' : 'h-full min-h-0'"
 	>
 		<div
@@ -25,7 +25,7 @@
 		<div
 			v-if="showInput"
 			ref="inputRef"
-			class="shrink-0 border-t border-solid border-b-0 border-x-0 border-surface-4 bg-surface-3 p-4"
+			class="m3-terminal-input shrink-0 border-t border-solid border-b-0 border-x-0 border-surface-4 bg-surface-3 p-4"
 		>
 			<Input
 				v-model="commandInput"
@@ -324,5 +324,23 @@ defineExpose({
 .terminal-loading-fade-enter-from,
 .terminal-loading-fade-leave-to {
 	opacity: 0;
+}
+
+html.app-frosted:not(.retro-mode) .m3-terminal {
+	background-color: var(--surface-2);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-terminal-input {
+	background-color: var(--md-sys-color-surface-container);
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.terminal-loading-fade-enter-active,
+	.terminal-loading-fade-leave-active {
+		transition: none !important;
+	}
 }
 </style>

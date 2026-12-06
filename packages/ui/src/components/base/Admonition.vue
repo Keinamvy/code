@@ -1,7 +1,8 @@
 <template>
 	<div
+		:data-type="type"
 		:class="[
-			'relative grid grid-cols-[1.5rem_minmax(0,1fr)_auto] gap-x-2 rounded-2xl border border-solid p-4 text-contrast',
+			'admonition-card relative grid grid-cols-[1.5rem_minmax(0,1fr)_auto] gap-x-2 rounded-2xl border border-solid p-4 text-contrast',
 			centerContent ? 'items-center' : 'items-start',
 			progress != null ? 'overflow-hidden pb-5' : '',
 			typeClasses[type],
@@ -251,6 +252,70 @@ const progressFillClasses = {
 
 	100% {
 		left: 100%;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .admonition-card {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .admonition-card[data-type='neutral'] {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .admonition-card[data-type='critical'] {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-error-container) 78%,
+		var(--md-sys-color-surface-container)
+	);
+	border-color: color-mix(
+		in srgb,
+		var(--md-sys-color-error) 55%,
+		var(--md-sys-color-outline-variant)
+	);
+}
+
+html.app-frosted:not(.retro-mode) .admonition-card[data-type='info'] {
+	background-color: color-mix(
+		in srgb,
+		var(--color-blue) 12%,
+		var(--md-sys-color-surface-container)
+	);
+	border-color: color-mix(in srgb, var(--color-blue) 45%, var(--md-sys-color-outline-variant));
+}
+
+html.app-frosted:not(.retro-mode) .admonition-card[data-type='warning'],
+html.app-frosted:not(.retro-mode) .admonition-card[data-type='circle-warning'],
+html.app-frosted:not(.retro-mode) .admonition-card[data-type='moderation'] {
+	background-color: color-mix(
+		in srgb,
+		var(--color-orange) 12%,
+		var(--md-sys-color-surface-container)
+	);
+	border-color: color-mix(in srgb, var(--color-orange) 45%, var(--md-sys-color-outline-variant));
+}
+
+html.app-frosted:not(.retro-mode) .admonition-card[data-type='success'] {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary-container) 72%,
+		var(--md-sys-color-surface-container)
+	);
+	border-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary) 45%,
+		var(--md-sys-color-outline-variant)
+	);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.admonition-progress--waiting {
+		animation: none;
+		left: 0;
+		width: 100%;
 	}
 }
 </style>

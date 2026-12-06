@@ -109,3 +109,9 @@ function onInput(event: Event) {
 	emit('input', event)
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) textarea {
+	color: var(--md-sys-color-on-surface);
+}
+</style>

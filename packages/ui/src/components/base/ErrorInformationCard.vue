@@ -1,5 +1,7 @@
 <template>
-	<div class="flex max-w-lg flex-col items-center rounded-3xl bg-bg-raised p-8 shadow-xl">
+	<div
+		class="m3-error-card flex max-w-lg flex-col items-center rounded-3xl bg-bg-raised p-8 shadow-xl"
+	>
 		<div class="flex flex-col items-center text-center">
 			<div class="flex flex-col items-center gap-4">
 				<div class="grid place-content-center rounded-full bg-bg-orange p-4">
@@ -13,7 +15,10 @@
 			<p v-else class="text-lg text-secondary">{{ description }}</p>
 		</div>
 
-		<div v-if="errorDetails" class="my-4 w-full rounded-lg border border-divider bg-bg-raised">
+		<div
+			v-if="errorDetails"
+			class="m3-error-card-details my-4 w-full rounded-lg border border-divider bg-bg-raised"
+		>
 			<div class="divide-y divide-divider">
 				<div
 					v-for="detail in errorDetails.filter((detail) => detail.type !== 'hidden')"
@@ -119,3 +124,47 @@ const copyErrorInformation = async () => {
 	}, 2000)
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-error-card {
+	background-color: var(--glass-surface-card);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+}
+
+html.app-frosted:not(.retro-mode) .m3-error-card-details {
+	background-color: var(--glass-surface-card-low);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-error-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-error-card-details {
+	background-color: var(--md-sys-color-surface-container-low);
+	border-color: var(--md-sys-color-outline-variant);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-error-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-error-card-details {
+		background-color: var(--md-sys-color-surface-container-low);
+		border-color: var(--md-sys-color-outline-variant);
+	}
+}
+</style>

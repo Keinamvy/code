@@ -356,4 +356,108 @@ const isChildOfDropdown = (element) => {
 		border-radius: 0 0 var(--radius-md) var(--radius-md);
 	}
 }
+
+html.app-frosted:not(.retro-mode) .dropdown-input {
+	.selected {
+		background-color: var(--md-sys-color-surface-container-high);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+		color: var(--md-sys-color-on-surface);
+		box-shadow: none;
+
+		&:focus,
+		&:focus-visible {
+			outline: 2px solid var(--md-sys-color-primary);
+			outline-offset: 2px;
+			border-color: var(--md-sys-color-primary);
+			filter: none;
+		}
+
+		&.render-up {
+			border-radius: 0 0 var(--md-sys-shape-corner-medium, 0.75rem)
+				var(--md-sys-shape-corner-medium, 0.75rem);
+		}
+
+		&.render-down {
+			border-radius: var(--md-sys-shape-corner-medium, 0.75rem)
+				var(--md-sys-shape-corner-medium, 0.75rem) 0 0;
+		}
+	}
+
+	.options-wrapper {
+		background: var(--glass-surface-elevated);
+		backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.4);
+		-webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.4);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--glass-specular), var(--shadow-floating);
+
+		&.up {
+			border-radius: var(--md-sys-shape-corner-medium, 0.75rem)
+				var(--md-sys-shape-corner-medium, 0.75rem) 0 0;
+		}
+
+		&.down {
+			border-radius: 0 0 var(--md-sys-shape-corner-medium, 0.75rem)
+				var(--md-sys-shape-corner-medium, 0.75rem);
+		}
+	}
+
+	.options {
+		box-shadow: none;
+
+		.option {
+			background-color: transparent;
+			color: var(--md-sys-color-on-surface);
+
+			&:hover,
+			&:focus {
+				filter: none;
+				background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--md-sys-color-primary);
+				outline-offset: -2px;
+			}
+
+			&.selected-option {
+				background-color: var(--md-sys-color-primary-container);
+				color: var(--md-sys-color-on-primary-container);
+				font-weight: 700;
+			}
+		}
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .dropdown-input .options-wrapper {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .dropdown-input .options-wrapper {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dropdown-input .selected,
+	.dropdown-input .selected .arrow,
+	.dropdown-input .options .option,
+	.options-enter-active,
+	.options-leave-active {
+		transition: none !important;
+	}
+
+	.options-enter-from,
+	.options-leave-to {
+		&.up,
+		&.down {
+			transform: none;
+		}
+	}
+}
 </style>

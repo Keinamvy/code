@@ -268,7 +268,7 @@ function onFocusOut(event: FocusEvent) {
 				v-if="isOpen"
 				:key="jumpKey"
 				ref="floating"
-				class="v-popper__inner z-[100010] rounded-lg border border-solid border-surface-5 bg-surface-3 px-3 py-1.5 text-sm font-medium text-contrast card-shadow"
+				class="v-popper__inner tooltip-surface m3-glass-elevated z-[100010] rounded-lg border border-solid border-surface-5 bg-surface-3 px-3 py-1.5 text-sm font-medium text-contrast card-shadow"
 				:class="[
 					`v-popper--theme-${theme}`,
 					moving && 'tooltip-moving',
@@ -297,5 +297,48 @@ function onFocusOut(event: FocusEvent) {
 	transition:
 		left 0.15s var(--ease-out-expo),
 		top 0.15s var(--ease-out-expo);
+}
+
+html.app-frosted:not(.retro-mode) .tooltip-surface {
+	border-radius: var(--md-sys-shape-corner-small, 0.5rem);
+	background: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .tooltip-surface .tooltip-arrow {
+	background-color: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .tooltip-surface {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .tooltip-surface .tooltip-arrow {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .tooltip-surface {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .tooltip-surface .tooltip-arrow {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tooltip-moving,
+	.tooltip-moving .tooltip-arrow {
+		transition: none;
+	}
 }
 </style>

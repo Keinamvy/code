@@ -1,7 +1,7 @@
 <template>
 	<div
 		v-if="tabs.length > 0"
-		class="inline-flex w-fit items-center gap-1 border border-solid border-surface-5 shadow-sm"
+		class="m3-tabs inline-flex w-fit items-center gap-1 border border-solid border-surface-5 shadow-sm"
 		:class="[
 			wrap ? 'h-auto max-w-full flex-wrap' : 'overflow-x-auto',
 			size === 'large' ? 'rounded-[14px] p-[3px]' : 'rounded-xl p-0.5',
@@ -14,7 +14,7 @@
 			:key="tab.value"
 			ref="tabButtons"
 			type="button"
-			class="flex min-h-6 shrink-0 cursor-pointer items-center justify-center gap-2 border border-solid outline-none transition-all active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand-shadow disabled:cursor-not-allowed disabled:opacity-50"
+			class="m3-tabs-tab flex min-h-6 shrink-0 cursor-pointer items-center justify-center gap-2 border border-solid outline-none transition-all active:scale-[0.97] focus-visible:ring-4 focus-visible:ring-brand-shadow disabled:cursor-not-allowed disabled:opacity-50"
 			:class="[
 				wrap ? 'h-8' : 'h-full',
 				size === 'large'
@@ -22,8 +22,8 @@
 					: 'rounded-[10px] px-2.5 text-sm font-medium',
 				tab.value === value
 					? color === 'gray'
-						? 'border-surface-5 bg-surface-4 text-contrast'
-						: 'border-green bg-highlight-green text-green'
+						? 'm3-tabs-tab--active m3-tabs-tab--neutral border-surface-5 bg-surface-4 text-contrast'
+						: 'm3-tabs-tab--active border-green bg-highlight-green text-green'
 					: [
 							'border-transparent bg-transparent hover:bg-surface-4',
 							size === 'large' ? 'text-contrast' : 'text-primary',
@@ -39,7 +39,7 @@
 			<component
 				:is="tab.icon"
 				v-if="tab.icon"
-				class="size-5 shrink-0"
+				class="m3-tabs-icon size-5 shrink-0"
 				:class="
 					tab.value === value
 						? color === 'gray'
@@ -122,3 +122,60 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
 	selectTabAtIndex(nextIndex)
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-tabs {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	box-shadow: none;
+	padding: 3px;
+}
+
+html.app-frosted:not(.retro-mode) .m3-tabs-tab {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-tabs-tab:hover:not(.m3-tabs-tab--active) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .m3-tabs-tab.m3-tabs-tab--active:not(.m3-tabs-tab--neutral) {
+	background-color: var(--md-sys-color-primary-container);
+	border-color: transparent;
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode)
+	.m3-tabs-tab.m3-tabs-tab--active:not(.m3-tabs-tab--neutral)
+	.m3-tabs-icon {
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .m3-tabs-tab.m3-tabs-tab--active.m3-tabs-tab--neutral {
+	background-color: var(--md-sys-color-surface-container-highest);
+	border-color: var(--md-sys-color-outline-variant);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode)
+	.m3-tabs-tab.m3-tabs-tab--active.m3-tabs-tab--neutral
+	.m3-tabs-icon {
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .m3-tabs-tab:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+	--tw-ring-shadow: 0 0 #0000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.m3-tabs-tab {
+		transition: none !important;
+		transform: none !important;
+	}
+}
+</style>

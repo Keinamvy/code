@@ -255,7 +255,7 @@ const props = defineProps<{
 }>()
 
 const baseCardStyle =
-	'w-full h-full border-[1px] border-solid border-surface-4 overflow-hidden bg-surface-3 rounded-2xl transition-all smart-clickable:outline-on-focus smart-clickable:highlight-on-hover'
+	'm3-project-card w-full h-full border-[1px] border-solid border-surface-4 overflow-hidden bg-surface-3 rounded-2xl transition-all smart-clickable:outline-on-focus smart-clickable:highlight-on-hover'
 
 const updatedDate = computed(() =>
 	props.dateUpdated ? dayjs(props.dateUpdated).toDate() : undefined,
@@ -420,5 +420,96 @@ const cssColor = computed(() => {
 
 .placeholder-banner {
 	opacity: 0.7;
+}
+
+html.app-frosted:not(.retro-mode) .m3-project-card {
+	background-color: var(--glass-surface-card);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	transition:
+		background-color var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		border-color var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+		transform var(--md-sys-motion-duration-fast, 150ms)
+			var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html.app-frosted:not(.retro-mode) .m3-project-card .border-surface-4 {
+	border-color: var(--glass-border);
+}
+
+html.app-frosted:not(.retro-mode)
+	.project-card-container:deep(.smart-clickable--has-clickable:hover)
+	.m3-project-card,
+html.app-frosted:not(.retro-mode)
+	.project-card-container:has(> :deep(:first-child:focus-visible))
+	.m3-project-card {
+	background-color: var(--glass-surface-card-hover);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode)
+	.project-card-container:has(> :deep(:first-child:hover)):deep(.smart-clickable__contents)
+	.m3-project-card {
+	background-color: var(--glass-surface-card-hover);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-project-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-project-card .border-surface-4 {
+	border-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode)
+	.project-card-container:has(> :deep(:first-child:is(:hover, :focus-visible)))
+	.m3-project-card {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-project-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-project-card .border-surface-4 {
+		border-color: var(--md-sys-color-outline-variant);
+	}
+
+	html.app-frosted:not(.retro-mode)
+		.project-card-container:has(> :deep(:first-child:is(:hover, :focus-visible)))
+		.m3-project-card {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.app-frosted:not(.retro-mode)
+		.project-card-container:has(> :deep(:first-child:hover))
+		.m3-project-card {
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-project-card {
+		transition: none;
+		transform: none;
+	}
 }
 </style>

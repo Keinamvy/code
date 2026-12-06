@@ -115,7 +115,7 @@
 				<div
 					v-if="shouldRenderDropdown"
 					ref="dropdownRef"
-					class="fixed z-[100005] flex flex-col overflow-hidden rounded-[14px] bg-surface-4 border border-solid border-surface-5"
+					class="combobox-dropdown m3-glass-elevated fixed z-[100005] flex flex-col overflow-hidden rounded-[14px] bg-surface-4 border border-solid border-surface-5"
 					:class="[
 						props.dropdownClass,
 						openDirection === 'up' ? 'shadow-[0_-25px_50px_-12px_rgb(0,0,0,0.25)]' : 'shadow-2xl',
@@ -129,7 +129,7 @@
 					<div
 						v-if="filteredOptions.length > 0"
 						ref="optionsScrollbarRef"
-						class="combobox-options-scrollbar bg-surface-4"
+						class="combobox-options-scrollbar combobox-scrollbar bg-surface-4"
 						data-overlayscrollbars-initialize
 						@mousedown.prevent.stop
 					>
@@ -152,7 +152,7 @@
 										:aria-selected="listbox && item.value === modelValue"
 										:aria-disabled="item.disabled || undefined"
 										:data-focused="focusedIndex === index"
-										class="group/option flex items-center gap-2.5 cursor-pointer px-4 py-3 text-left transition-all duration-150"
+										class="combobox-option group/option flex items-center gap-2.5 cursor-pointer px-4 py-3 text-left transition-all duration-150"
 										:class="getOptionClasses(item, index)"
 										tabindex="-1"
 										@mousedown.prevent
@@ -513,7 +513,8 @@ function getOptionClasses(item: ComboboxOption<T> & { key: string }, _index: num
 		item.class,
 		{
 			'bg-surface-4 text-contrast hover:brightness-[115%] focus:brightness-[115%]': !isSelected,
-			'bg-highlight-green text-green hover:bg-highlight-green focus:bg-highlight-green': isSelected,
+			'combobox-option--selected bg-highlight-green text-green hover:bg-highlight-green focus:bg-highlight-green':
+				isSelected,
 			'cursor-not-allowed opacity-50 pointer-events-none': item.disabled,
 		},
 	]
@@ -1190,5 +1191,58 @@ watch(
 	--os-handle-bg: var(--color-scrollbar, var(--color-surface-5));
 	--os-handle-bg-hover: var(--color-scrollbar, var(--color-surface-5));
 	--os-handle-bg-active: var(--color-scrollbar, var(--color-surface-5));
+}
+
+html.app-frosted:not(.retro-mode) .combobox-dropdown {
+	background: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .combobox-scrollbar {
+	background-color: transparent;
+}
+
+html.app-frosted:not(.retro-mode) .combobox-option {
+	background-color: transparent;
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode)
+	.combobox-option:not(.combobox-option--selected):is(:hover, :focus, [data-focused='true']) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .combobox-option.combobox-option--selected {
+	background-color: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .combobox-option:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .combobox-dropdown {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .combobox-dropdown {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.combobox-option {
+		transition: none !important;
+	}
 }
 </style>

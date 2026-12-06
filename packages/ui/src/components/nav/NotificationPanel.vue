@@ -18,7 +18,7 @@
 				@mouseleave="setNotificationTimer(item)"
 			>
 				<div
-					class="flex w-full gap-2 overflow-hidden rounded-lg bg-bg-raised border border-solid border-surface-5"
+					class="notification-panel-card m3-glass-elevated flex w-full gap-2 overflow-hidden rounded-lg bg-bg-raised border border-solid border-surface-5"
 					:class="item.containerClass"
 				>
 					<div
@@ -313,5 +313,48 @@ withDefaults(
 
 body.floating-action-bar-shown .vue-notification-group {
 	bottom: calc(90px);
+}
+
+html.app-frosted:not(.retro-mode) .notification-panel-card {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	background: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .notifs-enter-active,
+html.app-frosted:not(.retro-mode) .notifs-leave-active,
+html.app-frosted:not(.retro-mode) .notifs-move {
+	transition: all var(--md-sys-motion-duration-medium, 300ms)
+		var(--md-sys-motion-easing-expressive, cubic-bezier(0.34, 1.26, 0.64, 1));
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .notification-panel-card {
+	background: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .notification-panel-card {
+		background: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vue-notification-group,
+	.notifs-enter-active,
+	.notifs-leave-active,
+	.notifs-move {
+		transition: none !important;
+	}
+
+	.notifs-enter-from,
+	.notifs-leave-to {
+		transform: none !important;
+	}
 }
 </style>
