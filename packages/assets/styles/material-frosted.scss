@@ -1,0 +1,399 @@
+html.app-frosted:not(.retro-mode) {
+	--glass-blur: 20px;
+	--glass-card-blur: calc(var(--glass-blur) * 0.85);
+	--glass-opacity: 0.72;
+	--bg-scrim-opacity: 0.45;
+	--glass-tint-rgb: 0, 0, 0;
+	--glass-border: rgba(255, 255, 255, 0.1);
+	--glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+	--glass-surface-chrome: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-low) calc(var(--glass-opacity) * 100%),
+		transparent
+	);
+	--glass-surface-regular: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container) calc(var(--glass-opacity) * 100%),
+		transparent
+	);
+	--glass-surface-card: var(--glass-surface-regular);
+	--glass-surface-card-hover: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-high)
+			clamp(54%, calc((var(--glass-opacity) + 0.08) * 100%), 96%),
+		transparent
+	);
+	--glass-surface-card-low: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-low)
+			clamp(44%, calc((var(--glass-opacity) - 0.06) * 100%), 92%),
+		transparent
+	);
+	--glass-surface-elevated: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-high)
+			clamp(78%, calc((var(--glass-opacity) + 0.14) * 100%), 96%),
+		transparent
+	);
+	--glass-surface-overlay: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container)
+			clamp(52%, calc((var(--glass-opacity) - 0.12) * 100%), 88%),
+		transparent
+	);
+
+	--color-bg: var(--surface-1);
+	--color-raised-bg: var(--surface-3);
+	--color-super-raised-bg: var(--surface-4);
+	--color-button-bg: var(--surface-4);
+	--color-button-border: color-mix(in srgb, var(--md-sys-color-outline) 30%, transparent);
+	--color-divider: var(--md-sys-color-outline-variant);
+	--color-divider-dark: var(--md-sys-color-outline);
+
+	--color-text-primary: var(--md-sys-color-on-surface);
+	--color-text-default: color-mix(
+		in srgb,
+		var(--md-sys-color-on-surface) 65%,
+		var(--md-sys-color-on-surface-variant)
+	);
+	--color-text-tertiary: var(--md-sys-color-on-surface-variant);
+
+	--color-brand: var(--md-sys-color-primary);
+	--color-brand-highlight: color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+	--color-brand-shadow: color-mix(in srgb, var(--md-sys-color-primary) 65%, transparent);
+	--color-button-bg-selected: var(--md-sys-color-primary-container);
+	--color-button-text-selected: var(--md-sys-color-on-primary-container);
+	--color-accent-contrast: var(--md-sys-color-on-primary);
+
+	--brand-gradient-bg: linear-gradient(
+		0deg,
+		color-mix(in srgb, var(--md-sys-color-primary-container) 24%, transparent) 0%,
+		color-mix(in srgb, var(--md-sys-color-tertiary-container) 16%, transparent) 100%
+	);
+	--brand-gradient-strong-bg: linear-gradient(
+		270deg,
+		color-mix(
+				in srgb,
+				var(--md-sys-color-surface-container-low) 92%,
+				var(--md-sys-color-primary) 8%
+			)
+			0%,
+		color-mix(in srgb, var(--md-sys-color-surface-container) 86%, var(--md-sys-color-primary) 14%)
+			100%
+	);
+	--brand-gradient-border: color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+	--brand-gradient-fade-out-color: linear-gradient(
+		to bottom,
+		transparent,
+		var(--md-sys-color-surface-container-low) 75%
+	);
+
+	// Tier 1: App chrome (title bar, nav rail, sidebar, floating bars)
+	.m3-glass-chrome {
+		background-color: var(--glass-surface-chrome);
+		background-image: linear-gradient(
+			180deg,
+			rgba(var(--glass-tint-rgb), 0.12) 0%,
+			rgba(var(--glass-tint-rgb), 0.04) 100%
+		);
+		backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+		-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--glass-specular);
+	}
+
+	// Tier 1: Elevated chrome (popovers, menus, modal headers, toasts)
+	.m3-glass-elevated {
+		background-color: var(--glass-surface-elevated);
+		backdrop-filter: blur(calc(var(--glass-blur) * 1.15)) saturate(1.25);
+		-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.15)) saturate(1.25);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--glass-specular), var(--shadow-floating);
+	}
+
+	// Tier 2: Selective overlay controls over hero imagery or media viewports
+	.m3-glass-overlay {
+		background-color: var(--glass-surface-overlay);
+		backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+		-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--glass-specular);
+	}
+
+	// Frosted glass card surface
+	.m3-glass-card {
+		background-color: var(--glass-surface-card);
+		backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+		-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--glass-specular), var(--shadow-card);
+	}
+
+	// Tier 3: Opaque tonal container for dense readable cards, lists, forms, and logs
+	.m3-surface-tonal {
+		background-color: var(--md-sys-color-surface-container);
+		color: var(--md-sys-color-on-surface);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+html.app-frosted.light-mode:not(.retro-mode) {
+	--md-sys-color-primary: #306a42;
+	--md-sys-color-on-primary: #ffffff;
+	--md-sys-color-primary-container: #b3f1bf;
+	--md-sys-color-on-primary-container: #16512c;
+	--md-sys-color-secondary: #506352;
+	--md-sys-color-on-secondary: #ffffff;
+	--md-sys-color-secondary-container: #d2e8d3;
+	--md-sys-color-on-secondary-container: #384b3c;
+	--md-sys-color-tertiary: #3a656e;
+	--md-sys-color-on-tertiary: #ffffff;
+	--md-sys-color-tertiary-container: #bdeaf5;
+	--md-sys-color-on-tertiary-container: #204d56;
+	--md-sys-color-error: #ba1a1a;
+	--md-sys-color-on-error: #ffffff;
+	--md-sys-color-error-container: #ffdad6;
+	--md-sys-color-on-error-container: #410002;
+	--md-sys-color-surface: #f6fbf3;
+	--md-sys-color-surface-dim: #d7dbd4;
+	--md-sys-color-surface-bright: #f6fbf3;
+	--md-sys-color-surface-container-lowest: #ffffff;
+	--md-sys-color-surface-container-low: #f0f5ed;
+	--md-sys-color-surface-container: #ebefe7;
+	--md-sys-color-surface-container-high: #e5eae2;
+	--md-sys-color-surface-container-highest: #dfe4dc;
+	--md-sys-color-on-surface: #181d18;
+	--md-sys-color-on-surface-variant: #414941;
+	--md-sys-color-outline: #717971;
+	--md-sys-color-outline-variant: #c1c9bf;
+	--md-sys-color-scrim: #000000;
+	--md-sys-color-inverse-surface: #2d322d;
+	--md-sys-color-inverse-on-surface: #eef2ea;
+
+	--glass-tint-rgb: 255, 255, 255;
+	--glass-border: rgba(24, 29, 24, 0.1);
+	--glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+	--surface-1: var(--md-sys-color-surface-container);
+	--surface-1-5: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container) 50%,
+		var(--md-sys-color-surface-container-low)
+	);
+	--surface-2: var(--md-sys-color-surface-container-low);
+	--surface-2-5: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-low) 50%,
+		var(--md-sys-color-surface)
+	);
+	--surface-3: var(--md-sys-color-surface);
+	--surface-4: var(--md-sys-color-surface-container-lowest);
+	--surface-5: var(--md-sys-color-outline-variant);
+
+	--brand-gradient-bg: linear-gradient(
+		0deg,
+		color-mix(in srgb, var(--md-sys-color-primary-container) 28%, transparent) 0%,
+		color-mix(in srgb, var(--md-sys-color-tertiary-container) 20%, transparent) 100%
+	);
+	--brand-gradient-button: rgba(255, 255, 255, 0.55);
+}
+
+html.app-frosted.dark-mode:not(.retro-mode) {
+	--md-sys-color-primary: #9ad4a1;
+	--md-sys-color-on-primary: #003916;
+	--md-sys-color-primary-container: #1a512a;
+	--md-sys-color-on-primary-container: #b6f1bb;
+	--md-sys-color-secondary: #b7ccb6;
+	--md-sys-color-on-secondary: #233425;
+	--md-sys-color-secondary-container: #394b3b;
+	--md-sys-color-on-secondary-container: #d3e8d2;
+	--md-sys-color-tertiary: #a1ced7;
+	--md-sys-color-on-tertiary: #00363e;
+	--md-sys-color-tertiary-container: #204d55;
+	--md-sys-color-on-tertiary-container: #bdeaf4;
+	--md-sys-color-error: #ffb4ab;
+	--md-sys-color-on-error: #690005;
+	--md-sys-color-error-container: #93000a;
+	--md-sys-color-on-error-container: #ffdad6;
+	--md-sys-color-surface: #101510;
+	--md-sys-color-surface-dim: #101510;
+	--md-sys-color-surface-bright: #363a35;
+	--md-sys-color-surface-container-lowest: #0b0f0b;
+	--md-sys-color-surface-container-low: #181d18;
+	--md-sys-color-surface-container: #1c211c;
+	--md-sys-color-surface-container-high: #262b26;
+	--md-sys-color-surface-container-highest: #313631;
+	--md-sys-color-on-surface: #dfe4dc;
+	--md-sys-color-on-surface-variant: #c1c9be;
+	--md-sys-color-outline: #8b9389;
+	--md-sys-color-outline-variant: #414941;
+	--md-sys-color-scrim: #000000;
+	--md-sys-color-inverse-surface: #dfe4dc;
+	--md-sys-color-inverse-on-surface: #2d322c;
+
+	--glass-tint-rgb: 0, 0, 0;
+	--glass-border: rgba(255, 255, 255, 0.1);
+	--glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+	--surface-1: var(--md-sys-color-surface);
+	--surface-1-5: var(--md-sys-color-surface-container-low);
+	--surface-2: var(--md-sys-color-surface-container);
+	--surface-2-5: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container) 50%,
+		var(--md-sys-color-surface-container-high)
+	);
+	--surface-3: var(--md-sys-color-surface-container-high);
+	--surface-4: var(--md-sys-color-surface-container-highest);
+	--surface-5: var(--md-sys-color-outline-variant);
+
+	--brand-gradient-button: rgba(255, 255, 255, 0.08);
+}
+
+html.app-frosted.oled-mode:not(.retro-mode) {
+	--md-sys-color-primary: #9ad4a1;
+	--md-sys-color-on-primary: #003916;
+	--md-sys-color-primary-container: #1a512a;
+	--md-sys-color-on-primary-container: #b6f1bb;
+	--md-sys-color-secondary: #b7ccb6;
+	--md-sys-color-on-secondary: #233425;
+	--md-sys-color-secondary-container: #394b3b;
+	--md-sys-color-on-secondary-container: #d3e8d2;
+	--md-sys-color-tertiary: #a1ced7;
+	--md-sys-color-on-tertiary: #00363e;
+	--md-sys-color-tertiary-container: #204d55;
+	--md-sys-color-on-tertiary-container: #bdeaf4;
+	--md-sys-color-error: #ffb4ab;
+	--md-sys-color-on-error: #690005;
+	--md-sys-color-error-container: #93000a;
+	--md-sys-color-on-error-container: #ffdad6;
+	--md-sys-color-surface: #000000;
+	--md-sys-color-surface-dim: #000000;
+	--md-sys-color-surface-bright: #292d28;
+	--md-sys-color-surface-container-lowest: #000000;
+	--md-sys-color-surface-container-low: #0b0f0b;
+	--md-sys-color-surface-container: #121712;
+	--md-sys-color-surface-container-high: #1a1f1a;
+	--md-sys-color-surface-container-highest: #222722;
+	--md-sys-color-on-surface: #ebefe7;
+	--md-sys-color-on-surface-variant: #bcc3b9;
+	--md-sys-color-outline: #7e867d;
+	--md-sys-color-outline-variant: #343b33;
+	--md-sys-color-scrim: #000000;
+	--md-sys-color-inverse-surface: #dfe4dc;
+	--md-sys-color-inverse-on-surface: #2d322c;
+
+	--glass-tint-rgb: 0, 0, 0;
+	--glass-border: rgba(255, 255, 255, 0.08);
+	--glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+	--surface-1: var(--md-sys-color-surface);
+	--surface-1-5: var(--md-sys-color-surface-container-low);
+	--surface-2: var(--md-sys-color-surface-container);
+	--surface-2-5: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container) 50%,
+		var(--md-sys-color-surface-container-high)
+	);
+	--surface-3: var(--md-sys-color-surface-container-high);
+	--surface-4: var(--md-sys-color-surface-container-highest);
+	--surface-5: var(--md-sys-color-outline-variant);
+
+	--brand-gradient-button: rgba(255, 255, 255, 0.08);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) {
+	--glass-blur: 0px;
+	--glass-card-blur: 0px;
+	--glass-opacity: 1;
+	--glass-surface-chrome: var(--md-sys-color-surface-container-low);
+	--glass-surface-regular: var(--md-sys-color-surface-container);
+	--glass-surface-card: var(--md-sys-color-surface-container);
+	--glass-surface-card-hover: var(--md-sys-color-surface-container-high);
+	--glass-surface-card-low: var(--md-sys-color-surface-container-low);
+	--glass-surface-elevated: var(--md-sys-color-surface-container-high);
+	--glass-surface-overlay: var(--md-sys-color-surface-container-high);
+
+	.m3-glass-chrome {
+		background-color: var(--md-sys-color-surface-container-low);
+		background-image: none;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	.m3-glass-elevated,
+	.m3-glass-overlay {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	.m3-glass-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) {
+		--glass-blur: 0px;
+		--glass-card-blur: 0px;
+		--glass-opacity: 1;
+		--glass-surface-chrome: var(--md-sys-color-surface-container-low);
+		--glass-surface-regular: var(--md-sys-color-surface-container);
+		--glass-surface-card: var(--md-sys-color-surface-container);
+		--glass-surface-card-hover: var(--md-sys-color-surface-container-high);
+		--glass-surface-card-low: var(--md-sys-color-surface-container-low);
+		--glass-surface-elevated: var(--md-sys-color-surface-container-high);
+		--glass-surface-overlay: var(--md-sys-color-surface-container-high);
+
+		.m3-glass-chrome {
+			background-color: var(--md-sys-color-surface-container-low);
+			background-image: none;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		.m3-glass-elevated,
+		.m3-glass-overlay {
+			background-color: var(--md-sys-color-surface-container-high);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		.m3-glass-card {
+			background-color: var(--md-sys-color-surface-container);
+			border-color: var(--md-sys-color-outline-variant);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode).theme-color-transitioning,
+	html.app-frosted:not(.retro-mode).theme-color-transitioning *,
+	html.app-frosted:not(.retro-mode).theme-color-transitioning *::before,
+	html.app-frosted:not(.retro-mode).theme-color-transitioning *::after,
+	html.app-frosted:not(.retro-mode).theme-color-transitioning *::backdrop,
+	html.app-frosted:not(.retro-mode).theme-color-transitioning *::placeholder {
+		transition: none !important;
+		transition-delay: 0s !important;
+		animation: none !important;
+		animation-delay: 0s !important;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-glass-chrome,
+	html.app-frosted:not(.retro-mode) .m3-glass-elevated,
+	html.app-frosted:not(.retro-mode) .m3-glass-overlay,
+	html.app-frosted:not(.retro-mode) .m3-glass-card,
+	html.app-frosted:not(.retro-mode) .m3-surface-tonal {
+		transition-duration: 0s !important;
+		transition-delay: 0s !important;
+	}
+}
