@@ -149,6 +149,32 @@ const SYSTEM_FILES_RO: &[&str] = &[
 
 const FAKE_FLATPAK_APP_NAME: &str = "com.modrinth.sandbox.ModrinthSandbox";
 
+fn is_valid_flatpak_app_id(app_id: &str) -> bool {
+    if app_id.is_empty() || app_id.len() > 255 {
+        return false;
+    }
+
+    let mut segments = app_id.split('.');
+    let mut count = 0usize;
+    for segment in &mut segments {
+        let Some(first) = segment.bytes().next() else {
+            return false;
+        };
+        if first.is_ascii_digit() {
+            return false;
+        }
+        if !segment
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+        {
+            return false;
+        }
+        count += 1;
+    }
+
+    count >= 3
+}
+
 #[derive(Default)]
 struct BubblewrapCommandBuilder {
     arguments: Vec<SandboxArg>,
@@ -355,6 +381,12 @@ fn spawn(
     };
 
     let mut environment = command.take_environment();
+    let flatpak_app_name = environment
+        .get(&crate::SandboxArg::from("SDL_APP_ID"))
+        .and_then(|value| value.as_os_str().to_str())
+        .filter(|value| is_valid_flatpak_app_id(value))
+        .unwrap_or(FAKE_FLATPAK_APP_NAME)
+        .to_owned();
 
     let xdg_runtime_dir = directories
         .runtime_dir()
@@ -468,9 +500,8 @@ fn spawn(
 
     // Set up flatpak document portal
     let document_portal_path = xdg_runtime_dir.join("doc");
-    let document_portal_path_by_app = document_portal_path
-        .join("by-app")
-        .join(FAKE_FLATPAK_APP_NAME);
+    let document_portal_path_by_app =
+        document_portal_path.join("by-app").join(&flatpak_app_name);
     _ = std::fs::create_dir_all(&document_portal_path_by_app);
 
     builder.push("--bind");
@@ -594,7 +625,7 @@ fn spawn(
     let flatpak_info = format!(
         "
 [Application]
-name={FAKE_FLATPAK_APP_NAME}
+name={flatpak_app_name}
 
 [Instance]
 instance-id={instance_id}
