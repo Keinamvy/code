@@ -46,7 +46,7 @@
 		"shortDescription": "",
 		"linux": {
 			"deb": {
-				"depends": []
+				"depends": ["libdecor-0-0", "libdecor-0-plugin-1-cairo"]
 			}
 		},
 		"fileAssociations": [

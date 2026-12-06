@@ -449,6 +449,17 @@ fn apply_linux_display_backend_env(
         }
     }
 
+    if !use_xwayland {
+        for (key, value) in [
+            ("SDL_VIDEO_WAYLAND_ALLOW_LIBDECOR", "1"),
+            ("GDK_BACKEND", "wayland"),
+        ] {
+            if !env_args.iter().any(|(existing, _)| existing == key) {
+                env_args.push((key.to_string(), value.to_string()));
+            }
+        }
+    }
+
     if let Some(app_id) = wayland_app_id
         && !env_args
             .iter()
@@ -640,6 +651,11 @@ mod tests {
                 ("SDL_VIDEODRIVER".to_string(), "wayland".to_string()),
                 ("GLFW_PLATFORM".to_string(), "wayland".to_string()),
                 (
+                    "SDL_VIDEO_WAYLAND_ALLOW_LIBDECOR".to_string(),
+                    "1".to_string(),
+                ),
+                ("GDK_BACKEND".to_string(), "wayland".to_string()),
+                (
                     "SDL_APP_ID".to_string(),
                     "com.modrinth.minecraft.fabulously_optimized".to_string(),
                 ),
@@ -710,6 +726,11 @@ mod tests {
                 ("SDL_APP_NAME".to_string(), "Custom Name".to_string()),
                 ("SDL_VIDEODRIVER".to_string(), "wayland".to_string()),
                 ("GLFW_PLATFORM".to_string(), "wayland".to_string()),
+                (
+                    "SDL_VIDEO_WAYLAND_ALLOW_LIBDECOR".to_string(),
+                    "1".to_string(),
+                ),
+                ("GDK_BACKEND".to_string(), "wayland".to_string()),
             ]
         );
     }
