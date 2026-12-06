@@ -7,6 +7,8 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
         .invoke_handler(tauri::generate_handler![
             settings_get,
             settings_set,
+            settings_set_background_image,
+            settings_clear_background_image,
             store_usage,
             store_cleanup,
             store_set_cache_limit,
@@ -56,6 +58,23 @@ pub async fn settings_get() -> Result<Settings> {
 #[tauri::command]
 pub async fn settings_set(settings: Settings) -> Result<()> {
     settings::set(settings).await?;
+    Ok(())
+}
+
+// Set background image from local path
+// invoke('plugin:settings|settings_set_background_image', { sourcePath })
+#[tauri::command]
+pub async fn settings_set_background_image(
+    source_path: std::path::PathBuf,
+) -> Result<String> {
+    Ok(settings::set_background_image(source_path).await?)
+}
+
+// Clear background image
+// invoke('plugin:settings|settings_clear_background_image')
+#[tauri::command]
+pub async fn settings_clear_background_image() -> Result<()> {
+    settings::clear_background_image().await?;
     Ok(())
 }
 

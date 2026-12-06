@@ -224,6 +224,12 @@ impl DirectoryInfo {
         self.config_dir.join(CACHES_FOLDER_NAME)
     }
 
+    /// Get the directory containing cached appearance background images
+    #[inline]
+    pub fn backgrounds_cache_dir(&self) -> PathBuf {
+        self.caches_dir().join("backgrounds")
+    }
+
     /// Get path from environment variable
     #[inline]
     fn env_path(name: &str) -> Option<PathBuf> {

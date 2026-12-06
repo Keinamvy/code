@@ -39,7 +39,7 @@ use crate::util::content_hash::{copy_and_hash, hash_file_with_progress};
 use anyhow::bail;
 use futures::stream::{self, StreamExt, TryStreamExt};
 use serde_json::Value;
-use sqlx::SqlitePool;
+use sqlx::{Row, SqlitePool};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -75,7 +75,8 @@ impl MovePlan {
 }
 
 const PROTECTED_TARGETS_KEY: &str = "store_directory_move_protected";
-const PRESERVED_CACHE_ENTRIES: [&str; 2] = ["icons", "game-locales"];
+const PRESERVED_CACHE_ENTRIES: [&str; 3] =
+    ["icons", "game-locales", "backgrounds"];
 const COPY_PROGRESS_LIMIT: f64 = 0.99;
 
 const MOVED_APP_DIRECTORIES: [&str; 6] = [
@@ -581,6 +582,20 @@ async fn rewrite_database_paths(
         )
         .execute(&mut *tx)
         .await?;
+    }
+    if let Some(row) =
+        sqlx::query("SELECT json(appearance) AS appearance FROM settings")
+            .fetch_optional(&mut *tx)
+            .await?
+        && let Some(raw) = row.try_get::<Option<String>, _>("appearance")?
+        && let Ok(mut appearance) = serde_json::from_str::<Value>(&raw)
+    {
+        rewrite_value(&mut appearance, mappings);
+        let appearance = serde_json::to_string(&appearance)?;
+        sqlx::query("UPDATE settings SET appearance = jsonb(?)")
+            .bind(appearance)
+            .execute(&mut *tx)
+            .await?;
     }
     content_store::set_setting(
         &mut *tx,
@@ -1088,6 +1103,40 @@ mod tests {
         assert_eq!(
             fs::canonicalize(to.join("link")).unwrap(),
             fs::canonicalize(to.join("store/blob")).unwrap()
+        );
+    }
+
+    #[tokio::test]
+    async fn rewrite_database_paths_remaps_appearance_background() {
+        let pool = sqlx::sqlite::SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect("sqlite::memory:")
+            .await
+            .unwrap();
+        sqlx::migrate!().run(&pool).await.unwrap();
+
+        let root = tempfile::tempdir().unwrap();
+        let old_dir = root.path().join("old");
+        let new_dir = root.path().join("new");
+        let old_bg = old_dir.join("caches/backgrounds/bg-test.png");
+        let expected_bg = new_dir.join("caches/backgrounds/bg-test.png");
+
+        let mut settings = crate::state::Settings::get(&pool).await.unwrap();
+        settings.appearance.background_image_path =
+            Some(old_bg.to_string_lossy().into_owned());
+        settings.update(&pool).await.unwrap();
+
+        let mappings = vec![(old_dir.join("caches"), new_dir.join("caches"))];
+        let checkpoint =
+            serde_json::to_string(&(old_dir.clone(), new_dir.clone())).unwrap();
+        super::rewrite_database_paths(&pool, &mappings, &checkpoint)
+            .await
+            .unwrap();
+
+        let updated = crate::state::Settings::get(&pool).await.unwrap();
+        assert_eq!(
+            updated.appearance.background_image_path.as_deref(),
+            Some(expected_bg.to_string_lossy().as_ref())
         );
     }
 }

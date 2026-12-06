@@ -340,6 +340,8 @@ fn main() {
                     .commands(&[
                         "settings_get",
                         "settings_set",
+                        "settings_set_background_image",
+                        "settings_clear_background_image",
                         "store_usage",
                         "store_cleanup",
                         "store_set_cache_limit",
