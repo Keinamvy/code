@@ -24,6 +24,8 @@ mod shared;
 mod synced_options;
 pub(crate) mod synced_packs;
 pub(crate) mod synced_servers;
+#[cfg(target_os = "linux")]
+mod wayland;
 
 pub use self::content::{
     get_content_items, get_dependencies_as_content_items,

@@ -68,7 +68,7 @@ const height = debouncedField<number | undefined>(() => resolution.value[1], sav
 const useXwayland = computed(() => instance.value.use_xwayland ?? false)
 
 async function setUseXwayland(enabled: boolean) {
-	if (savingXwayland.value) return
+	if (!isLinux || savingXwayland.value) return
 
 	const instanceId = instance.value.id
 	const detailKey = instanceKeys.detail(instanceId)
