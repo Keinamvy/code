@@ -64,6 +64,16 @@ const showControls = computed(
 		(!nativeDecorations.value && (os.value === 'Windows' || os.value === 'Linux')),
 )
 
+watch(
+	[os, nativeDecorations, () => appSettings.nativeDecorations, isMaximized],
+	([currentOs, localNative, settingsNative, maximized]) => {
+		const useNative = settingsNative ?? localNative
+		const rounded = currentOs === 'Linux' && !useNative && !maximized
+		document.documentElement.classList.toggle('app-linux-rounded', rounded)
+	},
+	{ immediate: true },
+)
+
 function setWindowControlsWidth(width) {
 	document.documentElement.style.setProperty('--window-controls-width', `${width}px`)
 }
@@ -108,6 +118,7 @@ onMounted(async () => {
 onUnmounted(() => {
 	resizeObserver?.disconnect()
 	document.documentElement.style.removeProperty('--window-controls-width')
+	document.documentElement.classList.remove('app-linux-rounded')
 })
 
 const handleClose = async () => {
