@@ -106,11 +106,11 @@ const messages = defineMessages({
 		/>
 
 		<div
-			class="flex flex-col gap-6 transition-opacity"
+			class="flex flex-col gap-6 transition-opacity motion-reduce:transition-none"
 			:class="{ 'opacity-60': source === 'app' }"
 			:inert="source === 'app'"
 		>
-			<div class="flex items-center gap-4 justify-between">
+			<div class="m3-settings-section flex items-center gap-4 justify-between">
 				<div class="flex flex-col gap-1">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.fullscreen) }}
@@ -126,7 +126,7 @@ const messages = defineMessages({
 				/>
 			</div>
 
-			<div class="flex items-center gap-4 justify-between">
+			<div class="m3-settings-section flex items-center gap-4 justify-between">
 				<div class="flex flex-col gap-1">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.width) }}
@@ -150,7 +150,7 @@ const messages = defineMessages({
 				/>
 			</div>
 
-			<div class="flex items-center gap-4 justify-between">
+			<div class="m3-settings-section flex items-center gap-4 justify-between">
 				<div class="flex flex-col gap-1">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.height) }}
@@ -176,3 +176,12 @@ const messages = defineMessages({
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-section {
+	padding: 1rem 1.125rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

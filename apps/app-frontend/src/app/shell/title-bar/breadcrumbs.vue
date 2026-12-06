@@ -23,11 +23,11 @@
 					:is="index < breadcrumbs.length - 1 && breadcrumb.to ? RouterLink : 'span'"
 					v-bind="index < breadcrumbs.length - 1 && breadcrumb.to ? { to: breadcrumb.to } : {}"
 					:data-tauri-drag-region="index === breadcrumbs.length - 1 ? '' : undefined"
-					class="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-base font-medium leading-6"
+					class="breadcrumb-item flex shrink-0 items-center gap-1.5 whitespace-nowrap text-base font-medium leading-6"
 					:class="
 						index === breadcrumbs.length - 1
-							? 'cursor-default select-none text-contrast'
-							: 'text-primary hover:text-contrast'
+							? 'breadcrumb-current cursor-default select-none text-contrast'
+							: 'breadcrumb-link text-primary hover:text-contrast'
 					"
 					:aria-current="index === breadcrumbs.length - 1 ? 'page' : undefined"
 				>
@@ -54,7 +54,7 @@
 				<ChevronRightIcon
 					v-if="index < breadcrumbs.length - 1"
 					data-tauri-drag-region
-					class="size-5 shrink-0 text-primary"
+					class="breadcrumb-separator size-5 shrink-0 text-primary"
 				/>
 			</template>
 		</div>
@@ -137,6 +137,40 @@ watch(breadcrumbs, () => {
 	animation: breadcrumb-scroll 10s ease-in-out infinite;
 }
 
+html.app-frosted:not(.retro-mode) .breadcrumb-item {
+	border-radius: 9999px;
+	padding: 0.125rem 0.625rem;
+	min-height: 1.75rem;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+html.app-frosted:not(.retro-mode) .breadcrumb-link {
+	color: var(--md-sys-color-on-surface-variant);
+	transition:
+		background-color 150ms ease,
+		color 150ms ease;
+}
+
+html.app-frosted:not(.retro-mode) .breadcrumb-link:hover,
+html.app-frosted:not(.retro-mode) .breadcrumb-link:focus-visible {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .breadcrumb-current {
+	background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 70%, transparent);
+	border: 1px solid var(--glass-border);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .breadcrumb-separator {
+	width: 1rem;
+	height: 1rem;
+	color: var(--md-sys-color-on-surface-variant);
+	opacity: 0.65;
+}
+
 @keyframes breadcrumb-scroll {
 	0% {
 		transform: translateX(0);
@@ -147,6 +181,16 @@ watch(breadcrumbs, () => {
 	}
 	100% {
 		transform: translateX(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.breadcrumbs-scroll {
+		animation: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .breadcrumb-link {
+		transition: none;
 	}
 }
 </style>

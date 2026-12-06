@@ -254,8 +254,8 @@ onBeforeUnmount(flushQuickInstanceCount)
 </script>
 
 <template>
-	<section class="border-0 border-b border-solid border-surface-4 pb-6">
-		<div class="flex items-center justify-between gap-4">
+	<section class="m3-settings-divider border-0 border-b border-solid border-surface-4 pb-6">
+		<div class="m3-settings-card flex items-center justify-between gap-4">
 			<div>
 				<h2 id="sync-features-across-devices-label" class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.syncAcrossDevicesTitle) }}
@@ -285,8 +285,8 @@ onBeforeUnmount(flushQuickInstanceCount)
 		<h2 class="m-0 text-xl font-semibold text-contrast">
 			{{ formatMessage(messages.instancePagesTitle) }}
 		</h2>
-		<div class="mt-4 flex flex-col gap-6">
-			<div class="flex items-center justify-between gap-4">
+		<div class="mt-4 flex flex-col gap-3">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.showWorldsTabTitle) }}
@@ -300,7 +300,7 @@ onBeforeUnmount(flushQuickInstanceCount)
 				/>
 			</div>
 
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.showFilesTabTitle) }}
@@ -314,7 +314,7 @@ onBeforeUnmount(flushQuickInstanceCount)
 				/>
 			</div>
 
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.showScreenshotsTabTitle) }}
@@ -330,12 +330,12 @@ onBeforeUnmount(flushQuickInstanceCount)
 		</div>
 	</section>
 
-	<section class="mt-8 border-0 border-t border-solid border-surface-4 pt-6">
+	<section class="m3-settings-divider mt-8 border-0 border-t border-solid border-surface-4 pt-6">
 		<h2 class="m-0 text-xl font-semibold text-contrast">
 			{{ formatMessage(messages.sidebarTitle) }}
 		</h2>
-		<div class="mt-4 flex flex-col gap-6">
-			<div class="flex items-center justify-between gap-4">
+		<div class="mt-4 flex flex-col gap-3">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.showAllScreenshotsTitle) }}
@@ -352,7 +352,7 @@ onBeforeUnmount(flushQuickInstanceCount)
 				/>
 			</div>
 
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.showSkinSelectorTitle) }}
@@ -367,7 +367,7 @@ onBeforeUnmount(flushQuickInstanceCount)
 				/>
 			</div>
 
-			<div class="flex flex-col gap-2.5">
+			<div class="m3-settings-card flex flex-col gap-2.5">
 				<h3 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.quickInstancesTitle) }}
 				</h3>
@@ -387,11 +387,11 @@ onBeforeUnmount(flushQuickInstanceCount)
 		</div>
 	</section>
 
-	<section class="mt-8 border-0 border-t border-solid border-surface-4 pt-6">
+	<section class="m3-settings-divider mt-8 border-0 border-t border-solid border-surface-4 pt-6">
 		<h2 class="m-0 text-xl font-semibold text-contrast">
 			{{ formatMessage(messages.playPageTitle) }}
 		</h2>
-		<div class="mt-4 flex items-center justify-between gap-4">
+		<div class="m3-settings-card mt-4 flex items-center justify-between gap-4">
 			<div>
 				<h3 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.showJumpInTitle) }}
@@ -407,3 +407,16 @@ onBeforeUnmount(flushQuickInstanceCount)
 		</div>
 	</section>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-settings-divider {
+	border-color: var(--md-sys-color-outline-variant);
+}
+</style>

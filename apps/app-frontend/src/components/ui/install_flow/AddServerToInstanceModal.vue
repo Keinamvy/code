@@ -101,11 +101,11 @@ async function addServer(instance) {
 				:placeholder="formatMessage(messages.searchPlaceholder)"
 				autocomplete="off"
 			/>
-			<div class="max-h-[21rem] overflow-y-auto">
+			<div class="flex max-h-[21rem] flex-col gap-1.5 overflow-y-auto">
 				<div
 					v-for="instance in shownInstances"
 					:key="instance.id"
-					class="flex w-full items-center justify-between gap-2 bg-bg-raised text-icon shadow-none"
+					class="m3-server-instance-row flex w-full items-center justify-between gap-2 rounded-xl bg-surface-2 px-2 py-1 text-icon shadow-none"
 				>
 					<router-link
 						class="btn btn-transparent p-2 text-left"
@@ -136,3 +136,22 @@ async function addServer(instance) {
 		</div>
 	</ModalWrapper>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-server-instance-row {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-server-instance-row:hover {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-server-instance-row {
+		transition: none;
+	}
+}
+</style>

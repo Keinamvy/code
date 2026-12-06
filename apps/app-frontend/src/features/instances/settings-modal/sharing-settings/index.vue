@@ -22,10 +22,30 @@ const messages = defineMessages({
 </script>
 
 <template>
-	<SharingSettingsLayout
-		:site-url="config.siteUrl"
-		is-app
-		:unpublish-description="messages.unpublishDescription"
-		:unpublish-confirmation="messages.unpublishConfirmation"
-	/>
+	<div class="m3-sharing-settings">
+		<SharingSettingsLayout
+			:site-url="config.siteUrl"
+			is-app
+			:unpublish-description="messages.unpublishDescription"
+			:unpublish-confirmation="messages.unpublishConfirmation"
+		/>
+	</div>
 </template>
+
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-sharing-settings {
+	:deep(.sm\:hidden > div) {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large, 1rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-sharing-settings {
+		:deep(.animate-spin) {
+			animation: none !important;
+		}
+	}
+}
+</style>

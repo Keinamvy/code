@@ -76,9 +76,11 @@ defineExpose({ focus: () => panel.value?.focus() })
 		role="dialog"
 		:aria-label="formatMessage(messages.tasks)"
 		tabindex="-1"
-		class="flex w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-surface-3 ring-1 ring-inset ring-surface-5 outline-none"
+		class="m3-download-panel flex w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-surface-3 ring-1 ring-inset ring-surface-5 outline-none"
 	>
-		<div class="flex h-14 shrink-0 items-center gap-2 p-4 shadow-[inset_0_-1px_0_var(--surface-5)]">
+		<div
+			class="m3-download-panel-header flex h-14 shrink-0 items-center gap-2 p-4 shadow-[inset_0_-1px_0_var(--surface-5)]"
+		>
 			<span class="text-base font-semibold leading-6 text-contrast">
 				{{ formatMessage(messages.tasks) }}
 			</span>
@@ -99,7 +101,7 @@ defineExpose({ focus: () => panel.value?.focus() })
 		</div>
 		<div class="relative min-h-0">
 			<div
-				class="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-gradient-to-b from-surface-3 to-transparent transition-opacity duration-200 motion-reduce:transition-none"
+				class="m3-scroll-fade pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-gradient-to-b from-surface-3 to-transparent transition-opacity duration-200 motion-reduce:transition-none"
 				:class="showTopFade ? 'opacity-100' : 'opacity-0'"
 				aria-hidden="true"
 			/>
@@ -112,7 +114,7 @@ defineExpose({ focus: () => panel.value?.focus() })
 			>
 				<div ref="scroll-content" class="flex flex-col gap-4 p-2.5">
 					<template v-for="(section, index) in sections" :key="section.id">
-						<div v-if="index" class="h-px shrink-0 bg-surface-5" />
+						<div v-if="index" class="m3-download-panel-divider h-px shrink-0 bg-surface-5" />
 						<section class="flex flex-col">
 							<div
 								class="flex items-center gap-2"
@@ -129,7 +131,7 @@ defineExpose({ focus: () => panel.value?.focus() })
 									@click="toggleSection(section.id)"
 								>
 									<DropdownIcon
-										class="size-4 shrink-0 transition-transform"
+										class="size-4 shrink-0 transition-transform motion-reduce:transition-none"
 										:class="{ '-rotate-90': collapsed.has(section.id) }"
 										aria-hidden="true"
 									/>
@@ -181,10 +183,49 @@ defineExpose({ focus: () => panel.value?.focus() })
 				</div>
 			</div>
 			<div
-				class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 bg-gradient-to-t from-surface-3 to-transparent transition-opacity duration-200 motion-reduce:transition-none"
+				class="m3-scroll-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 bg-gradient-to-t from-surface-3 to-transparent transition-opacity duration-200 motion-reduce:transition-none"
 				:class="showBottomFade ? 'opacity-100' : 'opacity-0'"
 				aria-hidden="true"
 			/>
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-download-panel {
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	background-color: var(--glass-surface-elevated);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	--tw-ring-color: transparent;
+}
+
+html.app-frosted:not(.retro-mode) .m3-download-panel-header {
+	box-shadow: inset 0 -1px 0 var(--glass-border);
+}
+
+html.app-frosted:not(.retro-mode) .m3-download-panel-divider {
+	background-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-scroll-fade,
+html.app-frosted:not(.retro-mode) .m3-scroll-fade-bottom {
+	background-image: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-download-panel {
+	background-color: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-download-panel {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

@@ -57,7 +57,7 @@ watch(
 		<ContentStorageSettings />
 		<AppDirectorySettings />
 
-		<div class="flex flex-col gap-2.5">
+		<div class="m3-settings-card flex flex-col gap-2.5">
 			<h2 class="m-0 text-lg font-semibold text-contrast mt-4">
 				{{ formatMessage(messages.maximumConcurrentDownloadsTitle) }}
 			</h2>
@@ -73,7 +73,7 @@ watch(
 			</p>
 		</div>
 
-		<div class="flex flex-col gap-2.5">
+		<div class="m3-settings-card flex flex-col gap-2.5">
 			<h2 class="mt-0 m-0 text-lg font-semibold text-contrast">
 				{{ formatMessage(messages.maximumConcurrentWritesTitle) }}
 			</h2>
@@ -90,3 +90,16 @@ watch(
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-settings-card > h2 {
+	margin-top: 0;
+}
+</style>

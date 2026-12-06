@@ -51,6 +51,13 @@ const snapPoints = computed(() => {
 		v-else
 		role="status"
 		:aria-label="formatMessage(commonMessages.loadingLabel)"
-		class="h-10 animate-pulse rounded-lg bg-surface-3"
+		class="m3-memory-skeleton h-10 animate-pulse motion-reduce:animate-none rounded-lg bg-surface-3"
 	/>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-memory-skeleton {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+}
+</style>

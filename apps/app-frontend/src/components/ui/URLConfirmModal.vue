@@ -109,4 +109,16 @@ async function install() {
 		background-color: var(--color-accent-contrast);
 	}
 }
+
+html.app-frosted:not(.retro-mode) .project-card {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+
+	:deep(.badge) {
+		border-color: var(--md-sys-color-outline-variant);
+		background-color: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+}
 </style>

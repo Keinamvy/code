@@ -342,9 +342,11 @@ watch(selectedLibraryInstances, (selectedInstances) => {
 					tag="div"
 					class="flex flex-col"
 					:move-class="
-						animationsReady ? 'transition-transform duration-200 ease-out' : 'transition-none'
+						animationsReady
+							? 'transition-transform duration-200 ease-out motion-reduce:transition-none'
+							: 'transition-none'
 					"
-					enter-active-class="transition-[opacity,transform] duration-200 ease-out"
+					enter-active-class="transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none"
 					enter-from-class="opacity-0 -translate-y-2"
 					enter-to-class="opacity-100 translate-y-0"
 				>
@@ -385,7 +387,7 @@ watch(selectedLibraryInstances, (selectedInstances) => {
 	opacity: 0.35;
 }
 
-:global(html.instance-group-reordering),
+html.instance-group-reordering,
 :global(html.instance-group-reordering *) {
 	-webkit-user-select: none !important;
 	cursor: grabbing !important;
@@ -395,5 +397,10 @@ watch(selectedLibraryInstances, (selectedInstances) => {
 :global(.instance-group-reorder-fallback) {
 	opacity: 0.9;
 	pointer-events: none;
+}
+
+:global(html.app-frosted:not(.retro-mode) .instance-group-reorder-fallback) {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	box-shadow: var(--shadow-floating);
 }
 </style>

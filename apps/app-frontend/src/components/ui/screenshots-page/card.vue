@@ -169,10 +169,11 @@ watch(thumbnail, (url, previousUrl) => {
 		ref="card"
 		role="button"
 		tabindex="0"
-		class="group relative isolate aspect-video min-w-0 cursor-pointer overflow-hidden rounded-xl border border-solid border-surface-5 bg-surface-2 p-0 text-left shadow-sm transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+		class="m3-screenshot-card group relative isolate aspect-video min-w-0 cursor-pointer overflow-hidden rounded-xl border border-solid border-surface-5 bg-surface-2 p-0 text-left shadow-sm transition-[filter] motion-reduce:transition-none hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
 		:class="{
-			'!border-contrast brightness-110': selected,
-			'!border-brand ring-2 ring-brand animate-pulse': highlighted,
+			'm3-screenshot-card--selected !border-contrast brightness-110': selected,
+			'm3-screenshot-card--highlighted !border-brand ring-2 ring-brand animate-pulse motion-reduce:animate-none':
+				highlighted,
 			'opacity-50': activeDragged,
 			'cursor-grab active:cursor-grabbing': canDrag,
 		}"
@@ -203,13 +204,21 @@ watch(thumbnail, (url, previousUrl) => {
 			@click.stop="emit('toggle-selection')"
 		>
 			<span
-				class="relative flex size-6 items-center justify-center rounded-full opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-within:opacity-100 group-hover/selection:brightness-125"
+				class="m3-screenshot-check relative flex size-6 items-center justify-center rounded-full opacity-0 transition-opacity duration-200 ease-out motion-reduce:transition-none group-hover:opacity-100 group-focus-within:opacity-100 group-hover/selection:brightness-125"
 				:class="
-					selected ? 'border-0 !opacity-100' : 'border-2 border-solid border-primary bg-transparent'
+					selected
+						? 'm3-screenshot-check--selected border-0 !opacity-100'
+						: 'border-2 border-solid border-primary bg-transparent'
 				"
 			>
-				<span v-if="selected" class="absolute inset-0 rounded-full bg-contrast" />
-				<CheckIcon v-if="selected" class="relative size-4 invert [stroke-width:3]" />
+				<span
+					v-if="selected"
+					class="m3-screenshot-check-fill absolute inset-0 rounded-full bg-contrast"
+				/>
+				<CheckIcon
+					v-if="selected"
+					class="m3-screenshot-check-icon relative size-4 invert [stroke-width:3]"
+				/>
 			</span>
 		</button>
 		<img
@@ -227,10 +236,10 @@ watch(thumbnail, (url, previousUrl) => {
 		<div
 			aria-hidden="true"
 			class="pointer-events-none absolute inset-0 bg-button-bg"
-			:class="{ 'animate-pulse': !imageReady }"
+			:class="{ 'animate-pulse motion-reduce:animate-none': !imageReady }"
 		/>
 		<div
-			class="absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-2 bg-gradient-to-t from-surface-1 to-transparent p-3 pt-[120px] text-contrast opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+			class="m3-screenshot-scrim absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-2 bg-gradient-to-t from-surface-1 to-transparent p-3 pt-[120px] text-contrast opacity-0 transition-opacity duration-200 motion-reduce:transition-none group-hover:opacity-100 group-focus-within:opacity-100"
 		>
 			<div class="min-w-0">
 				<div v-tooltip="screenshot.file_name" class="truncate text-sm font-semibold">
@@ -242,14 +251,14 @@ watch(thumbnail, (url, previousUrl) => {
 			</div>
 			<div
 				v-if="!selectionActive"
-				class="flex shrink-0 translate-y-1 gap-1 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+				class="m3-glass-overlay m3-screenshot-overlay-actions flex shrink-0 translate-y-1 gap-1 opacity-0 transition motion-reduce:transition-none group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
 				@click.stop
 			>
 				<IconButton
 					v-tooltip="formatMessage(messages.edit)"
 					:label="formatMessage(messages.edit)"
 					type="quiet"
-					class="bg-surface-2 text-contrast hover:bg-surface-3"
+					class="m3-screenshot-overlay-btn bg-surface-2 text-contrast hover:bg-surface-3"
 					@click="emit('edit')"
 				>
 					<EditIcon />
@@ -258,7 +267,7 @@ watch(thumbnail, (url, previousUrl) => {
 					v-tooltip="formatMessage(copied ? messages.copied : messages.copy)"
 					:label="formatMessage(copied ? messages.copied : messages.copy)"
 					type="quiet"
-					class="bg-surface-2 text-contrast hover:bg-surface-3"
+					class="m3-screenshot-overlay-btn bg-surface-2 text-contrast hover:bg-surface-3"
 					@click="emit('copy')"
 				>
 					<CheckIcon v-if="copied" class="text-green" />
@@ -268,7 +277,7 @@ watch(thumbnail, (url, previousUrl) => {
 					v-tooltip="formatMessage(messages.moreActions)"
 					:label="formatMessage(messages.moreActions)"
 					type="quiet"
-					class="bg-surface-2 text-contrast hover:bg-surface-3"
+					class="m3-screenshot-overlay-btn bg-surface-2 text-contrast hover:bg-surface-3"
 					@click="emit('more', $event)"
 				>
 					<MoreHorizontalIcon />
@@ -281,5 +290,86 @@ watch(thumbnail, (url, previousUrl) => {
 <style scoped>
 .screenshot-card-fade {
 	transition: opacity 350ms ease-in-out;
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-card {
+	background-color: var(--glass-surface-card);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	transition:
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+		transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-screenshot-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-screenshot-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-card:hover {
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-card--selected {
+	border-color: var(--md-sys-color-primary) !important;
+	box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-card:focus-visible {
+	outline-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-check-fill {
+	background-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-check-icon {
+	color: var(--md-sys-color-on-primary);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-overlay-actions {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	padding: 0.1875rem;
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-overlay-btn {
+	background-color: transparent;
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .m3-screenshot-overlay-btn:hover {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.app-frosted:not(.retro-mode) .m3-screenshot-card:hover {
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.screenshot-card-fade,
+	html.app-frosted:not(.retro-mode) .m3-screenshot-card {
+		transition: none;
+		transform: none;
+	}
 }
 </style>

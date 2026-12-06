@@ -471,15 +471,27 @@ provideInstallationSettings({
 </script>
 
 <template>
-	<InstallationSettingsLayout>
-		<template #extra>
-			<SharedInstanceInstallationSettingsControls
-				:can-unlink="canUnlinkSharedInstance"
-				:busy="installationSettingsBusy"
-				:unlinking="unlinkingSharedInstance"
-				:unlink="unlinkSharedInstance"
-			/>
-			<AdvancedInstallationSettings />
-		</template>
-	</InstallationSettingsLayout>
+	<div class="m3-installation-settings">
+		<InstallationSettingsLayout>
+			<template #extra>
+				<SharedInstanceInstallationSettingsControls
+					:can-unlink="canUnlinkSharedInstance"
+					:busy="installationSettingsBusy"
+					:unlinking="unlinkingSharedInstance"
+					:unlink="unlinkSharedInstance"
+				/>
+				<AdvancedInstallationSettings />
+			</template>
+		</InstallationSettingsLayout>
+	</div>
 </template>
+
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-installation-settings {
+	:deep(.rounded-\[20px\].border-surface-5) {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large, 1rem);
+	}
+}
+</style>

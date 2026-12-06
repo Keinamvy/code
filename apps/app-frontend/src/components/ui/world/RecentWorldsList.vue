@@ -541,11 +541,11 @@ onUnmounted(() => {
 			>
 				<div class="flex flex-col gap-0.5">
 					<span
-						class="h-px w-6 transition-colors"
+						class="m3-resize-bar h-px w-6 transition-colors motion-reduce:transition-none"
 						:class="showOverdrag ? 'bg-red' : 'bg-secondary'"
 					/>
 					<span
-						class="h-px w-6 transition-colors"
+						class="m3-resize-bar h-px w-6 transition-colors motion-reduce:transition-none"
 						:class="showOverdrag ? 'bg-red' : 'bg-secondary'"
 					/>
 				</div>
@@ -591,6 +591,16 @@ onUnmounted(() => {
 		transform: none;
 		height: 5rem;
 	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-resize-bar {
+	height: 2px;
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+html.app-frosted:not(.retro-mode) .group\/resize:hover .m3-resize-bar:not(.bg-red),
+html.app-frosted:not(.retro-mode) .group\/resize:focus-visible .m3-resize-bar:not(.bg-red) {
+	background-color: var(--md-sys-color-primary);
 }
 </style>
 

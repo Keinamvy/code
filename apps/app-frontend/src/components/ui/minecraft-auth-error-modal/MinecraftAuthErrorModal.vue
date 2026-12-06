@@ -87,7 +87,7 @@ async function inspectDebugInfo(text: string) {
 			</Admonition>
 
 			<!-- Matched error details -->
-			<div class="bg-surface-2 rounded-2xl p-4 px-5 flex flex-col gap-3">
+			<div class="m3-auth-error-card bg-surface-2 rounded-2xl p-4 px-5 flex flex-col gap-3">
 				<template v-if="matchedError">
 					<div class="flex flex-col gap-1.5">
 						<h3 class="text-base font-bold m-0">What we think happened</h3>
@@ -105,7 +105,7 @@ async function inspectDebugInfo(text: string) {
 								class="flex items-baseline gap-2"
 							>
 								<span
-									class="inline-flex items-center justify-center shrink-0 w-5 h-5 rounded-full bg-surface-4 border border-solid border-surface-5 text-xs font-medium"
+									class="m3-auth-error-step inline-flex items-center justify-center shrink-0 w-5 h-5 rounded-full bg-surface-4 border border-solid border-surface-5 text-xs font-medium"
 								>
 									{{ index + 1 }}
 								</span>
@@ -155,7 +155,7 @@ async function inspectDebugInfo(text: string) {
 			</div>
 
 			<div class="flex flex-col gap-2">
-				<div class="w-full h-[1px] bg-surface-5"></div>
+				<div class="m3-auth-error-divider w-full h-[1px] bg-surface-5"></div>
 
 				<!-- Debug info -->
 				<div class="overflow-clip">
@@ -168,12 +168,14 @@ async function inspectDebugInfo(text: string) {
 							Debug information
 						</span>
 						<DropdownIcon
-							class="h-5 w-5 text-secondary transition-transform"
+							class="h-5 w-5 text-secondary transition-transform motion-reduce:transition-none"
 							:class="{ 'rotate-180': !debugCollapsed }"
 						/>
 					</button>
 					<Collapsible :collapsed="debugCollapsed">
-						<div class="p-3 bg-surface-2 rounded-2xl text-xs flex flex-col gap-3 max-w-full">
+						<div
+							class="m3-auth-error-card p-3 bg-surface-2 rounded-2xl text-xs flex flex-col gap-3 max-w-full"
+						>
 							<div
 								class="m-0 p-0 rounded-none bg-transparent text-sm font-mono break-words overflow-auto"
 							>
@@ -197,3 +199,21 @@ async function inspectDebugInfo(text: string) {
 		</div>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-auth-error-card {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-auth-error-step {
+	background-color: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+	border-color: transparent;
+}
+
+html.app-frosted:not(.retro-mode) .m3-auth-error-divider {
+	background-color: var(--md-sys-color-outline-variant);
+}
+</style>

@@ -3,13 +3,14 @@
 		<section
 			v-if="showControls"
 			ref="controlsEl"
-			class="pointer-events-auto fixed top-0 right-0 z-[10001] flex h-12 items-center gap-2 bg-bg-raised rounded-bl-2xl px-1.5"
+			class="window-controls pointer-events-auto fixed top-0 right-0 z-[10001] flex h-12 items-center gap-2 rounded-bl-2xl px-1.5"
+			:class="appTheme.active !== 'retro' ? 'm3-glass-chrome' : 'bg-bg-raised'"
 			data-tauri-drag-region-exclude
 		>
 			<IconButton
 				type="quiet"
 				label="Minimize window"
-				class="relative before:absolute before:-inset-y-[9px] before:-inset-x-[6px] before:content-['']"
+				class="window-control-button relative before:absolute before:-inset-y-[9px] before:-inset-x-[6px] before:content-['']"
 				@click="getCurrentWindow().minimize()"
 			>
 				<MinimizeIcon />
@@ -17,7 +18,7 @@
 			<IconButton
 				type="quiet"
 				label="Toggle maximize window"
-				class="relative before:absolute before:-inset-y-[9px] before:-inset-x-[6px] before:content-['']"
+				class="window-control-button relative before:absolute before:-inset-y-[9px] before:-inset-x-[6px] before:content-['']"
 				@click="getCurrentWindow().toggleMaximize()"
 			>
 				<RestoreIcon v-if="isMaximized" />
@@ -43,10 +44,12 @@ import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
+import { useTheme } from '@/composables/use-theme.ts'
 import { get as getSettings } from '@/helpers/settings.ts'
 import { getOS } from '@/helpers/utils.js'
 
 const appSettings = useAppSettings()
+const appTheme = useTheme()
 
 const nativeDecorations = ref(true)
 const isMaximized = ref(false)
@@ -113,7 +116,19 @@ const handleClose = async () => {
 }
 </script>
 <style scoped>
-.close-button:hover {
+html.app-frosted:not(.retro-mode) .window-controls {
+	border-width: 0 0 1px 1px;
+	border-style: solid;
+	border-color: var(--glass-border);
+}
+
+html.app-frosted:not(.retro-mode) .window-control-button:not(:disabled):hover,
+html.app-frosted:not(.retro-mode) .window-control-button:not(:disabled):focus-visible {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+}
+
+.close-button:hover,
+.close-button:focus-visible {
 	color: var(--color-accent-contrast) !important;
 }
 </style>

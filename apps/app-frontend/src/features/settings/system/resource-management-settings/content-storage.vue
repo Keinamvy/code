@@ -212,7 +212,7 @@ function saveCacheLimit() {
 			<p class="m-0 text-secondary">{{ formatMessage(messages.description) }}</p>
 		</div>
 
-		<div class="flex flex-col gap-3">
+		<div class="m3-storage-card flex flex-col gap-3">
 			<ProgressBar
 				v-if="calculating"
 				:progress="0"
@@ -224,7 +224,7 @@ function saveCacheLimit() {
 			<div
 				v-else
 				aria-hidden="true"
-				class="flex h-3.5 gap-0.5 overflow-hidden rounded-full bg-surface-4"
+				class="m3-storage-bar flex h-3.5 gap-0.5 overflow-hidden rounded-full bg-surface-4"
 			>
 				<template v-for="category in categories" :key="category.id">
 					<div
@@ -302,6 +302,23 @@ function saveCacheLimit() {
 				</template>
 			</Input>
 		</div>
-		<hr class="m-0 w-full border-0 border-t border-solid border-surface-5" />
+		<hr class="m3-storage-divider m-0 w-full border-0 border-t border-solid border-surface-5" />
 	</section>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-storage-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-storage-bar {
+	background-color: var(--md-sys-color-surface-container-highest);
+}
+
+html.app-frosted:not(.retro-mode) .m3-storage-divider {
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+</style>

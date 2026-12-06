@@ -3,7 +3,7 @@
 		v-if="showUpdatePill"
 		type="outlined"
 		native-type="button"
-		class="!h-[34px] text-sm !transition-[opacity,transform,background-color,color,filter] !duration-200 ease-out !text-brand [&>svg]:!text-inherit !shadow-[inset_0_0_0_1px_var(--color-brand)] hover:!bg-brand focus-visible:!bg-brand hover:!text-[var(--color-accent-contrast)] focus-visible:!text-[var(--color-accent-contrast)]"
+		class="m3-app-update-pill !h-[34px] text-sm !transition-[opacity,transform,background-color,color,filter] !duration-200 ease-out motion-reduce:!transition-none !text-brand [&>svg]:!text-inherit !shadow-[inset_0_0_0_1px_var(--color-brand)] hover:!bg-brand focus-visible:!bg-brand hover:!text-[var(--color-accent-contrast)] focus-visible:!text-[var(--color-accent-contrast)]"
 		:class="{
 			'opacity-0 scale-[0.96]': finishedDownloading && !animateReadyPill,
 			'opacity-100 scale-100': finishedDownloading && animateReadyPill,
@@ -121,3 +121,10 @@ onBeforeUnmount(() => {
 	}
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-app-update-pill {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 32%, transparent);
+}
+</style>

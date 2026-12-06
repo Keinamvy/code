@@ -1,5 +1,5 @@
 <template>
-	<div>
+	<div class="m3-project-versions">
 		<ProjectPageVersions
 			:loaders="loaderTags"
 			:game-versions="gameVersionTags"
@@ -241,6 +241,99 @@ function buildProjectHref(path) {
 .filter-checkbox {
 	:deep(.checkbox) {
 		border: none;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-project-versions {
+	:deep([data-button][aria-haspopup='listbox']) {
+		border-radius: var(--md-sys-shape-corner-full, 9999px) !important;
+		background-color: var(--md-sys-color-surface-container-high) !important;
+		border-color: var(--md-sys-color-outline-variant) !important;
+		color: var(--md-sys-color-on-surface) !important;
+		box-shadow: none !important;
+		transition:
+			background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+			border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--md-sys-color-surface-container-highest) !important;
+			border-color: var(--md-sys-color-outline) !important;
+			filter: none !important;
+		}
+	}
+
+	:deep([data-button][aria-haspopup='listbox'][class*='border-brand']) {
+		background-color: var(--md-sys-color-primary-container) !important;
+		border-color: transparent !important;
+		color: var(--md-sys-color-on-primary-container) !important;
+
+		svg {
+			color: var(--md-sys-color-on-primary-container) !important;
+		}
+	}
+
+	:deep(.m3-table-wrapper) {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		box-shadow: var(--shadow-card);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep(.m3-table td) {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	:deep(.version-row-name) {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	:deep(.version-row-link) {
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+
+	:deep(.version-row-link:hover:not(:has([data-no-row-click]:hover))),
+	:deep(.version-row-link:hover:not(:has([data-no-row-click]:hover)) + .table-row-below),
+	:deep(.version-row-link:has(+ .table-row-below:hover)),
+	:deep(.version-row-link:has(+ .table-row-below:hover) + .table-row-below) {
+		filter: none !important;
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+
+	:deep(.tag-list > div) {
+		background-color: var(--md-sys-color-surface-container-high);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-full, 9999px);
+		color: var(--md-sys-color-on-surface-variant);
+
+		&.text-contrast {
+			background-color: var(--md-sys-color-secondary-container);
+			border-color: transparent;
+			color: var(--md-sys-color-on-secondary-container);
+		}
+	}
+
+	:deep(> .rounded-2xl.bg-bg-raised) {
+		background-color: var(--md-sys-color-surface-container);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		box-shadow: var(--shadow-card);
+	}
+
+	:deep(> .rounded-2xl.bg-bg-raised > .bg-surface-5) {
+		background-color: var(--md-sys-color-outline-variant);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-project-versions {
+		:deep([data-button][aria-haspopup='listbox']),
+		:deep(.version-row-link) {
+			transition: none !important;
+			transform: none !important;
+		}
 	}
 }
 </style>

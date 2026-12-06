@@ -5,10 +5,12 @@
 		hide-when-modal-open
 	>
 		<div class="flex items-center gap-0.5">
-			<span class="px-4 py-2.5 text-base font-semibold text-contrast tabular-nums">
+			<span
+				class="m3-selection-count px-4 py-2.5 text-base font-semibold text-contrast tabular-nums"
+			>
 				{{ formatMessage(messages.selectedCount, { count: selectedLibraryInstances.size }) }}
 			</span>
-			<div class="mx-1 h-6 w-px bg-surface-5" />
+			<div class="m3-selection-divider mx-1 h-6 w-px bg-surface-5" />
 			<Button
 				type="quiet"
 				class="!text-primary"
@@ -38,7 +40,7 @@
 				<span class="bar-label">{{ formatMessage(messages.removeFromGroup) }}</span>
 			</Button>
 			<template v-if="!hasUninstalledSelection">
-				<div class="mx-1 h-6 w-px bg-surface-5" />
+				<div class="m3-selection-divider mx-1 h-6 w-px bg-surface-5" />
 				<Button
 					v-tooltip="deleting ? formatMessage(messages.deleting) : undefined"
 					type="quiet"
@@ -247,3 +249,17 @@ async function deleteSelectedInstances() {
 	deleting.value = false
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-selection-count {
+	margin-left: 0.25rem;
+	padding: 0.375rem 0.875rem;
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	background-color: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+}
+
+html.app-frosted:not(.retro-mode) .m3-selection-divider {
+	background-color: var(--glass-border);
+}
+</style>

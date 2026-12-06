@@ -120,7 +120,7 @@ const messages = defineMessages({
 					role="status"
 					class="flex items-center gap-2 p-4 text-secondary"
 				>
-					<SpinnerIcon class="size-5 animate-spin" aria-hidden="true" />
+					<SpinnerIcon class="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
 					{{ formatMessage(commonMessages.loadingLabel) }}
 				</div>
 				<div v-else-if="detectedJresQuery.isError.value" class="p-4">
@@ -135,7 +135,11 @@ const messages = defineMessages({
 		</Table>
 		<template #actions>
 			<div class="flex justify-end">
-				<Button type="outlined" class="!border !border-surface-4" @click="modal?.hide()">
+				<Button
+					type="outlined"
+					class="m3-java-cancel-btn !border !border-surface-4"
+					@click="modal?.hide()"
+				>
 					<XIcon aria-hidden="true" />
 					{{ formatMessage(messages.cancel) }}
 				</Button>
@@ -143,3 +147,9 @@ const messages = defineMessages({
 		</template>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-java-cancel-btn {
+	border-color: var(--md-sys-color-outline-variant) !important;
+}
+</style>

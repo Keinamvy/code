@@ -103,10 +103,10 @@ const messages = defineMessages({
 		:open-by-default="openByDefault"
 		:force-open="isSearching"
 		:button-class="
-			'flex w-full items-center bg-transparent border-0 p-0' +
+			'm3-friends-section-toggle flex w-full items-center bg-transparent border-0 p-0' +
 			(isSearching
 				? ''
-				: ' cursor-pointer hover:brightness-[--hover-brightness] active:scale-[0.98] transition-all')
+				: ' cursor-pointer hover:brightness-[--hover-brightness] active:scale-[0.98] transition-all motion-reduce:transition-none')
 		"
 		@on-open="emit('onOpen')"
 		@on-close="emit('onClose')"
@@ -121,7 +121,7 @@ const messages = defineMessages({
 				<div
 					v-for="friend in friends"
 					:key="friend.username"
-					class="group grid items-center grid-cols-[1fr_auto] gap-2 hover:bg-button-bg transition-colors rounded-full mr-1 select-none"
+					class="m3-friend-row group grid items-center grid-cols-[1fr_auto] gap-2 hover:bg-button-bg transition-colors motion-reduce:transition-none rounded-full mr-1 select-none"
 					@contextmenu.prevent.stop="
 						(event) => friendOptions?.open(event, createContextMenuOptions(friend))
 					"
@@ -153,7 +153,7 @@ const messages = defineMessages({
 						v-if="friend.accepted"
 						type="quiet"
 						label="More options"
-						class="opacity-0 group-hover:opacity-100 transition-opacity"
+						class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity motion-reduce:transition-none"
 						:options="[
 							{
 								id: 'remove-friend',
@@ -183,3 +183,23 @@ const messages = defineMessages({
 		</template>
 	</Accordion>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) :deep(.m3-friends-section-toggle:hover) {
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) :deep(.m3-friends-section-toggle:hover) h3 {
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .m3-friend-row {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	padding: 0.125rem;
+}
+
+html.app-frosted:not(.retro-mode) .m3-friend-row:hover,
+html.app-frosted:not(.retro-mode) .m3-friend-row:focus-within {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+}
+</style>

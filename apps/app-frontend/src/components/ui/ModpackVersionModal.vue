@@ -194,4 +194,32 @@ const onHide = () => {
 .table {
 	border: 1px solid var(--color-bg);
 }
+
+html.app-frosted:not(.retro-mode) .table {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	overflow: hidden;
+}
+
+html.app-frosted:not(.retro-mode) .table-head .table-cell {
+	background-color: var(--md-sys-color-surface-container-high);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .table-row.selectable {
+	transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .table-row.selectable:hover,
+html.app-frosted:not(.retro-mode) .table-row.selectable:focus-visible {
+	background-color: var(--md-sys-color-surface-container-high);
+	filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .table-row.selectable {
+		transition: none;
+	}
+}
 </style>

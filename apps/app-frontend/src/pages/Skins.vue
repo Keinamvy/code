@@ -1107,7 +1107,7 @@ await loadSkins()
 				>
 					<template v-if="hasPendingSkinChange" #nametag-badge>
 						<div
-							class="flex items-center justify-center gap-1.5 rounded-full border border-solid border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
+							class="m3-skin-preview-badge flex items-center justify-center gap-1.5 rounded-full border border-solid border-brand-blue bg-bg-blue px-3 py-1 text-base font-semibold leading-6 text-brand-blue"
 						>
 							<EyeIcon class="size-5 shrink-0" />
 							{{ formatMessage(messages.previewingBadge) }}
@@ -1120,7 +1120,7 @@ await loadSkins()
 						>
 							<div
 								v-if="hasPendingSkinChange"
-								class="skin-preview-actions flex w-full items-center justify-center gap-1.5"
+								class="m3-glass-overlay m3-skin-preview-controls skin-preview-actions flex w-fit max-w-full items-center justify-center gap-1.5"
 								:class="selectedSkinHasEarsFeatures ? 'flex-nowrap' : 'flex-wrap'"
 							>
 								<Button
@@ -1157,33 +1157,37 @@ await loadSkins()
 									:aria-label="formatMessage(messages.applyButton)"
 									@click="applySelectedSkin"
 								>
-									<SpinnerIcon v-if="isApplyingSkin" class="animate-spin" />
+									<SpinnerIcon
+										v-if="isApplyingSkin"
+										class="animate-spin motion-reduce:animate-none"
+									/>
 									<CheckIcon v-else />
 									<span class="skin-preview-action-label">
 										{{ formatMessage(messages.applyButton) }}
 									</span>
 								</Button>
 							</div>
-							<Button
-								v-else
-								type="base"
-								size="lg"
-								:disabled="!selectedSkin || isSkinManagementReadOnly"
-								@click="(e: MouseEvent) => selectedSkin && editSkinModal?.show(e, selectedSkin)"
-							>
-								<EditIcon />
-								{{ formatMessage(messages.editSkinButton) }}
-							</Button>
+							<div v-else class="m3-glass-overlay m3-skin-preview-controls w-fit max-w-full">
+								<Button
+									type="base"
+									size="lg"
+									:disabled="!selectedSkin || isSkinManagementReadOnly"
+									@click="(e: MouseEvent) => selectedSkin && editSkinModal?.show(e, selectedSkin)"
+								>
+									<EditIcon />
+									{{ formatMessage(messages.editSkinButton) }}
+								</Button>
+							</div>
 
 							<div
 								v-if="selectedSkinHasEarsFeatures"
-								class="ears-feature-notice box-border flex w-full max-w-[340px] items-center justify-center gap-1.5 px-2"
+								class="m3-glass-overlay m3-ears-notice ears-feature-notice box-border flex w-full max-w-[340px] items-center justify-center gap-1.5 px-2"
 							>
 								<div class="ears-feature-copy flex min-w-0 flex-1 items-center gap-1.5">
 									<img
 										:src="EarsModIcon"
 										alt=""
-										class="size-10 shrink-0 rounded-[7px] border border-solid border-surface-5 object-cover"
+										class="m3-ears-icon size-10 shrink-0 rounded-[7px] border border-solid border-surface-5 object-cover"
 									/>
 									<p
 										class="ears-feature-description m-0 min-w-0 flex-1 text-sm font-medium leading-5 text-primary"
@@ -1268,7 +1272,7 @@ await loadSkins()
 
 	<div v-if="!currentUser" class="sticky w-full bottom-0 z-20 p-4 pt-0">
 		<div
-			class="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 rounded-[20px] border border-solid border-surface-5 bg-surface-3 p-4"
+			class="m3-glass-chrome m3-skin-demo-banner mx-auto flex w-full max-w-5xl items-center justify-between gap-3 rounded-[20px] border border-solid border-surface-5 bg-surface-3 p-4"
 		>
 			<div class="flex min-w-0 grow items-start gap-3">
 				<InfoIcon class="size-6 shrink-0 text-blue" />
@@ -1350,5 +1354,54 @@ await loadSkins()
 	@media (max-width: 700px) {
 		grid-template-columns: 1fr;
 	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-skin-preview-controls {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	padding: 0.375rem;
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+}
+
+html.app-frosted:not(.retro-mode) .m3-skin-preview-badge {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-high) calc(var(--glass-opacity) * 100%),
+		transparent
+	);
+	border-color: color-mix(in srgb, var(--color-blue) 45%, transparent);
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+	backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	box-shadow: var(--glass-specular);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-skin-preview-badge {
+	background-color: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-skin-preview-badge {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-ears-notice {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	padding: 0.5rem 0.75rem;
+	box-shadow: var(--glass-specular), var(--shadow-card);
+}
+
+html.app-frosted:not(.retro-mode) .m3-ears-icon {
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-small, 0.5rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-skin-demo-banner {
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
 }
 </style>

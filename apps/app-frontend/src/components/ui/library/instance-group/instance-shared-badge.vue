@@ -21,7 +21,7 @@ const { formatMessage } = useVIntl()
 		:class="compact ? 'left-0 top-0' : 'left-1.5 top-1.5'"
 	>
 		<span
-			class="flex items-center justify-center rounded-full bg-white/70 text-surface-1"
+			class="m3-shared-badge flex items-center justify-center rounded-full bg-white/70 text-surface-1"
 			:class="compact ? 'size-4' : 'size-6'"
 			role="img"
 			:aria-label="
@@ -57,3 +57,12 @@ const { formatMessage } = useVIntl()
 		</template>
 	</Tooltip>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-shared-badge {
+	background-color: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+	border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 70%, transparent);
+	box-shadow: var(--shadow-card);
+}
+</style>

@@ -1,94 +1,100 @@
 <template>
-	<ReadyTransition :pending="loading">
-		<ContentPageLayout :highlighted-item-id="highlightedItemId">
-			<template #modals>
-				<SyncedContentModal ref="syncedContentModal" />
-				<UnknownFileWarningModal
-					ref="unknownFileWarningModal"
-					mode="mod"
-					:file-name="unknownFileName"
-					:offer-sandbox="offerSandbox"
-					@cancel="resolveUnknownFileWarning(false)"
-					@continue="handleUnknownFileContinue"
-					@sandbox="handleUnknownFileSandbox"
-				/>
-				<ShareModalWrapper
-					ref="shareModal"
-					:share-title="formatMessage(messages.shareTitle)"
-					:share-text="formatMessage(messages.shareText)"
-					:open-in-new-tab="false"
-				/>
-				<ManagedContentModal
-					ref="managedContentModal"
-					:header="managedContentModalHeader"
-					:source-name="managedContent?.card.manager.name"
-					:source-icon-url="managedContent?.card.manager.iconUrl"
-					:enable-toggle="!isServerInstance && !isSharedMember && !isContentLocked"
-					:action-disabled="isBulkOperating || isInstanceBusy"
-					override-files
-					:get-overflow-options="getOverflowOptions"
-					:switch-version="
-						isServerInstance || isSharedMember || isContentLocked ? undefined : handleSwitchVersion
-					"
-					@update:enabled="handleManagedContentToggle"
-					@bulk:enable="(items) => handleManagedContentBulkToggle(items, true)"
-					@bulk:disable="(items) => handleManagedContentBulkToggle(items, false)"
-				/>
-				<ConfirmDisableModal
-					ref="sharedDisableConfirmModal"
-					:count="pendingManagedContentDisableItems.length"
-					:item-type="formatMessage(messages.contentTypeProject)"
-					:warning="managedContentPolicy.disableWarning(pendingManagedContentDisableItems)"
-					:action-disabled="isInstanceBusy"
-					@disable="confirmPendingManagedContentDisable"
-				/>
-				<ConfirmModpackUpdateModal
-					ref="modpackUpdateConfirmModal"
-					:downgrade="isModpackUpdateDowngrade"
-					:backup-tip="
-						[displayedModpackProject?.title, pendingModpackUpdateVersion?.version_number]
-							.filter(Boolean)
-							.join(' ')
-					"
-					@confirm="handleModpackUpdateConfirm"
-					@cancel="handleModpackUpdateCancel"
-				/>
-				<ExportModal
-					v-if="projects.length > 0 && !instance.quarantined"
-					ref="exportModal"
-					:instance="instance"
-				/>
-				<ContentUpdaterModal
-					v-if="updatingProject || updatingModpack"
-					ref="contentUpdaterModal"
-					:versions="updatingProjectVersions"
-					:current-game-version="instance.game_version"
-					:current-loader="instance.loader"
-					:current-version-id="
-						updatingModpack
-							? (instance.link?.version_id ?? '')
-							: (updatingProject?.version?.id ?? '')
-					"
-					:is-app="true"
-					:project-type="updatingModpack ? 'modpack' : updatingProject?.project_type"
-					:project-icon-url="
-						updatingModpack ? displayedModpackProject?.icon_url : updatingProject?.project?.icon_url
-					"
-					:project-name="
-						updatingModpack
-							? (displayedModpackProject?.title ?? formatMessage(commonMessages.modpackLabel))
-							: (updatingProject?.project?.title ?? updatingProject?.file_name)
-					"
-					:loading="loadingVersions"
-					:loading-changelog="loadingChangelog"
-					@update="handleModalUpdate"
-					@cancel="resetUpdateState"
-					@version-select="handleVersionSelect"
-					@version-hover="handleVersionHover"
-				/>
-			</template>
-		</ContentPageLayout>
-	</ReadyTransition>
+	<div class="m3-content-page">
+		<ReadyTransition :pending="loading">
+			<ContentPageLayout :highlighted-item-id="highlightedItemId">
+				<template #modals>
+					<SyncedContentModal ref="syncedContentModal" />
+					<UnknownFileWarningModal
+						ref="unknownFileWarningModal"
+						mode="mod"
+						:file-name="unknownFileName"
+						:offer-sandbox="offerSandbox"
+						@cancel="resolveUnknownFileWarning(false)"
+						@continue="handleUnknownFileContinue"
+						@sandbox="handleUnknownFileSandbox"
+					/>
+					<ShareModalWrapper
+						ref="shareModal"
+						:share-title="formatMessage(messages.shareTitle)"
+						:share-text="formatMessage(messages.shareText)"
+						:open-in-new-tab="false"
+					/>
+					<ManagedContentModal
+						ref="managedContentModal"
+						:header="managedContentModalHeader"
+						:source-name="managedContent?.card.manager.name"
+						:source-icon-url="managedContent?.card.manager.iconUrl"
+						:enable-toggle="!isServerInstance && !isSharedMember && !isContentLocked"
+						:action-disabled="isBulkOperating || isInstanceBusy"
+						override-files
+						:get-overflow-options="getOverflowOptions"
+						:switch-version="
+							isServerInstance || isSharedMember || isContentLocked
+								? undefined
+								: handleSwitchVersion
+						"
+						@update:enabled="handleManagedContentToggle"
+						@bulk:enable="(items) => handleManagedContentBulkToggle(items, true)"
+						@bulk:disable="(items) => handleManagedContentBulkToggle(items, false)"
+					/>
+					<ConfirmDisableModal
+						ref="sharedDisableConfirmModal"
+						:count="pendingManagedContentDisableItems.length"
+						:item-type="formatMessage(messages.contentTypeProject)"
+						:warning="managedContentPolicy.disableWarning(pendingManagedContentDisableItems)"
+						:action-disabled="isInstanceBusy"
+						@disable="confirmPendingManagedContentDisable"
+					/>
+					<ConfirmModpackUpdateModal
+						ref="modpackUpdateConfirmModal"
+						:downgrade="isModpackUpdateDowngrade"
+						:backup-tip="
+							[displayedModpackProject?.title, pendingModpackUpdateVersion?.version_number]
+								.filter(Boolean)
+								.join(' ')
+						"
+						@confirm="handleModpackUpdateConfirm"
+						@cancel="handleModpackUpdateCancel"
+					/>
+					<ExportModal
+						v-if="projects.length > 0 && !instance.quarantined"
+						ref="exportModal"
+						:instance="instance"
+					/>
+					<ContentUpdaterModal
+						v-if="updatingProject || updatingModpack"
+						ref="contentUpdaterModal"
+						:versions="updatingProjectVersions"
+						:current-game-version="instance.game_version"
+						:current-loader="instance.loader"
+						:current-version-id="
+							updatingModpack
+								? (instance.link?.version_id ?? '')
+								: (updatingProject?.version?.id ?? '')
+						"
+						:is-app="true"
+						:project-type="updatingModpack ? 'modpack' : updatingProject?.project_type"
+						:project-icon-url="
+							updatingModpack
+								? displayedModpackProject?.icon_url
+								: updatingProject?.project?.icon_url
+						"
+						:project-name="
+							updatingModpack
+								? (displayedModpackProject?.title ?? formatMessage(commonMessages.modpackLabel))
+								: (updatingProject?.project?.title ?? updatingProject?.file_name)
+						"
+						:loading="loadingVersions"
+						:loading-changelog="loadingChangelog"
+						@update="handleModalUpdate"
+						@cancel="resetUpdateState"
+						@version-select="handleVersionSelect"
+						@version-hover="handleVersionHover"
+					/>
+				</template>
+			</ContentPageLayout>
+		</ReadyTransition>
+	</div>
 </template>
 
 <script setup lang="ts">
@@ -1919,3 +1925,152 @@ onUnmounted(() => {
 	unlistenDragDrop?.()
 })
 </script>
+
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-content-page {
+	:deep(section.rounded-\[20px\]) {
+		border-color: var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		box-shadow: var(--shadow-card);
+
+		> div:first-child {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+
+		> div:nth-child(2) {
+			background-color: var(--md-sys-color-surface-container);
+			border-top: 1px solid var(--md-sys-color-outline-variant);
+		}
+	}
+
+	:deep([data-button][aria-haspopup='listbox']) {
+		border-radius: var(--md-sys-shape-corner-full, 9999px) !important;
+		background-color: var(--md-sys-color-surface-container-high) !important;
+		border-color: var(--md-sys-color-outline-variant) !important;
+		color: var(--md-sys-color-on-surface) !important;
+		box-shadow: none !important;
+		transition:
+			background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+			border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--md-sys-color-surface-container-highest) !important;
+			border-color: var(--md-sys-color-outline) !important;
+			filter: none !important;
+		}
+	}
+
+	:deep([data-button][aria-haspopup='listbox'][class*='border-brand']) {
+		background-color: var(--md-sys-color-primary-container) !important;
+		border-color: transparent !important;
+		color: var(--md-sys-color-on-primary-container) !important;
+
+		svg {
+			color: var(--md-sys-color-on-primary-container) !important;
+		}
+	}
+
+	:deep([role='table']) {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		box-shadow: var(--shadow-card);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep([role='table'] > [role='rowgroup'].sticky) {
+		background-color: var(--md-sys-color-surface-container-high);
+		border-bottom: 1px solid var(--md-sys-color-outline-variant);
+		border-top-left-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		border-top-right-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+
+		&.shadow-md {
+			border-radius: 0;
+			background-color: var(--glass-surface-chrome);
+			border-color: var(--glass-border);
+			box-shadow: var(--glass-specular), var(--shadow-card);
+			backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+			-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+
+			&::before {
+				display: none;
+			}
+		}
+	}
+
+	:deep([data-content-card-item]) {
+		border-top-color: var(--md-sys-color-outline-variant);
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+
+		&.bg-surface-2 {
+			background-color: var(--md-sys-color-surface-container);
+		}
+
+		&.bg-surface-1\.5 {
+			background-color: var(--md-sys-color-surface-container-low);
+		}
+
+		&.bg-surface-2\.5 {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+
+		&:hover {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+
+		&.outline-brand {
+			outline-color: var(--md-sys-color-primary);
+		}
+
+		&.rounded-b-\[20px\] {
+			border-bottom-left-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+			border-bottom-right-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		}
+	}
+
+	:deep(.flex.flex-col.gap-4 > .mx-auto.flex.max-w-full.flex-col.items-center.p-6.text-center) {
+		width: 100%;
+		padding: 2rem;
+		background-color: var(--md-sys-color-surface-container);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+		box-shadow: var(--shadow-card);
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-content-page {
+	:deep([role='table'] > [role='rowgroup'].sticky.shadow-md) {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-content-page {
+		:deep([role='table'] > [role='rowgroup'].sticky.shadow-md) {
+			background-color: var(--md-sys-color-surface-container-low);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-content-page {
+		:deep([data-button][aria-haspopup='listbox']),
+		:deep([role='table'] > [role='rowgroup'].sticky),
+		:deep([data-content-card-item]) {
+			transition: none !important;
+		}
+
+		:deep(.animate-spin) {
+			animation: none !important;
+		}
+	}
+}
+</style>

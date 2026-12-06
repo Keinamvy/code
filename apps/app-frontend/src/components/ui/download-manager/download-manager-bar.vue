@@ -216,7 +216,7 @@ defineExpose({ focus: () => trigger.value?.focus() })
 			ref="trigger"
 			v-tooltip="formatMessage(messages.title)"
 			type="button"
-			class="relative isolate flex h-full w-full min-w-0 items-center overflow-hidden rounded-[inherit] border border-solid bg-transparent p-0 text-sm font-medium leading-5 text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+			class="m3-download-bar relative isolate flex h-full w-full min-w-0 items-center overflow-hidden rounded-[inherit] border border-solid bg-transparent p-0 text-sm font-medium leading-5 text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
 			:class="[appearance.borderClass, { 'hover:bg-surface-4': !appearance.highlighted }]"
 			:aria-label="formatMessage(expanded ? messages.hide : messages.show)"
 			:aria-expanded="expanded"
@@ -413,8 +413,53 @@ defineExpose({ focus: () => trigger.value?.focus() })
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.download-bar-summary {
+	.download-bar-summary,
+	.m3-download-bar,
+	.download-bar-title-enter-active,
+	.download-bar-title-leave-active,
+	.download-bar-icon-enter-active,
+	.download-bar-icon-leave-active,
+	.download-bar-count-enter-active,
+	.download-bar-count-leave-active {
 		transition: none;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-download-bar {
+	background-color: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	box-shadow: var(--glass-specular);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+}
+
+html.app-frosted:not(.retro-mode) .m3-download-bar:hover {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-highest) 84%,
+		transparent
+	);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-download-bar {
+	background-color: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-download-bar:hover {
+	background-color: var(--md-sys-color-surface-container-highest);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-download-bar {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-download-bar:hover {
+		background-color: var(--md-sys-color-surface-container-highest);
 	}
 }
 </style>

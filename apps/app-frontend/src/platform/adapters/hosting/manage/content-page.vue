@@ -25,5 +25,34 @@ if (worldId.value) {
 </script>
 
 <template>
-	<ServersManageContentPage />
+	<div class="m3-hosting-content-page">
+		<ServersManageContentPage />
+	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-hosting-content-page :deep(.sticky.top-0.bg-surface-3) {
+	background-color: var(--glass-surface-chrome);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	box-shadow: var(--glass-specular);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode)
+	.m3-hosting-content-page
+	:deep(.sticky.top-0.bg-surface-3) {
+	background-color: var(--md-sys-color-surface-container-low);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-hosting-content-page :deep(.sticky.top-0.bg-surface-3) {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

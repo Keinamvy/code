@@ -9,7 +9,7 @@
 				{{ formatMessage(messages.viewContents) }}
 			</Button>
 		</div>
-		<div class="flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
+		<div class="m3-shared-summary-card flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
 			<Avatar
 				:src="preview.iconUrl"
 				cache-icon
@@ -58,3 +58,11 @@ const messages = defineMessages({
 	},
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-shared-summary-card {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

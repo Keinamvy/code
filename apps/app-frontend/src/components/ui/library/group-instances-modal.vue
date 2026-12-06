@@ -21,7 +21,9 @@
 			</span>
 		</template>
 
-		<div class="flex h-[400px] flex-col gap-3 overflow-y-auto bg-surface-2 py-4">
+		<div
+			class="m3-modal-instance-list flex h-[400px] flex-col gap-3 overflow-y-auto bg-surface-2 py-4"
+		>
 			<div class="px-6">
 				<Input
 					v-model="groupInstancesSearch"
@@ -41,8 +43,10 @@
 				<div
 					v-for="instance in groupInstances"
 					:key="instance.id"
-					class="flex items-center justify-between gap-4 px-6 py-1.5 hover:bg-surface-3"
-					:class="{ 'opacity-60': selectedGroupInstanceIds.has(instance.id) }"
+					class="m3-modal-instance-row flex items-center justify-between gap-4 px-6 py-1.5 hover:bg-surface-3"
+					:class="{
+						'm3-modal-instance-row--selected opacity-60': selectedGroupInstanceIds.has(instance.id),
+					}"
 				>
 					<div class="flex min-w-0 items-center gap-2.5">
 						<Avatar
@@ -160,3 +164,28 @@ async function save() {
 	}
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-modal-instance-list {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+
+html.app-frosted:not(.retro-mode) .m3-modal-instance-row {
+	transition: background-color var(--md-sys-motion-duration-fast, 150ms)
+		var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html.app-frosted:not(.retro-mode) .m3-modal-instance-row:hover {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+html.app-frosted:not(.retro-mode) .m3-modal-instance-row--selected {
+	opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-modal-instance-row {
+		transition: none;
+	}
+}
+</style>

@@ -55,7 +55,7 @@ const remainingDays = computed(() => daysLeft(PRIDE_FUNDRAISER_END_DATE))
 		<section
 			role="link"
 			tabindex="0"
-			class="flex w-full cursor-pointer flex-col gap-3 rounded-xl border border-solid border-surface-5 bg-button-bg p-3 text-primary transition-[border-color,filter] hover:border-surface-6 hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+			class="m3-pride-banner flex w-full cursor-pointer flex-col gap-3 rounded-xl border border-solid border-surface-5 bg-button-bg p-3 text-primary transition-[border-color,filter] motion-reduce:transition-none hover:border-surface-6 hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 			aria-label="Open Pride fundraiser"
 			@click="openPrideFundraiser"
 			@keydown.enter="openPrideFundraiser"
@@ -67,7 +67,7 @@ const remainingDays = computed(() => daysLeft(PRIDE_FUNDRAISER_END_DATE))
 				</h2>
 				<button
 					type="button"
-					class="m-0 flex size-5 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-primary transition-colors hover:text-contrast focus-visible:text-contrast"
+					class="m-0 flex size-5 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-primary transition-colors motion-reduce:transition-none hover:text-contrast focus-visible:text-contrast"
 					aria-label="Dismiss Pride fundraiser"
 					@click.stop="dismissBanner"
 					@keydown.stop
@@ -75,7 +75,7 @@ const remainingDays = computed(() => daysLeft(PRIDE_FUNDRAISER_END_DATE))
 					<XIcon aria-hidden="true" class="size-5" />
 				</button>
 			</div>
-			<div class="h-px w-full bg-surface-5" />
+			<div class="m3-pride-divider h-px w-full bg-surface-5" />
 			<div class="flex w-full flex-col gap-2.5">
 				<div class="flex items-end gap-1 whitespace-nowrap">
 					<span class="text-base font-semibold leading-5 text-contrast">
@@ -122,5 +122,34 @@ const remainingDays = computed(() => daysLeft(PRIDE_FUNDRAISER_END_DATE))
 		var(--color-blue) 75%,
 		var(--color-purple) 100%
 	);
+}
+
+html.app-frosted:not(.retro-mode) .m3-pride-banner {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-pride-banner:hover {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-pride-banner:focus-visible {
+	outline-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) .m3-pride-divider {
+	background-color: var(--md-sys-color-outline-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-pride-banner {
+		transition: none;
+	}
 }
 </style>

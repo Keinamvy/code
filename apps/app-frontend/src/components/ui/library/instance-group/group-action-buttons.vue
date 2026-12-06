@@ -50,7 +50,7 @@ const messages = defineMessages({
 
 <template>
 	<div
-		class="instance-group-reorder-ignore flex shrink-0 items-center opacity-0 transition-opacity duration-250 group-hover/header:opacity-100 focus-within:opacity-100"
+		class="instance-group-reorder-ignore flex shrink-0 items-center opacity-0 transition-opacity duration-250 motion-reduce:transition-none group-hover/header:opacity-100 focus-within:opacity-100"
 	>
 		<IconButton
 			v-tooltip="formatMessage(messages.moveGroupUp)"

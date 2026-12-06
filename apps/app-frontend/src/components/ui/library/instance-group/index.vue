@@ -533,10 +533,10 @@ watch([gridHeight, () => props.instanceGroup.instances], () => {
 		@contextmenu.prevent.stop="openGroupContextMenu"
 	>
 		<Transition
-			enter-active-class="transition-opacity duration-150 ease-out"
+			enter-active-class="transition-opacity duration-150 ease-out motion-reduce:transition-none"
 			enter-from-class="!opacity-0"
 			enter-to-class="opacity-100"
-			leave-active-class="transition-opacity duration-150 ease-in"
+			leave-active-class="transition-opacity duration-150 ease-in motion-reduce:transition-none"
 			leave-from-class="opacity-100"
 			leave-to-class="!opacity-0"
 		>
@@ -546,12 +546,12 @@ watch([gridHeight, () => props.instanceGroup.instances], () => {
 					instanceGroupDragTarget === instanceGroup.id &&
 					getInstanceGroupDropState(instanceGroup.id).canDrop
 				"
-				class="pointer-events-none absolute -inset-2 inset-y-0 z-20 rounded-xl border-2 opacity-40 border-dashed border-contrast bg-transparent"
+				class="m3-group-drop-highlight pointer-events-none absolute -inset-2 inset-y-0 z-20 rounded-xl border-2 opacity-40 border-dashed border-contrast bg-transparent"
 			/>
 		</Transition>
 		<div
 			v-if="!hideHeader"
-			class="group/header h-10 flex w-full items-center gap-2 border-0 border-b border-solid border-b-surface-5"
+			class="m3-group-header group/header h-10 flex w-full items-center gap-2 border-0 border-b border-solid border-b-surface-5"
 			:class="{
 				'instance-group-reorder-handle': isReorderableGroup && canDragReorder,
 			}"
@@ -574,7 +574,7 @@ watch([gridHeight, () => props.instanceGroup.instances], () => {
 					@click.stop="toggleGroup"
 				>
 					<DropdownIcon
-						class="size-5 shrink-0 text-secondary transition-all duration-300 group-hover/open-target:text-primary"
+						class="size-5 shrink-0 text-secondary transition-all duration-300 motion-reduce:transition-none group-hover/open-target:text-primary"
 						:class="{ 'rotate-180': groupAccordion?.isOpen }"
 					/>
 				</button>
@@ -605,7 +605,7 @@ watch([gridHeight, () => props.instanceGroup.instances], () => {
 				</span>
 				<TagItem
 					v-if="instanceGroup.instances.length"
-					class="shrink-0 border-surface-3 bg-surface-2"
+					class="m3-group-count shrink-0 border-surface-3 bg-surface-2"
 				>
 					{{ instanceGroup.instances.length }}
 				</TagItem>
@@ -736,3 +736,23 @@ watch([gridHeight, () => props.instanceGroup.instances], () => {
 		</template>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-group-header {
+	border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-group-count {
+	background-color: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+	border-color: transparent;
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+html.app-frosted:not(.retro-mode) .m3-group-drop-highlight {
+	border-color: var(--md-sys-color-primary);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 18%, transparent);
+	opacity: 1;
+}
+</style>

@@ -75,7 +75,7 @@ const handleKeydown = (event: KeyboardEvent) => {
 
 <template>
 	<InstanceCardView
-		class="group/card cursor-pointer -outline-offset-2 focus-visible:!outline-2 hover:brightness-110"
+		class="m3-instance-card-interactive group/card cursor-pointer -outline-offset-2 focus-visible:!outline-2 hover:brightness-110"
 		:instance="instance"
 		:selected="selected"
 		dimmed
@@ -115,7 +115,7 @@ const handleKeydown = (event: KeyboardEvent) => {
 			/>
 			<div
 				v-if="!compact && !isLibraryInstanceSelectionActive"
-				class="absolute bottom-2 right-2 z-[2] flex origin-bottom-right scale-90 items-center gap-1.5 opacity-0 transition-[opacity,transform] group-hover/card:scale-100 group-hover/card:opacity-100 group-focus-visible/card:scale-100 group-focus-visible/card:opacity-100 group-has-[:focus-visible]/card:scale-100 group-has-[:focus-visible]/card:opacity-100"
+				class="absolute bottom-2 right-2 z-[2] flex origin-bottom-right scale-90 items-center gap-1.5 opacity-0 transition-[opacity,transform] motion-reduce:transition-none motion-reduce:scale-100 group-hover/card:scale-100 group-hover/card:opacity-100 group-focus-visible/card:scale-100 group-focus-visible/card:opacity-100 group-has-[:focus-visible]/card:scale-100 group-has-[:focus-visible]/card:opacity-100"
 			>
 				<Button
 					type="colored"
@@ -137,7 +137,7 @@ const handleKeydown = (event: KeyboardEvent) => {
 				type="colored"
 				color="brand"
 				size="md"
-				class="origin-bottom scale-75 opacity-0 transition-opacity group-hover/card:scale-100 group-hover/card:opacity-100 group-focus-visible/card:scale-100 group-focus-visible/card:opacity-100 group-has-[:focus-visible]/card:scale-100 group-has-[:focus-visible]/card:opacity-100"
+				class="origin-bottom scale-75 opacity-0 transition-opacity motion-reduce:transition-none motion-reduce:scale-100 group-hover/card:scale-100 group-hover/card:opacity-100 group-focus-visible/card:scale-100 group-focus-visible/card:opacity-100 group-has-[:focus-visible]/card:scale-100 group-has-[:focus-visible]/card:opacity-100"
 				@click.stop="(event: MouseEvent) => install(instance, { event })"
 			>
 				<DownloadIcon />
@@ -154,3 +154,21 @@ const handleKeydown = (event: KeyboardEvent) => {
 		</template>
 	</InstanceCardView>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-instance-card-interactive:hover {
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-instance-card-interactive:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-instance-card-interactive {
+		transition: none !important;
+		transform: none !important;
+	}
+}
+</style>

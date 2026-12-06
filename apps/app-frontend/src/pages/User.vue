@@ -1,5 +1,5 @@
 <template>
-	<div class="w-full p-2">
+	<div class="m3-user-page w-full p-2">
 		<UserProfilePageLayout
 			:user-id="userId"
 			:project-type="projectType"
@@ -361,3 +361,127 @@ onBeforeRouteUpdate(async (to) => {
 
 await Promise.all([ensureUserProfileData(userId.value), serverInstallContent.initServerContext()])
 </script>
+
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-user-page {
+	:deep(.ui-normal-page__header > div) {
+		padding: 1.25rem;
+		border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+		background-color: var(--glass-surface-overlay);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--glass-specular), var(--shadow-card);
+		backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+		-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	}
+
+	:deep(.smart-clickable .smart-clickable__contents > div) {
+		background-color: var(--glass-surface-card);
+		border-color: var(--glass-border);
+		border-radius: var(--md-sys-shape-corner-large, 1rem);
+		box-shadow: var(--glass-specular), var(--shadow-card);
+		filter: none;
+		backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+		-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+		transition:
+			background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+			border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+			transform 180ms cubic-bezier(0.2, 0, 0, 1);
+	}
+
+	:deep(.project-card-container .border-surface-4) {
+		border-color: var(--glass-border);
+	}
+
+	:deep(.smart-clickable--has-clickable > :first-child:hover + .smart-clickable__contents > div),
+	:deep(
+		.smart-clickable--has-clickable > :first-child:focus-visible + .smart-clickable__contents > div
+	),
+	:deep(.smart-clickable--has-clickable .smart-clickable__contents:hover > div) {
+		background-color: var(--glass-surface-card-hover);
+		border-color: var(--md-sys-color-outline);
+		filter: none;
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-user-page {
+	:deep(.ui-normal-page__header > div) {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep(.smart-clickable .smart-clickable__contents > div) {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep(.project-card-container .border-surface-4) {
+		border-color: var(--md-sys-color-outline-variant);
+	}
+
+	:deep(.smart-clickable--has-clickable > :first-child:hover + .smart-clickable__contents > div),
+	:deep(
+		.smart-clickable--has-clickable > :first-child:focus-visible + .smart-clickable__contents > div
+	),
+	:deep(.smart-clickable--has-clickable .smart-clickable__contents:hover > div) {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-user-page {
+		:deep(.ui-normal-page__header > div) {
+			background-color: var(--md-sys-color-surface-container-low);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		:deep(.smart-clickable .smart-clickable__contents > div) {
+			background-color: var(--md-sys-color-surface-container);
+			border-color: var(--md-sys-color-outline-variant);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		:deep(.project-card-container .border-surface-4) {
+			border-color: var(--md-sys-color-outline-variant);
+		}
+
+		:deep(.smart-clickable--has-clickable > :first-child:hover + .smart-clickable__contents > div),
+		:deep(
+			.smart-clickable--has-clickable
+				> :first-child:focus-visible
+				+ .smart-clickable__contents
+				> div
+		),
+		:deep(.smart-clickable--has-clickable .smart-clickable__contents:hover > div) {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.app-frosted:not(.retro-mode)
+		.m3-user-page
+		:deep(.smart-clickable--has-clickable > :first-child:hover + .smart-clickable__contents > div),
+	html.app-frosted:not(.retro-mode)
+		.m3-user-page
+		:deep(.smart-clickable--has-clickable .smart-clickable__contents:hover > div) {
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode)
+		.m3-user-page
+		:deep(.smart-clickable .smart-clickable__contents),
+	html.app-frosted:not(.retro-mode)
+		.m3-user-page
+		:deep(.smart-clickable .smart-clickable__contents > div) {
+		transition: none !important;
+		transform: none !important;
+	}
+}
+</style>

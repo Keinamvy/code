@@ -70,9 +70,11 @@ const messages = defineMessages({
 			</h2>
 			<JavaInstallations />
 		</section>
-		<div class="flex flex-col gap-6 border-0 border-t border-solid border-surface-5 pt-6">
+		<div
+			class="m3-java-memory-divider flex flex-col gap-4 border-0 border-t border-solid border-surface-5 pt-6"
+		>
 			<template v-if="settings">
-				<div class="flex flex-col gap-2.5">
+				<div class="m3-settings-card flex flex-col gap-2.5">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.memoryAllocationTitle) }}
 					</h2>
@@ -85,7 +87,7 @@ const messages = defineMessages({
 						{{ formatMessage(messages.memoryAllocationDescription) }}
 					</p>
 				</div>
-				<div class="flex flex-col gap-2.5">
+				<div class="m3-settings-card flex flex-col gap-2.5">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.javaArgumentsTitle) }}
 					</h2>
@@ -102,7 +104,7 @@ const messages = defineMessages({
 						{{ formatMessage(messages.javaArgumentsDescription) }}
 					</p>
 				</div>
-				<div class="flex flex-col gap-2.5">
+				<div class="m3-settings-card flex flex-col gap-2.5">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.environmentVariablesTitle) }}
 					</h2>
@@ -124,9 +126,22 @@ const messages = defineMessages({
 				{{ formatMessage(commonMessages.refreshButton) }}
 			</Button>
 			<div v-else class="flex items-center gap-2 text-secondary">
-				<SpinnerIcon class="size-5 animate-spin" aria-hidden="true" />
+				<SpinnerIcon class="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
 				{{ formatMessage(commonMessages.loadingLabel) }}
 			</div>
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-java-memory-divider {
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-settings-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

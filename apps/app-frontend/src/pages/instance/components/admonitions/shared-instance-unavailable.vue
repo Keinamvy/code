@@ -5,12 +5,14 @@
 		type="warning"
 		:header="title"
 	>
-		<div class="flex flex-col gap-2 bg-bg-orange pb-4 pl-12 pr-4 leading-tight text-contrast/85">
+		<div
+			class="m3-unavailable-body flex flex-col gap-2 bg-bg-orange pb-4 pl-12 pr-4 leading-tight text-contrast/85"
+		>
 			<span>{{ formatSharedInstanceUnavailable(reason, manager, role) }}</span>
 			<!-- eslint-disable-next-line vue/no-v-html -->
 			<div
 				v-if="showLockReason"
-				class="markdown-body break-words rounded-xl bg-black/20 px-4 py-3 [&>:first-child]:mt-0 [&>:last-child]:mb-0"
+				class="m3-lock-reason markdown-body break-words rounded-xl bg-black/20 px-4 py-3 [&>:first-child]:mt-0 [&>:last-child]:mb-0"
 				v-html="renderedLockReason"
 			/>
 			<div v-if="showDeleteAction" class="mt-2">
@@ -78,3 +80,21 @@ const messages = defineMessages({
 	},
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-unavailable-body {
+	background-color: color-mix(
+		in srgb,
+		var(--color-orange) 12%,
+		var(--md-sys-color-surface-container)
+	);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) .m3-lock-reason {
+	background-color: var(--md-sys-color-surface-container-low);
+	border: 1px solid color-mix(in srgb, var(--color-orange) 35%, var(--md-sys-color-outline-variant));
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+	color: var(--md-sys-color-on-surface);
+}
+</style>

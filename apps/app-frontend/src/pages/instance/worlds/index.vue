@@ -21,52 +21,58 @@
 	<DesyncServerModal ref="desyncServerModal" @confirm="confirmDesyncServer" />
 	<ReadyTransition :pending="worldsReadyPending">
 		<div v-if="dedupedWorlds.length > 0" class="flex flex-col gap-2">
-			<div class="flex flex-wrap items-center gap-2">
-				<Input
-					v-model="searchFilter"
-					:icon="SearchIcon"
-					type="text"
-					autocomplete="off"
-					:spellcheck="false"
-					size="medium"
-					wrapper-class="flex-1 min-w-0"
-					clearable
-					:placeholder="
-						formatMessage(messages.searchWorldsPlaceholder, { count: dedupedWorlds.length })
-					"
-				/>
-				<div class="flex gap-2">
-					<Button type="outlined" size="lg" @click="addServerModal?.show()">
-						<PlusIcon class="size-5" />
-						{{ formatMessage(messages.addServer) }}
-					</Button>
-					<Button type="colored" color="brand" size="lg" @click="instancePage.browseServers">
-						<CompassIcon class="size-5" />
-						<span>{{ formatMessage(messages.browseServers) }}</span>
+			<div class="m3-worlds-toolbar flex flex-col gap-2">
+				<div class="flex flex-wrap items-center gap-2">
+					<Input
+						v-model="searchFilter"
+						:icon="SearchIcon"
+						type="text"
+						autocomplete="off"
+						:spellcheck="false"
+						size="medium"
+						wrapper-class="flex-1 min-w-0"
+						clearable
+						:placeholder="
+							formatMessage(messages.searchWorldsPlaceholder, { count: dedupedWorlds.length })
+						"
+					/>
+					<div class="flex gap-2">
+						<Button type="outlined" size="lg" @click="addServerModal?.show()">
+							<PlusIcon class="size-5" />
+							{{ formatMessage(messages.addServer) }}
+						</Button>
+						<Button type="colored" color="brand" size="lg" @click="instancePage.browseServers">
+							<CompassIcon class="size-5" />
+							<span>{{ formatMessage(messages.browseServers) }}</span>
+						</Button>
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<FilterPills
+						:model-value="selectedFilters"
+						:options="filterOptions"
+						@update:model-value="updateFilters"
+					>
+						<template #all>
+							{{ formatMessage(commonMessages.allProjectType) }}
+						</template>
+					</FilterPills>
+					<Button
+						type="quiet"
+						:disabled="refreshingAll"
+						class="!text-sm !font-medium"
+						@click="refreshAllWorlds"
+					>
+						<RefreshCwIcon
+							:class="refreshingAll ? 'animate-spin motion-reduce:animate-none' : ''"
+						/>
+						{{
+							formatMessage(
+								refreshingAll ? messages.refreshingButton : commonMessages.refreshButton,
+							)
+						}}
 					</Button>
 				</div>
-			</div>
-			<div class="flex flex-wrap items-center justify-between gap-2">
-				<FilterPills
-					:model-value="selectedFilters"
-					:options="filterOptions"
-					@update:model-value="updateFilters"
-				>
-					<template #all>
-						{{ formatMessage(commonMessages.allProjectType) }}
-					</template>
-				</FilterPills>
-				<Button
-					type="quiet"
-					:disabled="refreshingAll"
-					class="!text-sm !font-medium"
-					@click="refreshAllWorlds"
-				>
-					<RefreshCwIcon :class="refreshingAll ? 'animate-spin' : ''" />
-					{{
-						formatMessage(refreshingAll ? messages.refreshingButton : commonMessages.refreshButton)
-					}}
-				</Button>
 			</div>
 			<div class="mt-2 flex w-full flex-col gap-2">
 				<WorldItem
@@ -744,3 +750,32 @@ onBeforeUnmount(() => {
 	worldsTabAlive = false
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-worlds-toolbar {
+	position: sticky;
+	top: 0;
+	z-index: 15;
+	padding: 0.75rem;
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	background-color: var(--glass-surface-chrome);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-worlds-toolbar {
+	background-color: var(--md-sys-color-surface-container-low);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-worlds-toolbar {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

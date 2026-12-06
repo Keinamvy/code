@@ -58,7 +58,7 @@ const toTransparent = computed(() => {
 
 <template>
 	<div
-		class="card-shadow bg-bg-raised rounded-xl overflow-clip cursor-pointer hover:brightness-90 transition-all"
+		class="m3-legacy-project-card card-shadow bg-bg-raised rounded-xl overflow-clip cursor-pointer hover:brightness-90 transition-all"
 		@click="router.push(`/project/${project.slug}`)"
 	>
 		<div
@@ -116,4 +116,61 @@ const toTransparent = computed(() => {
 	</div>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-legacy-project-card {
+	background-color: var(--glass-surface-card);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	filter: none;
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		transform 180ms cubic-bezier(0.2, 0, 0, 1);
+
+	&:hover {
+		background-color: var(--glass-surface-card-hover);
+		border-color: var(--md-sys-color-outline);
+		filter: none;
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-legacy-project-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+
+	&:hover {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-legacy-project-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+
+		&:hover {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.app-frosted:not(.retro-mode) .m3-legacy-project-card:hover {
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-legacy-project-card {
+		transition: none;
+		transform: none;
+	}
+}
+</style>

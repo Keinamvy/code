@@ -42,7 +42,7 @@ defineProps<{
 	overflow: hidden;
 }
 
-@media (prefers-reduced-motion) {
+@media (prefers-reduced-motion: reduce) {
 	.settings-options-enter-active,
 	.settings-options-leave-active {
 		transition: none;

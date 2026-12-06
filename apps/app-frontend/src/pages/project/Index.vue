@@ -55,7 +55,7 @@
 		<div class="flex flex-col gap-4 p-6">
 			<div
 				v-if="projectInstallContext"
-				class="sticky top-0 z-20 -mx-6 -mt-6 rounded-tl-[--radius-xl] border-0 border-b border-solid bg-surface-1 px-6 py-4 border-surface-5"
+				class="m3-sticky-install-header sticky top-0 z-20 -mx-6 -mt-6 rounded-tl-[--radius-xl] border-0 border-b border-solid bg-surface-1 px-6 py-4 border-surface-5"
 			>
 				<BrowseInstallHeader :install-context="projectHeaderInstallContext" />
 			</div>
@@ -69,6 +69,7 @@
 				</Teleport>
 				<ProjectPageHeader
 					v-else
+					class="m3-project-hero"
 					:project="data"
 					:project-v3="projectV3"
 					:show-status-badge="data.status !== 'approved'"
@@ -1175,5 +1176,40 @@ const copyProjectLink = (project) => navigator.clipboard.writeText(getProjectLin
 
 .project-sidebar-section {
 	@apply p-4 flex flex-col gap-2 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid;
+}
+
+html.app-frosted:not(.retro-mode) .m3-sticky-install-header {
+	border-top-left-radius: 0;
+	background-color: var(--glass-surface-chrome);
+	border-color: var(--glass-border);
+	box-shadow: var(--glass-specular);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+}
+
+html.app-frosted:not(.retro-mode) .m3-project-hero {
+	padding: 1.25rem;
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+	background-color: var(--glass-surface-overlay);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-sticky-install-header,
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-project-hero {
+	background-color: var(--md-sys-color-surface-container-low);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-sticky-install-header,
+	html.app-frosted:not(.retro-mode) .m3-project-hero {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
 }
 </style>

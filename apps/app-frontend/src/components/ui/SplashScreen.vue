@@ -255,4 +255,40 @@ useAppEvent('loading', (e) => {
 	background: var(--color-bg);
 	z-index: 9995;
 }
+
+html.app-frosted:not(.retro-mode) .splash-screen:not(.retro-mode) {
+	.app-logo-wrapper {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.base-bg,
+	.cube-bg {
+		background-color: var(--md-sys-color-surface);
+	}
+
+	.gradient-bg {
+		background:
+			radial-gradient(
+				ellipse 78% 64% at 18% 16%,
+				color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent) 0%,
+				transparent 68%
+			),
+			radial-gradient(
+				ellipse 72% 60% at 84% 84%,
+				color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent) 0%,
+				transparent 70%
+			),
+			linear-gradient(
+				180deg,
+				color-mix(in srgb, var(--md-sys-color-surface) 32%, transparent) 0%,
+				color-mix(in srgb, var(--md-sys-color-surface-dim) 56%, transparent) 100%
+			);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.splash-fade-leave-active {
+		transition: none;
+	}
+}
 </style>

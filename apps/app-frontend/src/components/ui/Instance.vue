@@ -157,7 +157,7 @@ onMounted(() => {
 <template>
 	<template v-if="compact">
 		<div
-			class="card-shadow grid grid-cols-[auto_1fr_auto] bg-bg-raised rounded-xl p-3 pl-4 gap-2 cursor-pointer hover:brightness-90 transition-all"
+			class="m3-instance-tile card-shadow grid grid-cols-[auto_1fr_auto] bg-bg-raised rounded-xl p-3 pl-4 gap-2 cursor-pointer hover:brightness-90 transition-all motion-reduce:transition-none"
 			@click="seeInstance"
 			@mouseenter="checkProcess"
 		>
@@ -221,7 +221,7 @@ onMounted(() => {
 	</template>
 	<div v-else>
 		<div
-			class="button-base bg-bg-raised p-4 rounded-xl flex gap-3 group"
+			class="m3-instance-tile button-base bg-bg-raised p-4 rounded-xl flex gap-3 group"
 			@click="seeInstance"
 			@mouseenter="checkProcess"
 		>
@@ -231,7 +231,7 @@ onMounted(() => {
 					:src="getInstanceIconUrl(instance.icon_path)"
 					:tint-by="instance.id"
 					:alt="formatMessage(messages.instanceIcon)"
-					:class="`transition-all ${modLoading || installing ? `brightness-[0.25] scale-[0.85]` : `group-hover:brightness-75`}`"
+					:class="`transition-all motion-reduce:transition-none ${modLoading || installing ? `brightness-[0.25] scale-[0.85] motion-reduce:scale-100` : `group-hover:brightness-75`}`"
 					pad-transparent-corners
 				/>
 				<div class="absolute inset-0 flex items-center justify-center">
@@ -243,7 +243,7 @@ onMounted(() => {
 						size="xl"
 						:label="formatMessage(messages.stop)"
 						:class="{ 'scale-100 opacity-100': playing }"
-						class="transition-all scale-75 origin-bottom opacity-0 card-shadow"
+						class="transition-all motion-reduce:transition-none motion-reduce:scale-100 scale-75 origin-bottom opacity-0 card-shadow"
 						@click="(e) => stop(e)"
 						@mouseenter="checkProcess"
 					>
@@ -262,7 +262,7 @@ onMounted(() => {
 						color="brand"
 						size="xl"
 						:label="formatMessage(messages.repair)"
-						class="transition-all scale-75 group-hover:scale-100 group-focus-within:scale-100 origin-bottom opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 card-shadow"
+						class="transition-all motion-reduce:transition-none motion-reduce:scale-100 scale-75 group-hover:scale-100 group-focus-within:scale-100 origin-bottom opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 card-shadow"
 						@click="(e) => repair(e)"
 					>
 						<DownloadIcon />
@@ -274,7 +274,7 @@ onMounted(() => {
 						color="brand"
 						size="xl"
 						:label="formatMessage(messages.play)"
-						class="transition-all scale-75 group-hover:scale-100 group-focus-within:scale-100 origin-bottom opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 card-shadow"
+						class="transition-all motion-reduce:transition-none motion-reduce:scale-100 scale-75 group-hover:scale-100 group-focus-within:scale-100 origin-bottom opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 card-shadow"
 						@click="(e) => play(e)"
 						@mouseenter="checkProcess"
 					>
@@ -296,3 +296,65 @@ onMounted(() => {
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-instance-tile {
+	background-color: var(--glass-surface-card);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	filter: none;
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-instance-tile:hover,
+html.app-frosted:not(.retro-mode) .m3-instance-tile:focus-visible {
+	background-color: var(--glass-surface-card-hover);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-instance-tile {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-instance-tile:hover,
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-instance-tile:focus-visible {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-instance-tile {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-instance-tile:hover,
+	html.app-frosted:not(.retro-mode) .m3-instance-tile:focus-visible {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.app-frosted:not(.retro-mode) .m3-instance-tile:hover {
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-instance-tile {
+		transition: none;
+		transform: none;
+	}
+}
+</style>

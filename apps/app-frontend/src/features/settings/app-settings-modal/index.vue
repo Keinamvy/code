@@ -342,7 +342,7 @@ const messages = defineMessages({
 		:header="formatMessage(commonMessages.settingsLabel)"
 	>
 		<template #footer>
-			<div class="mt-auto text-secondary text-sm">
+			<div class="m3-app-settings-footer mt-auto text-secondary text-sm">
 				<div v-if="progress > 0 && progress < 1" class="mb-3">
 					<p class="m-0 mb-2">
 						{{ formatMessage(messages.downloading, { version: downloadingVersion }) }}
@@ -380,3 +380,10 @@ const messages = defineMessages({
 		</template>
 	</TabbedModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-app-settings-footer {
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+</style>

@@ -74,7 +74,7 @@ onBeforeUnmount(() => {
 <template>
 	<Teleport to="body">
 		<div
-			class="pointer-events-none fixed inset-0 z-[9998] overflow-hidden transition-opacity duration-150 ease-out"
+			class="pointer-events-none fixed inset-0 z-[9998] overflow-hidden transition-opacity duration-150 ease-out motion-reduce:transition-none"
 			:class="finishing ? 'opacity-0' : 'opacity-100'"
 			aria-hidden="true"
 		>
@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
 				:style="itemContainerStyles[index]"
 			>
 				<div
-					class="origin-center transition-transform ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+					class="origin-center transition-transform ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none"
 					:style="itemStyles[index]"
 				>
 					<ScreenshotDragPreview :screenshot="item.screenshot" />

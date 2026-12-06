@@ -197,7 +197,7 @@ onMounted(async () => {
 	<transition name="popup-survey">
 		<div
 			v-if="availableSurvey"
-			class="w-[400px] z-20 fixed -bottom-12 pb-16 right-[--right-bar-width] mr-4 rounded-t-2xl card-shadow bg-bg-raised border-surface-5 border-[1px] border-solid border-b-0 p-4"
+			class="m3-glass-elevated m3-survey-popup w-[400px] z-20 fixed -bottom-12 pb-16 right-[--right-bar-width] mr-4 rounded-t-2xl card-shadow bg-bg-raised border-surface-5 border-[1px] border-solid border-b-0 p-4"
 		>
 			<h2 class="text-lg font-extrabold mt-0 mb-2">
 				{{ formatMessage(messages.surveyTitle) }}
@@ -241,5 +241,18 @@ onMounted(async () => {
 .popup-survey-leave-to {
 	opacity: 0;
 	transform: translateY(10rem) scale(0.8) scaleY(1.6);
+}
+
+html.app-frosted:not(.retro-mode) .m3-survey-popup {
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem)
+		var(--md-sys-shape-corner-large-increased, 1.25rem) 0 0;
+	border-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.popup-survey-enter-active,
+	.popup-survey-leave-active {
+		transition: none;
+	}
 }
 </style>

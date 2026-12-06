@@ -34,7 +34,7 @@ watch(error, (error) => {
 			{{ formatMessage(messages.news) }}
 		</h3>
 		<div class="space-y-4 flex flex-col items-center w-full">
-			<NewsArticleCard v-for="item in news" :key="item.path" :article="item" />
+			<NewsArticleCard v-for="item in news" :key="item.path" :article="item" class="m3-news-card" />
 			<ButtonLink
 				type="colored"
 				color="brand"
@@ -49,3 +49,32 @@ watch(error, (error) => {
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-news-card {
+	padding: 0.75rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-news-card:hover {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-news-card :deep(img) {
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-news-card {
+		transition: none;
+	}
+}
+</style>

@@ -33,5 +33,24 @@ function userProfileLink(username: string) {
 </script>
 
 <template>
-	<ServersManageAccessPage :user-profile-link="userProfileLink" />
+	<div class="m3-hosting-access-page">
+		<ServersManageAccessPage :user-profile-link="userProfileLink" />
+	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-hosting-access-page :deep(.bg-surface-2) {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-hosting-access-page :deep(.bg-surface-3) {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-hosting-access-page :deep(.bg-surface-4) {
+	background-color: var(--md-sys-color-surface-container-highest);
+	border-color: var(--md-sys-color-outline-variant);
+}
+</style>

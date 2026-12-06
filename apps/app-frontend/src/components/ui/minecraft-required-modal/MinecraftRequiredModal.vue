@@ -14,7 +14,7 @@
 					<img :src="steveImage" alt="" class="self-stretch" />
 				</div>
 				<div
-					class="absolute left-0 bottom-0 z-10 order-1 h-6 w-[120px] shrink-0 grow-0 bg-[linear-gradient(180deg,rgba(39,41,46,0)_0%,#27292E_80%,#27292E_100%)]"
+					class="m3-steve-fade absolute left-0 bottom-0 z-10 order-1 h-6 w-[120px] shrink-0 grow-0 bg-[linear-gradient(180deg,rgba(39,41,46,0)_0%,#27292E_80%,#27292E_100%)]"
 				></div>
 			</div>
 		</div>
@@ -129,3 +129,14 @@ defineExpose({
 	show,
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-steve-fade {
+	background: linear-gradient(
+		180deg,
+		transparent 0%,
+		var(--md-sys-color-surface-container-low) 80%,
+		var(--md-sys-color-surface-container-low) 100%
+	);
+}
+</style>

@@ -1,5 +1,5 @@
 <template>
-	<div class="flex flex-col gap-4 h-full">
+	<div class="m3-logs-page flex flex-col gap-4 h-full">
 		<ConsolePageLayout />
 	</div>
 </template>
@@ -219,3 +219,59 @@ useAppEvent('process', async (e) => {
 	}
 })
 </script>
+
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-logs-page {
+	:deep(> div > .flex.shrink-0.flex-col.gap-2) {
+		padding: 0.75rem;
+		border-radius: var(--md-sys-shape-corner-large, 1rem);
+		background-color: var(--glass-surface-chrome);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--glass-specular);
+		backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+		-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	}
+
+	:deep(> div.fixed) {
+		background-color: var(--md-sys-color-surface);
+	}
+
+	:deep(.m3-terminal) {
+		background-color: var(--surface-2);
+		color: var(--md-sys-color-on-surface);
+		border-color: var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large, 1rem);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep(.xterm-viewport) {
+		background-color: var(--surface-2) !important;
+	}
+
+	:deep(.m3-terminal .absolute.bottom-4.right-4 button) {
+		background-color: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		box-shadow: var(--shadow-floating);
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-logs-page {
+	:deep(> div > .flex.shrink-0.flex-col.gap-2) {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-logs-page {
+		:deep(> div > .flex.shrink-0.flex-col.gap-2) {
+			background-color: var(--md-sys-color-surface-container-low);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+	}
+}
+</style>

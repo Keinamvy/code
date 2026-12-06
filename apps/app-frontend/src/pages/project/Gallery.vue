@@ -101,4 +101,78 @@ const expandImage = (index) => {
 		vertical-align: center;
 	}
 }
+
+html.app-frosted:not(.retro-mode) .gallery-item {
+	background-color: var(--glass-surface-card);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		transform 180ms cubic-bezier(0.2, 0, 0, 1);
+
+	&:hover {
+		background-color: var(--glass-surface-card-hover);
+		border-color: var(--md-sys-color-outline);
+	}
+
+	.gallery-image {
+		transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+	}
+
+	&:hover .gallery-image {
+		transform: scale(1.02);
+	}
+
+	.gallery-body {
+		color: var(--md-sys-color-on-surface-variant);
+
+		h3 {
+			color: var(--md-sys-color-on-surface);
+		}
+	}
+
+	.gallery-time {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: 0.875rem;
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .gallery-item {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+
+	&:hover {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .gallery-item {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+
+		&:hover {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .gallery-item,
+	html.app-frosted:not(.retro-mode) .gallery-item .gallery-image {
+		transition: none;
+		transform: none !important;
+	}
+}
 </style>

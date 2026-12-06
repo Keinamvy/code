@@ -1488,7 +1488,7 @@ provideBrowseManager({
 </script>
 
 <template>
-	<div class="flex flex-col gap-2 p-6">
+	<div class="m3-browse-page flex flex-col gap-2 p-6">
 		<BrowsePageLayout>
 			<template #after>
 				<ContextMenu ref="contextMenuRef" :label="formatMessage(messages.projectActionsLabel)">
@@ -1512,7 +1512,154 @@ provideBrowseManager({
 			@create="handleServerModpackFlowCreate"
 		/>
 		<Teleport v-if="browseRouteActive" to="#sidebar-teleport-target">
-			<BrowseSidebar />
+			<div class="m3-browse-sidebar">
+				<BrowseSidebar />
+			</div>
 		</Teleport>
 	</div>
 </template>
+
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-browse-page {
+	:deep(.project-card-container .smart-clickable__contents > div) {
+		background-color: var(--glass-surface-card);
+		border-color: var(--glass-border);
+		border-radius: var(--md-sys-shape-corner-large, 1rem);
+		box-shadow: var(--glass-specular), var(--shadow-card);
+		filter: none;
+		backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+		-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+		transition:
+			background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+			border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+			transform 180ms cubic-bezier(0.2, 0, 0, 1);
+	}
+
+	:deep(.project-card-container .border-surface-4) {
+		border-color: var(--glass-border);
+	}
+
+	:deep(.smart-clickable--has-clickable > :first-child:hover + .smart-clickable__contents > div),
+	:deep(
+		.smart-clickable--has-clickable > :first-child:focus-visible + .smart-clickable__contents > div
+	),
+	:deep(.smart-clickable--has-clickable .smart-clickable__contents:hover > div) {
+		background-color: var(--glass-surface-card-hover);
+		border-color: var(--md-sys-color-outline);
+		filter: none;
+	}
+
+	:deep(.offline) {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-browse-page {
+	:deep(.project-card-container .smart-clickable__contents > div) {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep(.project-card-container .border-surface-4) {
+		border-color: var(--md-sys-color-outline-variant);
+	}
+
+	:deep(.smart-clickable--has-clickable > :first-child:hover + .smart-clickable__contents > div),
+	:deep(
+		.smart-clickable--has-clickable > :first-child:focus-visible + .smart-clickable__contents > div
+	),
+	:deep(.smart-clickable--has-clickable .smart-clickable__contents:hover > div) {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-browse-page {
+		:deep(.project-card-container .smart-clickable__contents > div) {
+			background-color: var(--md-sys-color-surface-container);
+			border-color: var(--md-sys-color-outline-variant);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		:deep(.project-card-container .border-surface-4) {
+			border-color: var(--md-sys-color-outline-variant);
+		}
+
+		:deep(.smart-clickable--has-clickable > :first-child:hover + .smart-clickable__contents > div),
+		:deep(
+			.smart-clickable--has-clickable
+				> :first-child:focus-visible
+				+ .smart-clickable__contents
+				> div
+		),
+		:deep(.smart-clickable--has-clickable .smart-clickable__contents:hover > div) {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-browse-sidebar {
+	:deep(button.button-animation) {
+		border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+
+		&:hover,
+		&:focus-visible {
+			background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+		}
+	}
+
+	:deep(.search-filter-option > button) {
+		border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+		filter: none;
+
+		&:hover,
+		&:focus-visible {
+			filter: none;
+		}
+	}
+
+	:deep(.search-filter-option > button.bg-brand-highlight) {
+		background-color: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+	}
+
+	:deep(.search-filter-option > button.bg-transparent:hover),
+	:deep(.search-filter-option > button.bg-transparent:focus-visible) {
+		background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+		color: var(--md-sys-color-on-surface);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.app-frosted:not(.retro-mode)
+		.m3-browse-page
+		:deep(.smart-clickable--has-clickable > :first-child:hover + .smart-clickable__contents > div),
+	html.app-frosted:not(.retro-mode)
+		.m3-browse-page
+		:deep(.smart-clickable--has-clickable .smart-clickable__contents:hover > div) {
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-browse-page {
+		:deep(.project-card-container .smart-clickable__contents),
+		:deep(.project-card-container .smart-clickable__contents > div) {
+			transition: none !important;
+			transform: none !important;
+		}
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-browse-sidebar {
+		:deep(button.button-animation),
+		:deep(.search-filter-option > button) {
+			transition: none !important;
+			transform: none !important;
+		}
+	}
+}
+</style>

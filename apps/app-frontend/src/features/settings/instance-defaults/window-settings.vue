@@ -58,9 +58,9 @@ const messages = defineMessages({
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="flex flex-col gap-4">
 		<template v-if="settings">
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div class="flex flex-col gap-1">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.fullscreenTitle) }}
@@ -75,7 +75,7 @@ const messages = defineMessages({
 					:aria-label="formatMessage(messages.fullscreenTitle)"
 				/>
 			</div>
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div class="flex flex-col gap-1">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.widthTitle) }}
@@ -94,7 +94,7 @@ const messages = defineMessages({
 					:placeholder="formatMessage(messages.widthPlaceholder)"
 				/>
 			</div>
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div class="flex flex-col gap-1">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.heightTitle) }}
@@ -118,8 +118,17 @@ const messages = defineMessages({
 			{{ formatMessage(commonMessages.refreshButton) }}
 		</Button>
 		<div v-else class="flex items-center gap-2 text-secondary">
-			<SpinnerIcon class="size-5 animate-spin" aria-hidden="true" />
+			<SpinnerIcon class="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
 			{{ formatMessage(commonMessages.loadingLabel) }}
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

@@ -94,8 +94,8 @@ const instanceLink = computed(() =>
 
 <template>
 	<div
-		class="flex flex-col gap-2.5 rounded-xl p-1.5"
-		:class="{ 'hover:bg-surface-4 focus-within:bg-surface-4': complete }"
+		class="m3-download-job flex flex-col gap-2.5 rounded-xl p-1.5"
+		:class="{ 'm3-download-job--complete hover:bg-surface-4 focus-within:bg-surface-4': complete }"
 		:aria-busy="job.busy || undefined"
 	>
 		<div class="flex items-center justify-between gap-2">
@@ -113,11 +113,11 @@ const instanceLink = computed(() =>
 					:src="displayIcon"
 					size="36px"
 					no-shadow
-					class="!rounded-xl border border-solid border-surface-5"
+					class="m3-download-job__icon !rounded-xl border border-solid border-surface-5"
 				/>
 				<div
 					v-else
-					class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-solid border-surface-5 bg-purple/10"
+					class="m3-download-job__icon flex size-9 shrink-0 items-center justify-center rounded-xl border border-solid border-surface-5 bg-purple/10"
 				>
 					<component
 						:is="
@@ -269,5 +269,36 @@ const instanceLink = computed(() =>
 .download-manager-progress :deep(.progress-bar) {
 	border-top-right-radius: 0;
 	border-bottom-right-radius: 0;
+}
+
+html.app-frosted:not(.retro-mode) .m3-download-job {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+	padding: 0.5rem;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-download-job--complete:hover,
+html.app-frosted:not(.retro-mode) .m3-download-job--complete:focus-within {
+	background-color: var(--md-sys-color-surface-container-high, var(--surface-4));
+}
+
+html.app-frosted:not(.retro-mode) .m3-download-job__icon {
+	border-color: var(--md-sys-color-outline-variant, var(--surface-5));
+}
+
+html.app-frosted:not(.retro-mode) .download-manager-progress :deep([role='progressbar']) {
+	background: var(--md-sys-color-surface-container-highest, var(--surface-2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-download-job {
+		transition: none;
+	}
 }
 </style>

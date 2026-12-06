@@ -345,7 +345,7 @@ defineExpose({ show, hide })
 			<div class="flex min-h-full min-w-0 flex-col">
 				<div
 					v-if="!isLocalEditor && (loading || loadError || categorySettings.length > 0)"
-					class="mb-4 flex shrink-0 flex-wrap items-start justify-between gap-4 border-0 border-b border-solid border-surface-4 pb-4"
+					class="m3-game-settings-header mb-4 flex shrink-0 flex-wrap items-start justify-between gap-4 border-0 border-b border-solid border-surface-4 pb-4"
 				>
 					<p class="m-0 min-w-60 flex-1 text-primary">
 						{{ formatMessage(messages.syncedOptionsDescription) }}
@@ -378,7 +378,7 @@ defineExpose({ show, hide })
 					<div
 						v-for="row in 5"
 						:key="row"
-						class="h-20 animate-pulse rounded-xl bg-surface-3"
+						class="m3-game-settings-skeleton h-20 animate-pulse motion-reduce:animate-none rounded-xl bg-surface-3"
 						aria-hidden="true"
 					/>
 				</div>
@@ -422,3 +422,14 @@ defineExpose({ show, hide })
 		</template>
 	</TabbedModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-game-settings-header {
+	border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-game-settings-skeleton {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

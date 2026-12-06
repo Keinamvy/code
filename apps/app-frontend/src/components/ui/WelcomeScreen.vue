@@ -104,7 +104,7 @@ onUnmounted(() => {
 <template>
 	<div class="flex flex-col min-h-full px-6 pb-6 pt-16">
 		<div class="relative flex grow items-center justify-center">
-			<div class="relative isolate flex flex-col items-center gap-6">
+			<div class="m3-welcome-hero relative isolate flex flex-col items-center gap-6">
 				<div
 					class="dot-pattern pointer-events-none absolute left-1/2 -top-52 -z-10 h-[29.875rem] w-[min(25.9375rem,80vw)] -translate-x-1/2 rounded-2xl [@media(max-height:700px)]:h-[23rem]"
 					aria-hidden="true"
@@ -138,7 +138,7 @@ onUnmounted(() => {
 						<IntlFormatted :message-id="messages.quickCreateHint">
 							<template #shortcut="{ children }">
 								<kbd
-									class="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-solid border-surface-5 bg-button-bg px-1 text-xs font-normal leading-4 text-primary"
+									class="m3-kbd inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-solid border-surface-5 bg-button-bg px-1 text-xs font-normal leading-4 text-primary"
 								>
 									<component :is="() => children" />
 								</kbd>
@@ -173,5 +173,36 @@ onUnmounted(() => {
 	mask-image: radial-gradient(ellipse at center, black 10%, transparent 68%);
 	-webkit-mask-repeat: no-repeat;
 	mask-repeat: no-repeat;
+}
+
+html.app-frosted:not(.retro-mode) .m3-welcome-hero {
+	padding: 2.25rem 2.5rem;
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+	background-color: var(--glass-surface-overlay);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-welcome-hero {
+	background-color: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-welcome-hero {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-kbd {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline-variant);
+	color: var(--md-sys-color-on-surface);
+	border-radius: var(--md-sys-shape-corner-small, 0.5rem);
 }
 </style>

@@ -234,7 +234,7 @@ function inputValueChanged(value: string | number | boolean | undefined) {
 
 <template>
 	<div
-		class="grid min-h-[54px] min-w-0 items-center gap-2"
+		class="m3-game-setting-row grid min-h-[54px] min-w-0 items-center gap-2"
 		:class="
 			isSlider
 				? showSyncToggle
@@ -372,7 +372,7 @@ function inputValueChanged(value: string | number | boolean | undefined) {
 			<IconButton
 				:type="setting.sync_enabled ? 'outlined' : 'base'"
 				:color="setting.sync_enabled ? 'blue' : undefined"
-				:class="setting.sync_enabled ? '!bg-highlight-blue' : undefined"
+				:class="setting.sync_enabled ? 'm3-sync-active-btn !bg-highlight-blue' : undefined"
 				:label="syncActionLabel"
 				:disabled="syncToggleDisabled"
 				:aria-pressed="setting.sync_enabled"
@@ -384,3 +384,12 @@ function inputValueChanged(value: string | number | boolean | undefined) {
 		</span>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-game-setting-row {
+	padding: 0.75rem 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

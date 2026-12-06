@@ -128,4 +128,9 @@ function close() {
 		0 10px 18px rgba(0, 0, 0, 0.03),
 		0 24px 48px rgba(0, 0, 0, 0.03);
 }
+
+html.app-frosted:not(.retro-mode) .download-manager-popper {
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	box-shadow: none;
+}
 </style>

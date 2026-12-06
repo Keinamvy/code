@@ -80,9 +80,9 @@ const messages = defineMessages({
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
+	<div class="flex flex-col gap-4">
 		<template v-if="settings">
-			<div class="flex flex-col gap-2.5">
+			<div class="m3-settings-card flex flex-col gap-2.5">
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.preLaunchHookTitle) }}
 				</h2>
@@ -99,7 +99,7 @@ const messages = defineMessages({
 					{{ formatMessage(messages.preLaunchHookDescription) }}
 				</p>
 			</div>
-			<div class="flex flex-col gap-2.5">
+			<div class="m3-settings-card flex flex-col gap-2.5">
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.wrapperHookTitle) }}
 				</h2>
@@ -116,7 +116,7 @@ const messages = defineMessages({
 					{{ formatMessage(messages.wrapperHookDescription) }}
 				</p>
 			</div>
-			<div class="flex flex-col gap-2.5">
+			<div class="m3-settings-card flex flex-col gap-2.5">
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.postExitHookTitle) }}
 				</h2>
@@ -133,7 +133,7 @@ const messages = defineMessages({
 					{{ formatMessage(messages.postExitHookDescription) }}
 				</p>
 			</div>
-			<div class="m-0 leading-tight">
+			<div class="m3-hooks-variables m-0 leading-tight">
 				{{ formatMessage(messages.hookVariablesDescription) }}
 				<ul>
 					<li>{{ formatMessage(messages.instanceNameDescription) }}</li>
@@ -149,8 +149,24 @@ const messages = defineMessages({
 			{{ formatMessage(commonMessages.refreshButton) }}
 		</Button>
 		<div v-else class="flex items-center gap-2 text-secondary">
-			<SpinnerIcon class="size-5 animate-spin" aria-hidden="true" />
+			<SpinnerIcon class="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
 			{{ formatMessage(commonMessages.loadingLabel) }}
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-hooks-variables {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container-low);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

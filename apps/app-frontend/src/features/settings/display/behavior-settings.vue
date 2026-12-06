@@ -210,8 +210,8 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 }
 </script>
 <template>
-	<section class="border-0 border-b border-solid border-divider pb-6">
-		<div class="flex items-center justify-between gap-4">
+	<section class="m3-settings-divider border-0 border-b border-solid border-divider pb-6">
+		<div class="m3-settings-card flex items-center justify-between gap-4">
 			<div>
 				<h2 id="sync-behavior-across-devices-label" class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.syncAcrossDevicesTitle) }}
@@ -241,8 +241,8 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 		<h2 class="m-0 text-xl font-semibold text-contrast">
 			{{ formatMessage(messages.startupAndNavigationTitle) }}
 		</h2>
-		<div class="mt-4 flex flex-col gap-6">
-			<div class="flex items-center justify-between gap-4">
+		<div class="mt-4 flex flex-col gap-3">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.minimizeLauncherTitle) }}
@@ -258,7 +258,7 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 				/>
 			</div>
 
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 id="refocus-on-game-close-label" class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.refocusOnGameCloseTitle) }}
@@ -276,7 +276,7 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 				/>
 			</div>
 
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.toggleSidebarTitle) }}
@@ -292,12 +292,12 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 		</div>
 	</section>
 
-	<section class="mt-8 border-0 border-t border-solid border-divider pt-6">
+	<section class="m3-settings-divider mt-8 border-0 border-t border-solid border-divider pt-6">
 		<h2 class="m-0 text-xl font-semibold text-contrast">
 			{{ formatMessage(messages.contentTitle) }}
 		</h2>
-		<div class="mt-4 flex flex-col gap-6">
-			<div class="flex items-center justify-between gap-4">
+		<div class="mt-4 flex flex-col gap-3">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.compactModeTitle) }}
@@ -311,7 +311,7 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 				/>
 			</div>
 
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.showPlayTimeTitle) }}
@@ -325,7 +325,7 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 				/>
 			</div>
 
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.hideNametagTitle) }}
@@ -341,12 +341,12 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 		</div>
 	</section>
 
-	<section class="mt-8 border-0 border-t border-solid border-divider pt-6">
+	<section class="m3-settings-divider mt-8 border-0 border-t border-solid border-divider pt-6">
 		<h2 class="m-0 text-xl font-semibold text-contrast">
 			{{ formatMessage(messages.confirmationsTitle) }}
 		</h2>
-		<div class="mt-4 flex flex-col gap-6">
-			<div class="flex items-center justify-between gap-4">
+		<div class="mt-4 flex flex-col gap-3">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.unknownPackWarningTitle) }}
@@ -362,7 +362,7 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 				/>
 			</div>
 
-			<div class="flex items-center justify-between gap-4">
+			<div class="m3-settings-card flex items-center justify-between gap-4">
 				<div>
 					<h3 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.skipNonEssentialWarningsTitle) }}
@@ -382,3 +382,16 @@ function updateSetting<K extends BehaviorSettingKey>(key: K, value: AppSettings[
 
 	<HiddenInstancesSettings />
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-settings-divider {
+	border-color: var(--md-sys-color-outline-variant);
+}
+</style>

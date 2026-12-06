@@ -129,11 +129,11 @@ const messages = defineMessages({
 		/>
 
 		<div
-			class="flex flex-col gap-6 transition-opacity"
+			class="flex flex-col gap-6 transition-opacity motion-reduce:transition-none"
 			:class="{ 'opacity-60': source === 'app' }"
 			:inert="source === 'app'"
 		>
-			<section class="flex flex-col">
+			<section class="m3-settings-section flex flex-col">
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.javaMemory) }}
 				</h2>
@@ -147,7 +147,7 @@ const messages = defineMessages({
 				</div>
 			</section>
 
-			<section class="flex flex-col">
+			<section class="m3-settings-section flex flex-col">
 				<div class="flex flex-col gap-1">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.javaInstallation) }}
@@ -168,7 +168,7 @@ const messages = defineMessages({
 				</div>
 			</section>
 
-			<section class="flex flex-col">
+			<section class="m3-settings-section flex flex-col">
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.javaArguments) }}
 				</h2>
@@ -186,7 +186,7 @@ const messages = defineMessages({
 				</div>
 			</section>
 
-			<section class="flex flex-col">
+			<section class="m3-settings-section flex flex-col">
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.javaEnvironmentVariables) }}
 				</h2>
@@ -206,3 +206,12 @@ const messages = defineMessages({
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-section {
+	padding: 1rem 1.125rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

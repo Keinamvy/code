@@ -475,11 +475,11 @@ function openContextMenu(event: MouseEvent) {
 				/>
 			</template>
 			<div
-				class="clickable-card grid grid-cols-[auto_minmax(0,3fr)_minmax(0,4fr)_auto] items-center gap-2 p-3 border border-solid border-surface-4 smart-clickable:highlight-on-hover rounded-[20px] transition-[filter] ease-out [--hover-brightness:1.25] min-h-20"
+				class="m3-world-card clickable-card grid grid-cols-[auto_minmax(0,3fr)_minmax(0,4fr)_auto] items-center gap-2 p-3 border border-solid border-surface-4 smart-clickable:highlight-on-hover rounded-[20px] transition-[filter] motion-reduce:transition-none ease-out [--hover-brightness:1.25] min-h-20"
 				:class="{
 					'world-item-highlighted': highlighted,
-					'bg-bg-raised': cardBackground === 'raised',
-					'bg-surface-2': cardBackground === 'surface-2',
+					'm3-world-card--raised bg-bg-raised': cardBackground === 'raised',
+					'm3-world-card--tonal-low bg-surface-2': cardBackground === 'surface-2',
 				}"
 			>
 				<Avatar
@@ -723,5 +723,75 @@ function openContextMenu(event: MouseEvent) {
 
 .light-mode .motd-renderer {
 	filter: brightness(0.75);
+}
+
+html.app-frosted:not(.retro-mode) .m3-world-card {
+	background-color: var(--glass-surface-card);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-world-card--tonal-low {
+	background-color: var(--glass-surface-card-low);
+}
+
+html.app-frosted:not(.retro-mode) .m3-world-card:not(:has([data-no-card-click]:hover)):hover {
+	background-color: var(--glass-surface-card-hover);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-world-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-world-card--tonal-low {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode)
+	.m3-world-card:not(:has([data-no-card-click]:hover)):hover {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-world-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-world-card--tonal-low {
+		background-color: var(--md-sys-color-surface-container-low);
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-world-card:not(:has([data-no-card-click]:hover)):hover {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+html.app-frosted:not(.retro-mode) .world-item-highlighted::before {
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	box-shadow: 0 0 8px 2px var(--md-sys-color-primary);
+	border-color: var(--md-sys-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-world-card,
+	.world-item-highlighted,
+	.world-item-highlighted::before {
+		transition: none;
+		animation: none;
+	}
 }
 </style>

@@ -1,5 +1,8 @@
 <template>
-	<div class="w-full pt-6" :class="isOverviewRoute ? 'flex min-h-full flex-col' : 'h-full'">
+	<div
+		class="m3-hosting-manage-layout w-full pt-6"
+		:class="isOverviewRoute ? 'flex min-h-full flex-col' : 'h-full'"
+	>
 		<ServersManageRootLayout
 			:server-id="serverId"
 			:layout-mode="isOverviewRoute ? 'fill' : 'page'"
@@ -188,3 +191,52 @@ async function resolveViewer(): Promise<{ userId: string | null; userRole: strin
 	}
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode)
+	.m3-hosting-manage-layout
+	:deep([data-pyro-server-manager-root] > .server-stagger-item:first-child:has(.border-divider)) {
+	padding: 1.25rem;
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+	background-color: var(--glass-surface-overlay);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+}
+
+html.app-frosted:not(.retro-mode)
+	.m3-hosting-manage-layout
+	:deep(
+		[data-pyro-server-manager-root]
+			> .server-stagger-item:first-child:has(.border-divider)
+			> .border-divider
+	) {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode)
+	.m3-hosting-manage-layout
+	:deep([data-pyro-server-manager-root] > .server-stagger-item:first-child:has(.border-divider)) {
+	background-color: var(--md-sys-color-surface-container-low);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode)
+		.m3-hosting-manage-layout
+		:deep([data-pyro-server-manager-root] > .server-stagger-item:first-child:has(.border-divider)) {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .m3-hosting-manage-layout :deep(pre.markdown-body) {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

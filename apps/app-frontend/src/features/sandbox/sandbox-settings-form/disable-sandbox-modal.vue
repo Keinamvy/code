@@ -107,7 +107,8 @@ defineExpose({ show })
 					v-model="acknowledged[index]"
 					:description="formatMessage(risk.title)"
 					color="white"
-					class="w-full !items-start rounded-[18px] border !border-solid border-surface-5 !bg-surface-4 !p-3"
+					class="m3-sandbox-risk-card w-full !items-start rounded-[18px] border !border-solid border-surface-5 !bg-surface-4 !p-3"
+					:class="{ 'm3-sandbox-risk-card--checked': acknowledged[index] }"
 				>
 					<span class="flex min-w-0 flex-1 flex-col gap-1">
 						<span class="font-semibold leading-6 text-contrast">
@@ -157,3 +158,29 @@ defineExpose({ show })
 		</template>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-sandbox-risk-card {
+	background-color: var(--md-sys-color-surface-container) !important;
+	border-color: var(--md-sys-color-outline-variant) !important;
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	transition:
+		background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-sandbox-risk-card--checked {
+	background-color: color-mix(
+		in srgb,
+		var(--color-red) 12%,
+		var(--md-sys-color-surface-container-high)
+	) !important;
+	border-color: color-mix(in srgb, var(--color-red) 55%, var(--md-sys-color-outline)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-sandbox-risk-card {
+		transition: none;
+	}
+}
+</style>

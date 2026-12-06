@@ -53,7 +53,11 @@ watch(
 			placeholder="Search flags..."
 			wrapper-class="w-full"
 		/>
-		<div v-for="option in filteredFlags" :key="option" class="flex items-center justify-between">
+		<div
+			v-for="option in filteredFlags"
+			:key="option"
+			class="m3-feature-flag-row flex items-center justify-between"
+		>
 			<div>
 				<h2 class="m-0 text-lg font-semibold text-contrast capitalize">
 					{{ option.replaceAll('_', ' ') }}
@@ -79,3 +83,12 @@ watch(
 		</p>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-feature-flag-row {
+	padding: 0.75rem 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

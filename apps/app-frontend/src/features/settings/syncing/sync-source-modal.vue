@@ -101,11 +101,15 @@ defineExpose({ show, hide })
 		:disable-close="pending"
 		:on-after-hide="() => emit('close')"
 	>
-		<p class="m-0 border-0 border-b border-solid border-surface-5 p-6 text-primary">
+		<p
+			class="m3-sync-source-desc m-0 border-0 border-b border-solid border-surface-5 p-6 text-primary"
+		>
 			{{ description }}
 		</p>
 
-		<div class="flex h-[400px] flex-col gap-3 overflow-y-auto bg-surface-2 px-6 py-4">
+		<div
+			class="m3-sync-source-list flex h-[400px] flex-col gap-3 overflow-y-auto bg-surface-2 px-6 py-4"
+		>
 			<Input
 				v-model="search"
 				:icon="SearchIcon"
@@ -117,7 +121,7 @@ defineExpose({ show, hide })
 			/>
 
 			<div v-if="loading" class="flex flex-1 items-center justify-center" aria-busy="true">
-				<SpinnerIcon class="size-5 animate-spin text-secondary" />
+				<SpinnerIcon class="size-5 animate-spin motion-reduce:animate-none text-secondary" />
 			</div>
 			<div v-else-if="error" class="flex flex-1 flex-col items-center justify-center gap-3">
 				<p role="alert" class="m-0 text-center text-primary">
@@ -170,10 +174,23 @@ defineExpose({ show, hide })
 					:loading="pending"
 					@click="canConfirm && emit('confirm')"
 				>
-					<RefreshCwIcon :class="{ 'animate-spin': pending }" aria-hidden="true" />
+					<RefreshCwIcon
+						:class="{ 'animate-spin motion-reduce:animate-none': pending }"
+						aria-hidden="true"
+					/>
 					{{ formatMessage(messages.sync) }}
 				</Button>
 			</div>
 		</template>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-sync-source-desc {
+	border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-sync-source-list {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+</style>

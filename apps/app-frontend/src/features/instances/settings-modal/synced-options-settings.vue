@@ -564,7 +564,7 @@ function resolveHotbars(resolution: SyncedOptionJoinResolution) {
 		</NewModal>
 
 		<div
-			class="flex items-center justify-between gap-4 border-0 border-b border-solid border-surface-5 pb-6"
+			class="m3-settings-source-header flex items-center justify-between gap-4 border-0 border-b border-solid border-surface-5 pb-6"
 		>
 			<div class="flex min-w-0 flex-col gap-1">
 				<h2 class="m-0 text-lg font-semibold text-contrast">
@@ -584,7 +584,7 @@ function resolveHotbars(resolution: SyncedOptionJoinResolution) {
 			<div
 				v-for="row in availableRows"
 				:key="row.option"
-				class="flex items-center justify-between gap-6"
+				class="m3-settings-row flex items-center justify-between gap-6"
 			>
 				<div class="flex min-w-0 flex-col gap-1">
 					<h2 class="m-0 text-lg font-semibold text-contrast">
@@ -684,3 +684,16 @@ function resolveHotbars(resolution: SyncedOptionJoinResolution) {
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-source-header {
+	border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-settings-row {
+	padding: 1rem 1.125rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

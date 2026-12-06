@@ -11,16 +11,16 @@
 				</span>
 				<div class="relative">
 					<Transition
-						enter-active-class="transition-all duration-200 ease-out"
+						enter-active-class="transition-all duration-200 ease-out motion-reduce:transition-none"
 						enter-from-class="opacity-0 max-h-0"
 						enter-to-class="opacity-100 max-h-2"
-						leave-active-class="transition-all duration-200 ease-in"
+						leave-active-class="transition-all duration-200 ease-in motion-reduce:transition-none"
 						leave-from-class="opacity-100 max-h-2"
 						leave-to-class="opacity-0 max-h-0"
 					>
 						<div
 							v-if="showTopFade"
-							class="pointer-events-none absolute left-0 right-0 top-0 z-10 h-2 bg-gradient-to-b from-bg-raised to-transparent"
+							class="m3-scroll-fade-top pointer-events-none absolute left-0 right-0 top-0 z-10 h-2 bg-gradient-to-b from-bg-raised to-transparent"
 						/>
 					</Transition>
 					<div
@@ -31,7 +31,7 @@
 						<div
 							v-for="instance in instances"
 							:key="instance.id"
-							class="flex min-w-0 items-center gap-2.5 rounded-[20px] border border-solid border-transparent bg-surface-2 p-3"
+							class="m3-instance-preview-card flex min-w-0 items-center gap-2.5 rounded-[20px] border border-solid border-transparent bg-surface-2 p-3"
 						>
 							<Avatar
 								:src="getInstanceIconUrl(instance.icon_path)"
@@ -52,16 +52,16 @@
 						</div>
 					</div>
 					<Transition
-						enter-active-class="transition-all duration-200 ease-out"
+						enter-active-class="transition-all duration-200 ease-out motion-reduce:transition-none"
 						enter-from-class="opacity-0 max-h-0"
 						enter-to-class="opacity-100 max-h-2"
-						leave-active-class="transition-all duration-200 ease-in"
+						leave-active-class="transition-all duration-200 ease-in motion-reduce:transition-none"
 						leave-from-class="opacity-100 max-h-2"
 						leave-to-class="opacity-0 max-h-0"
 					>
 						<div
 							v-if="showBottomFade"
-							class="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-2 bg-gradient-to-t from-bg-raised to-transparent"
+							class="m3-scroll-fade-bottom pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-2 bg-gradient-to-t from-bg-raised to-transparent"
 						/>
 					</Transition>
 				</div>
@@ -184,3 +184,19 @@ defineExpose({
 	show,
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-instance-preview-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-scroll-fade-top {
+	background: linear-gradient(to bottom, var(--md-sys-color-surface-container-low), transparent);
+}
+
+html.app-frosted:not(.retro-mode) .m3-scroll-fade-bottom {
+	background: linear-gradient(to top, var(--md-sys-color-surface-container-low), transparent);
+}
+</style>

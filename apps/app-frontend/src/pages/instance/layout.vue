@@ -1,7 +1,7 @@
 <template>
 	<div v-if="instance" :class="{ 'flex h-full flex-col': isFixedRender }">
 		<div
-			:class="['p-6 pr-2 pb-4', { 'shrink-0': isFixedRender }]"
+			:class="['m3-instance-hero-wrap p-6 pr-2 pb-4', { 'shrink-0': isFixedRender }]"
 			@contextmenu.prevent.stop="(event) => handleRightClick(event)"
 		>
 			<ExportModal v-if="!instance.quarantined" ref="exportModal" :instance="instance" />
@@ -39,34 +39,38 @@
 				ref="sharedInstanceReportModal"
 				@reported="handleSharedInstanceReported"
 			/>
-			<InstancePageHeader
-				:instance="instance"
-				:icon-src="icon"
-				:is-server-instance="isServerInstance"
-				:show-instance-play-time="showInstancePlayTime"
-				:time-played="timePlayed"
-				:playing="playing"
-				:loading="loading || checkingSharedInstanceLaunch || instanceLaunch.isStarting(instance.id)"
-				:stopping="stopping"
-				:loading-server-ping="loadingServerPing"
-				:players-online="playersOnline"
-				:status-online="statusOnline"
-				:hosting-status="hosting.isHostingInstance.value ? hosting.onlineStatus.value : undefined"
-				:ping="ping"
-				:minecraft-server="minecraftServer"
-				:can-hide-from-library="canHideInstance"
-				:hidden-from-library="hiddenFromLibrary"
-				@repair="() => repairInstance()"
-				@stop="() => stopInstance()"
-				@play="() => startInstance()"
-				@play-server="() => handlePlayServer()"
-				@settings="() => settingsModal?.show()"
-				@open-folder="() => instance && showInstanceInFolder(instance.id)"
-				@export="() => !instance?.quarantined && exportModal?.show()"
-				@create-shortcut="() => createShortcut()"
-				@toggle-hidden="() => toggleHiddenFromLibrary()"
-				@report="reportSharedInstance"
-			/>
+			<div class="m3-instance-hero">
+				<InstancePageHeader
+					:instance="instance"
+					:icon-src="icon"
+					:is-server-instance="isServerInstance"
+					:show-instance-play-time="showInstancePlayTime"
+					:time-played="timePlayed"
+					:playing="playing"
+					:loading="
+						loading || checkingSharedInstanceLaunch || instanceLaunch.isStarting(instance.id)
+					"
+					:stopping="stopping"
+					:loading-server-ping="loadingServerPing"
+					:players-online="playersOnline"
+					:status-online="statusOnline"
+					:hosting-status="hosting.isHostingInstance.value ? hosting.onlineStatus.value : undefined"
+					:ping="ping"
+					:minecraft-server="minecraftServer"
+					:can-hide-from-library="canHideInstance"
+					:hidden-from-library="hiddenFromLibrary"
+					@repair="() => repairInstance()"
+					@stop="() => stopInstance()"
+					@play="() => startInstance()"
+					@play-server="() => handlePlayServer()"
+					@settings="() => settingsModal?.show()"
+					@open-folder="() => instance && showInstanceInFolder(instance.id)"
+					@export="() => !instance?.quarantined && exportModal?.show()"
+					@create-shortcut="() => createShortcut()"
+					@toggle-hidden="() => toggleHiddenFromLibrary()"
+					@report="reportSharedInstance"
+				/>
+			</div>
 		</div>
 		<div :class="['px-6', { 'shrink-0': isFixedRender }]">
 			<NavTabs :links="tabs" />
@@ -102,6 +106,7 @@
 		<ContextMenu ref="options" :label="formatMessage(messages.instanceActionsLabel)" />
 	</div>
 </template>
+
 <script setup lang="ts">
 import {
 	BoxesIcon,
@@ -1023,3 +1028,32 @@ onUnmounted(() => {
 	}
 })
 </script>
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-instance-hero-wrap {
+	padding-right: 1.5rem;
+}
+
+html.app-frosted:not(.retro-mode) .m3-instance-hero {
+	padding: 1.25rem;
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+	background-color: var(--glass-surface-overlay);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.85)) saturate(1.2);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-instance-hero {
+	background-color: var(--md-sys-color-surface-container-low);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-instance-hero {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

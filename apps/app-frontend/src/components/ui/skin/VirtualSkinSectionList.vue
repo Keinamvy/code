@@ -382,7 +382,7 @@ defineExpose({ getAddSkinButtonElement })
 				</template>
 				<template #button="{ open }">
 					<DropdownIcon
-						class="size-6 shrink-0 text-primary transition-transform duration-300"
+						class="size-6 shrink-0 text-primary transition-transform duration-300 motion-reduce:transition-none"
 						:class="{ 'rotate-180': open }"
 					/>
 					<span class="min-w-0 text-xl font-semibold leading-7 text-primary">
@@ -390,7 +390,7 @@ defineExpose({ getAddSkinButtonElement })
 					</span>
 					<Tooltip v-if="section.infoTooltip" theme="dismissable-prompt" placement="top">
 						<span
-							class="inline-flex size-6 shrink-0 items-center justify-center text-secondary transition-colors group-hover:text-primary"
+							class="inline-flex size-6 shrink-0 items-center justify-center text-secondary transition-colors motion-reduce:transition-none group-hover:text-primary"
 							@click.stop
 						>
 							<UnknownIcon class="size-5" />
@@ -425,7 +425,7 @@ defineExpose({ getAddSkinButtonElement })
 					<template #header>
 						<SkinLikeTextButton
 							ref="addSkinButton"
-							class="aspect-[31/40] w-full min-w-0 box-border rounded-[20px]"
+							class="m3-add-skin-card aspect-[31/40] w-full min-w-0 box-border rounded-[20px]"
 							dropzone
 							:disabled="readOnly"
 							:drag-active="!readOnly && isAddSkinButtonDragActive"
@@ -574,5 +574,32 @@ defineExpose({ getAddSkinButtonElement })
 :global(.skin-reorder-fallback) {
 	opacity: 0.9;
 	pointer-events: none;
+}
+
+:global(html.app-frosted:not(.retro-mode) .m3-add-skin-card) {
+	background-color: var(--md-sys-color-surface-container-low);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+:global(html.app-frosted:not(.retro-mode) .m3-add-skin-card:hover:not(.opacity-\[0\.65\])) {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline);
+}
+
+:global(html.app-frosted:not(.retro-mode) .m3-add-skin-card.border-brand) {
+	border-color: var(--md-sys-color-primary);
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary-container) 30%,
+		var(--md-sys-color-surface-container)
+	);
+}
+
+:global(html.app-frosted:not(.retro-mode) .skin-reorder-fallback) {
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	box-shadow: var(--shadow-floating);
 }
 </style>

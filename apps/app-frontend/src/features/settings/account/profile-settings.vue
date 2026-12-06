@@ -1,12 +1,14 @@
 <template>
-	<AccountProfileSettings
-		:patch-user="patchUser"
-		:change-avatar="changeAvatar"
-		:delete-avatar="deleteAvatar"
-		:get-authenticated-user="getAuthenticatedUser"
-		:change-username="openUsernameSettings"
-		@profile-link-click="handleProfileLinkClick"
-	/>
+	<div class="m3-account-profile-settings">
+		<AccountProfileSettings
+			:patch-user="patchUser"
+			:change-avatar="changeAvatar"
+			:delete-avatar="deleteAvatar"
+			:get-authenticated-user="getAuthenticatedUser"
+			:change-username="openUsernameSettings"
+			@profile-link-click="handleProfileLinkClick"
+		/>
+	</div>
 </template>
 
 <script setup lang="ts">
@@ -57,3 +59,13 @@ function getAuthenticatedUser(): Promise<Labrinth.Users.v3.User> {
 	return get_user_profile(userId)
 }
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-account-profile-settings :deep(.from-surface-2) {
+	--tw-gradient-from: var(--md-sys-color-surface-container-low) var(--tw-gradient-from-position);
+}
+
+html.app-frosted:not(.retro-mode) .m3-account-profile-settings :deep(hr.bg-divider) {
+	background-color: var(--md-sys-color-outline-variant);
+}
+</style>

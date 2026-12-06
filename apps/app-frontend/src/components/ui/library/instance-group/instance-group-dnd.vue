@@ -208,7 +208,7 @@ async function handleDragEnd(event: DragEndEvent) {
 				<DragOverlay :drop-animation="null">
 					<div
 						v-if="draggedInstance"
-						class="w-full transition-all duration-150 ease-out"
+						class="w-full transition-all duration-150 ease-out motion-reduce:transition-none"
 						:class="isGathering ? 'scale-[0.975]' : 'scale-100'"
 					>
 						<DragPreview :instance="draggedInstance" :count="draggedInstances.length" />
@@ -227,10 +227,36 @@ async function handleDragEnd(event: DragEndEvent) {
 		<div
 			ref="instanceGroupDragStatusPopover"
 			popover="manual"
-			class="pointer-events-none fixed inset-auto z-[9999] m-0 rounded-xl border border-solid border-surface-5 bg-surface-4 px-2 py-1.5 text-sm font-semibold text-contrast empty:hidden"
+			class="m3-drag-status-popover pointer-events-none fixed inset-auto z-[9999] m-0 rounded-xl border border-solid border-surface-5 bg-surface-4 px-2 py-1.5 text-sm font-semibold text-contrast empty:hidden"
 			:style="instanceGroupDragStatusStyle"
 		>
 			{{ instanceGroupDragStatus }}
 		</div>
 	</Teleport>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-drag-status-popover {
+	background-color: var(--glass-surface-elevated);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+	color: var(--md-sys-color-on-surface);
+	box-shadow: var(--glass-specular), var(--shadow-floating);
+	backdrop-filter: blur(calc(var(--glass-blur) * 1.15)) saturate(1.25);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.15)) saturate(1.25);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-drag-status-popover {
+	background-color: var(--md-sys-color-surface-container-high);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-drag-status-popover {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

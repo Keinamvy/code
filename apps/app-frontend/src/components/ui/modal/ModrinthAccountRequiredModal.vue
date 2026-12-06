@@ -40,7 +40,7 @@
 						<template #support="{ children }">
 							<button
 								type="button"
-								class="inline cursor-pointer border-0 bg-transparent p-0 text-base font-medium leading-6 text-blue hover:underline"
+								class="m3-auth-support-btn inline cursor-pointer border-0 bg-transparent p-0 text-base font-medium leading-6 text-blue hover:underline"
 								@click="openSupport"
 							>
 								<component :is="() => children" />
@@ -62,7 +62,10 @@
 					</p>
 				</div>
 				<div class="flex items-center gap-1.5 text-primary">
-					<SpinnerIcon aria-hidden="true" class="h-5 w-5 shrink-0 animate-spin" />
+					<SpinnerIcon
+						aria-hidden="true"
+						class="h-5 w-5 shrink-0 animate-spin motion-reduce:animate-none"
+					/>
 					<span class="text-base leading-6">
 						{{ formatMessage(messages.waitingForBrowser) }}
 					</span>
@@ -91,7 +94,7 @@
 						<template #support="{ children }">
 							<button
 								type="button"
-								class="inline cursor-pointer border-0 bg-transparent p-0 text-base font-medium leading-6 text-blue hover:underline"
+								class="m3-auth-support-btn inline cursor-pointer border-0 bg-transparent p-0 text-base font-medium leading-6 text-blue hover:underline"
 								@click="openSupport"
 							>
 								<component :is="() => children" />
@@ -266,3 +269,11 @@ const messages = defineMessages({
 
 defineExpose({ show, showSigningIn })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-auth-support-btn:focus-visible {
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+</style>

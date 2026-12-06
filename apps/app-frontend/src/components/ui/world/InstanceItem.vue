@@ -222,8 +222,12 @@ function openContextMenu(event: MouseEvent) {
 				/>
 			</template>
 			<div
-				class="clickable-card grid grid-cols-[auto_minmax(0,3fr)_minmax(0,4fr)_auto] items-center gap-2 border border-surface-4 rounded-[20px] smart-clickable:highlight-on-hover transition-[filter] ease-out [--hover-brightness:1.1] min-h-20 p-3"
-				:class="newlyAdded ? 'border-dashed bg-surface-2' : 'bg-bg-raised border-solid'"
+				class="m3-instance-item-card clickable-card grid grid-cols-[auto_minmax(0,3fr)_minmax(0,4fr)_auto] items-center gap-2 border border-surface-4 rounded-[20px] smart-clickable:highlight-on-hover transition-[filter] motion-reduce:transition-none ease-out [--hover-brightness:1.1] min-h-20 p-3"
+				:class="
+					newlyAdded
+						? 'm3-instance-item-card--new border-dashed bg-surface-2'
+						: 'bg-bg-raised border-solid'
+				"
 			>
 				<Avatar
 					:src="getInstanceIconUrl(instanceIcon)"
@@ -310,5 +314,73 @@ function openContextMenu(event: MouseEvent) {
 <style scoped>
 .clickable-card:has([data-no-card-click]:hover) {
 	--hover-brightness: 1;
+}
+
+html.app-frosted:not(.retro-mode) .m3-instance-item-card {
+	background-color: var(--glass-surface-card);
+	border-color: var(--glass-border);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-instance-item-card--new {
+	background-color: var(--glass-surface-card-low);
+	border-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary) 50%,
+		var(--md-sys-color-outline-variant)
+	);
+}
+
+html.app-frosted:not(.retro-mode)
+	.m3-instance-item-card:not(:has([data-no-card-click]:hover)):hover {
+	background-color: var(--glass-surface-card-hover);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-instance-item-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-instance-item-card--new {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode)
+	.m3-instance-item-card:not(:has([data-no-card-click]:hover)):hover {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-instance-item-card {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-instance-item-card--new {
+		background-color: var(--md-sys-color-surface-container-low);
+	}
+
+	html.app-frosted:not(.retro-mode)
+		.m3-instance-item-card:not(:has([data-no-card-click]:hover)):hover {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-instance-item-card {
+		transition: none;
+	}
 }
 </style>

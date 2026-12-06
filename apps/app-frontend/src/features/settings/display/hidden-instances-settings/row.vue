@@ -59,7 +59,7 @@ const messages = defineMessages({
 
 <template>
 	<div
-		class="flex cursor-pointer items-center gap-3 rounded-[20px] bg-surface-3 p-3 -outline-offset-2 transition-[filter] hover:brightness-110 focus-visible:!outline-2"
+		class="m3-hidden-instance-row flex cursor-pointer items-center gap-3 rounded-[20px] bg-surface-3 p-3 -outline-offset-2 transition-[filter] motion-reduce:transition-none hover:brightness-110 focus-visible:!outline-2"
 		role="button"
 		tabindex="0"
 		:aria-label="
@@ -131,3 +131,30 @@ const messages = defineMessages({
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-hidden-instance-row {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-hidden-instance-row:hover {
+	background-color: var(--md-sys-color-surface-container-high);
+	border-color: var(--md-sys-color-outline);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-hidden-instance-row:focus-visible {
+	outline-color: var(--md-sys-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-hidden-instance-row {
+		transition: none;
+	}
+}
+</style>

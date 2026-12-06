@@ -341,7 +341,7 @@ function openContextMenu(event, instance) {
 				v-if="recentInstances.length > 0"
 				class="top-divider shrink-0 flex items-center justify-center overflow-hidden"
 			>
-				<div class="h-px w-8 bg-surface-5 shrink-0"></div>
+				<div class="quick-instance-divider h-px w-8 bg-surface-5 shrink-0"></div>
 			</div>
 		</Transition>
 		<div :aria-label="formatMessage(messages.title)">
@@ -350,7 +350,7 @@ function openContextMenu(event, instance) {
 					v-for="instance in recentInstances"
 					:key="instance.id"
 					v-tooltip.right="instance.name"
-					class="quick-instance-item relative"
+					class="quick-instance-item group relative"
 					:to="`/instance/${encodeURIComponent(instance.id)}`"
 					@contextmenu.prevent.stop="(event) => openContextMenu(event, instance)"
 				>
@@ -379,7 +379,7 @@ function openContextMenu(event, instance) {
 			:aria-valuemin="canDrag ? 0 : undefined"
 			:aria-valuemax="canDrag ? maxVisible : undefined"
 			:aria-valuenow="canDrag ? visibleCount : undefined"
-			class="flex shrink-0 items-center justify-center py-2 select-none"
+			class="quick-instance-separator flex shrink-0 items-center justify-center py-2 select-none"
 			:class="canDrag ? 'cursor-ns-resize touch-none group' : ''"
 			@pointerdown="onDividerPointerDown"
 			@pointermove="onDividerPointerMove"
@@ -389,12 +389,12 @@ function openContextMenu(event, instance) {
 			@keydown.down.prevent="nudgeLimit(1)"
 		>
 			<div
-				class="h-px w-8 transition-colors duration-200"
+				class="quick-instance-grip h-px w-8 transition-all duration-200 motion-reduce:transition-none"
 				:class="
 					showOverdrag
-						? 'bg-red'
+						? 'bg-red is-overdrag'
 						: canDrag
-							? 'bg-surface-5 group-hover:bg-secondary group-focus-visible:bg-secondary'
+							? 'bg-surface-5 is-draggable group-hover:bg-secondary group-focus-visible:bg-secondary'
 							: 'bg-surface-5'
 				"
 			></div>
@@ -449,7 +449,73 @@ function openContextMenu(event, instance) {
 	margin-top: 0 !important;
 }
 
+html.app-frosted:not(.retro-mode) .nav-button.quick-instance-item {
+	overflow: visible;
+	border-radius: 1rem;
+	background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 60%, transparent);
+	border: 1px solid var(--glass-border);
+	transition:
+		transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+		background-color 0.16s ease,
+		border-color 0.16s ease,
+		box-shadow 0.2s ease;
+
+	&:hover {
+		background-color: color-mix(
+			in srgb,
+			var(--md-sys-color-surface-container-highest) 86%,
+			transparent
+		);
+		border-color: color-mix(in srgb, var(--md-sys-color-outline) 45%, transparent);
+	}
+
+	&.router-link-active {
+		border-color: var(--md-sys-color-primary);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+		outline: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 72%, transparent);
+		outline-offset: 1px;
+	}
+
+	&:focus-visible {
+		outline: 0.25rem solid var(--color-focus-ring);
+		outline-offset: 2px;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .quick-instance-enter-active,
+html.app-frosted:not(.retro-mode) .quick-instance-leave-active {
+	overflow: hidden;
+}
+
+html.app-frosted:not(.retro-mode) .quick-instance-divider,
+html.app-frosted:not(.retro-mode) .quick-instance-grip {
+	background-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .quick-instance-grip.is-draggable {
+	height: 2px;
+	width: 1.5rem;
+	border-radius: 9999px;
+}
+
+html.app-frosted:not(.retro-mode) .quick-instance-separator:hover .quick-instance-grip.is-draggable,
+html.app-frosted:not(.retro-mode)
+	.quick-instance-separator:focus-visible
+	.quick-instance-grip.is-draggable {
+	width: 2.25rem;
+	background-color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) .quick-instance-grip.is-overdrag {
+	background-color: var(--color-red);
+}
+
 @media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .nav-button.quick-instance-item {
+		transition: none !important;
+		transform: none !important;
+	}
+
 	.top-divider-enter-active,
 	.top-divider-leave-active,
 	.quick-instance-enter-active,

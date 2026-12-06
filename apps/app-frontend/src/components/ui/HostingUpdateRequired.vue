@@ -76,9 +76,11 @@ async function handleUpdateClick() {
 				:alt="formatMessage(messages.excitedRinthbotAlt)"
 				class="absolute right-8 top-0 h-28 w-auto md:right-20"
 			/>
-			<div class="relative flex flex-col gap-5 rounded-lg bg-bg-raised p-7 shadow-lg">
+			<div
+				class="m3-surface-tonal m3-hosting-update-card relative flex flex-col gap-5 rounded-lg bg-bg-raised p-7 shadow-lg"
+			>
 				<div
-					class="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-green-500 to-transparent opacity-40"
+					class="m3-hosting-update-hairline absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-green-500 to-transparent opacity-40"
 					style="
 						background: linear-gradient(
 							to right,
@@ -122,3 +124,21 @@ async function handleUpdateClick() {
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-hosting-update-card {
+	border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+	box-shadow: var(--shadow-card);
+}
+
+html.app-frosted:not(.retro-mode) .m3-hosting-update-hairline {
+	background: linear-gradient(
+		to right,
+		transparent 2rem,
+		var(--md-sys-color-primary) calc(100% - 13rem),
+		var(--md-sys-color-primary) calc(100% - 5rem),
+		transparent calc(100% - 2rem)
+	) !important;
+	opacity: 0.7;
+}
+</style>

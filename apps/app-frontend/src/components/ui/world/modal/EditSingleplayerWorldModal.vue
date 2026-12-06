@@ -100,8 +100,8 @@ const messages = defineMessages({
 			{{ instance.name }} <ChevronRightIcon />
 			<span class="font-extrabold text-lg text-contrast">{{ formatMessage(messages.title) }}</span>
 		</template>
-		<div class="w-[450px]">
-			<h2 class="text-lg font-extrabold text-contrast mt-0 mb-1">
+		<div class="w-full max-w-[450px]">
+			<h2 class="text-lg font-extrabold text-contrast mt-0 mb-2">
 				{{ formatMessage(messages.name) }}
 			</h2>
 			<Input
@@ -112,19 +112,27 @@ const messages = defineMessages({
 			/>
 			<HideFromHomeOption v-model="hideFromHome" class="mt-3" />
 		</div>
-		<div class="flex gap-2 mt-4">
-			<Button type="colored" color="brand" @click="saveWorld">
-				<SaveIcon />
-				{{ formatMessage(commonMessages.saveChangesButton) }}
+		<div
+			class="m3-world-modal-actions flex justify-end gap-2 mt-6 pt-4 border-0 border-t border-solid border-surface-5"
+		>
+			<Button type="outlined" @click="hide()">
+				<XIcon />
+				{{ formatMessage(commonMessages.cancelButton) }}
 			</Button>
 			<Button :disabled="removeIcon || !icon" @click="removeIcon = true">
 				<UndoIcon />
 				{{ formatMessage(messages.resetIcon) }}
 			</Button>
-			<Button @click="hide()">
-				<XIcon />
-				{{ formatMessage(commonMessages.cancelButton) }}
+			<Button type="colored" color="brand" @click="saveWorld">
+				<SaveIcon />
+				{{ formatMessage(commonMessages.saveChangesButton) }}
 			</Button>
 		</div>
 	</ModalWrapper>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-world-modal-actions {
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+</style>

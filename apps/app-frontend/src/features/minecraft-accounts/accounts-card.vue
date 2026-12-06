@@ -1,7 +1,7 @@
 <template>
 	<div
 		v-if="accounts.length === 0"
-		class="flex flex-col gap-3 bg-button-bg border border-solid border-surface-5 rounded-xl p-3 mt-2"
+		class="m3-accounts-card flex flex-col gap-3 bg-button-bg border border-solid border-surface-5 rounded-xl p-3 mt-2"
 	>
 		<span>{{ formatMessage(messages.notSignedIn) }}</span>
 		<Button type="colored" color="brand" :disabled="loginDisabled" @click="login()">
@@ -12,8 +12,8 @@
 	</div>
 	<Accordion
 		v-else
-		class="w-full mt-2 bg-button-bg border border-solid border-surface-5 rounded-xl overflow-clip"
-		button-class="button-base w-full bg-transparent px-3 py-2 border-0 cursor-pointer"
+		class="m3-accounts-card w-full mt-2 bg-button-bg border border-solid border-surface-5 rounded-xl overflow-clip"
+		button-class="m3-accounts-header button-base w-full bg-transparent px-3 py-2 border-0 cursor-pointer"
 		:open-by-default="false"
 	>
 		<template #title>
@@ -34,16 +34,22 @@
 				</div>
 			</div>
 		</template>
-		<div class="bg-button-bg pt-1 pb-2 border-0 border-t border-solid border-surface-5">
+		<div
+			class="m3-accounts-drawer bg-button-bg pt-1 pb-2 border-0 border-t border-solid border-surface-5"
+		>
 			<template v-if="accounts.length > 0">
-				<div v-for="account in accounts" :key="account.profile.id" class="flex gap-1 items-center">
+				<div
+					v-for="account in accounts"
+					:key="account.profile.id"
+					class="m3-account-row flex gap-1 items-center"
+				>
 					<button
 						class="flex items-center flex-shrink flex-grow overflow-clip gap-2 p-2 border-0 bg-transparent cursor-pointer button-base min-w-0"
 						@click="setAccount(account)"
 					>
 						<RadioButtonCheckedIcon
 							v-if="selectedAccount && selectedAccount.profile.id === account.profile.id"
-							class="w-5 h-5 text-brand shrink-0"
+							class="m3-account-radio-active w-5 h-5 text-brand shrink-0"
 						/>
 						<RadioButtonIcon v-else class="w-5 h-5 text-secondary shrink-0" />
 						<Avatar :src="getAccountAvatarUrl(account)" size="24px" />
@@ -63,7 +69,7 @@
 						type="quiet"
 						color="red"
 						:label="formatMessage(messages.removeAccount)"
-						class="mr-2 !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)] hover:!bg-red focus-visible:!bg-red hover:!text-[var(--color-accent-contrast)] focus-visible:!text-[var(--color-accent-contrast)]"
+						class="m3-account-btn mr-2 !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)] hover:!bg-red focus-visible:!bg-red hover:!text-[var(--color-accent-contrast)] focus-visible:!text-[var(--color-accent-contrast)]"
 						@click="logout(account.profile.id)"
 					>
 						<TrashIcon />
@@ -73,7 +79,7 @@
 			<div class="flex flex-col gap-2 px-2 pt-2">
 				<Button
 					v-if="accounts.length > 0"
-					class="w-full !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)]"
+					class="m3-account-btn w-full !bg-button-bg !text-primary ![box-shadow:var(--shadow-button)]"
 					:disabled="loginDisabled"
 					@click="login()"
 				>
@@ -285,3 +291,52 @@ const messages = defineMessages({
 	},
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-accounts-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	color: var(--md-sys-color-on-surface);
+}
+
+html.app-frosted:not(.retro-mode) :deep(.m3-accounts-header) {
+	transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) :deep(.m3-accounts-header:hover) {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+}
+
+html.app-frosted:not(.retro-mode) .m3-accounts-drawer {
+	background-color: var(--md-sys-color-surface-container-low);
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+
+html.app-frosted:not(.retro-mode) .m3-account-row {
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+	margin-inline: 0.25rem;
+	transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-account-row:hover {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+}
+
+html.app-frosted:not(.retro-mode) .m3-account-radio-active {
+	color: var(--md-sys-color-primary);
+}
+
+html.app-frosted:not(.retro-mode) .m3-account-btn {
+	background-color: var(--md-sys-color-surface-container-high) !important;
+	color: var(--md-sys-color-on-surface) !important;
+	box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) :deep(.m3-accounts-header),
+	html.app-frosted:not(.retro-mode) .m3-account-row {
+		transition: none;
+	}
+}
+</style>

@@ -310,7 +310,7 @@ defineExpose({ show })
 	>
 		<div class="flex max-h-[min(600px,calc(95vh-10rem))] flex-col">
 			<div
-				class="flex shrink-0 flex-col gap-4 border-0 border-b border-solid border-surface-4 px-6 py-4"
+				class="m3-synced-servers-header flex shrink-0 flex-col gap-4 border-0 border-b border-solid border-surface-4 px-6 py-4"
 			>
 				<Input
 					v-model="serverSearch"
@@ -338,7 +338,7 @@ defineExpose({ show })
 						@click="refreshAllSyncedServers"
 					>
 						<RefreshCwIcon
-							:class="{ 'animate-spin': refreshingAllSyncedServers }"
+							:class="{ 'animate-spin motion-reduce:animate-none': refreshingAllSyncedServers }"
 							aria-hidden="true"
 						/>
 						{{ formatMessage(commonMessages.refreshButton) }}
@@ -430,7 +430,7 @@ defineExpose({ show })
 			</div>
 
 			<div
-				class="flex shrink-0 items-center border-0 border-t border-solid border-surface-4 px-6 py-4"
+				class="m3-synced-servers-footer flex shrink-0 items-center border-0 border-t border-solid border-surface-4 px-6 py-4"
 			>
 				<span class="font-medium text-primary">
 					{{ formatMessage(messages.serverCount, { count: syncedServers.length }) }}
@@ -476,3 +476,11 @@ defineExpose({ show })
 		</template>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-synced-servers-header,
+html.app-frosted:not(.retro-mode) .m3-synced-servers-footer {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+}
+</style>

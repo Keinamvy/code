@@ -9,10 +9,12 @@
 			<ServerRegion v-if="minecraftServer?.region" :region="minecraftServer.region" flag-only />
 			<template v-if="hostingStatus !== undefined">
 				<TagItem
-					class="border !border-solid !font-medium w-max"
+					class="m3-server-status-tag border !border-solid !font-medium w-max"
 					:class="{
-						'border-green bg-highlight-green text-green': hostingStatus === 'running',
-						'border-red bg-highlight-red text-red': hostingStatus === 'stopped',
+						'm3-server-status-tag--running border-green bg-highlight-green text-green':
+							hostingStatus === 'running',
+						'm3-server-status-tag--stopped border-red bg-highlight-red text-red':
+							hostingStatus === 'stopped',
 					}"
 				>
 					<SignalIcon />
@@ -31,7 +33,7 @@
 			<ServerPing v-else-if="loadingServerPing" :ping="ping" :status-online="statusOnline" />
 			<SpinnerIcon
 				v-else
-				class="size-4 animate-spin"
+				class="size-4 animate-spin motion-reduce:animate-none"
 				:aria-label="formatMessage(commonMessages.loadingLabel)"
 				role="status"
 			/>
@@ -79,3 +81,29 @@ defineProps<{
 	playtimeLabel?: string
 }>()
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-server-status-tag {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+html.app-frosted:not(.retro-mode) .m3-server-status-tag--running {
+	background-color: color-mix(
+		in srgb,
+		var(--color-green) 15%,
+		var(--md-sys-color-surface-container-high)
+	);
+	border-color: color-mix(in srgb, var(--color-green) 45%, var(--md-sys-color-outline-variant));
+	color: var(--color-green);
+}
+
+html.app-frosted:not(.retro-mode) .m3-server-status-tag--stopped {
+	background-color: color-mix(
+		in srgb,
+		var(--color-red) 15%,
+		var(--md-sys-color-surface-container-high)
+	);
+	border-color: color-mix(in srgb, var(--color-red) 45%, var(--md-sys-color-outline-variant));
+	color: var(--color-red);
+}
+</style>

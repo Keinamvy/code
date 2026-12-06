@@ -17,7 +17,7 @@
 			>
 				<SpinnerIcon
 					v-if="isReviewingPublish || isPublishing"
-					class="animate-spin"
+					class="animate-spin motion-reduce:animate-none"
 					aria-hidden="true"
 				/>
 				<UploadIcon v-else aria-hidden="true" />

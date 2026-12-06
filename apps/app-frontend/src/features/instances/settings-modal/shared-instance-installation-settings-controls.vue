@@ -5,7 +5,7 @@
 		}}</span>
 		<div>
 			<Button type="colored" color="orange" :disabled="busy" @click="unlinkModal?.show()">
-				<SpinnerIcon v-if="unlinking" class="animate-spin" />
+				<SpinnerIcon v-if="unlinking" class="animate-spin motion-reduce:animate-none" />
 				<UnlinkIcon v-else class="size-5" />
 				{{ formatMessage(unlinking ? messages.unlinkingButton : messages.unlinkButton) }}
 			</Button>

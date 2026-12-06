@@ -164,7 +164,7 @@ defineExpose({ show })
 				:body="formatMessage(messages.admonitionBody)"
 			/>
 
-			<div class="flex flex-col gap-2">
+			<div class="m3-change-dir-card flex flex-col gap-2">
 				<span class="font-semibold text-contrast">{{ formatMessage(messages.currentLabel) }}</span>
 				<Button size="lg" class="w-full !justify-between text-left" @click="copyPath(currentDir)">
 					<span class="min-w-0 truncate text-base font-semibold text-primary">
@@ -174,7 +174,7 @@ defineExpose({ show })
 				</Button>
 			</div>
 
-			<div class="flex flex-col gap-2">
+			<div class="m3-change-dir-card flex flex-col gap-2">
 				<span class="font-semibold text-contrast">{{ formatMessage(messages.newLabel) }}</span>
 				<Button
 					size="lg"
@@ -226,3 +226,12 @@ defineExpose({ show })
 		</template>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-change-dir-card {
+	padding: 0.875rem 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

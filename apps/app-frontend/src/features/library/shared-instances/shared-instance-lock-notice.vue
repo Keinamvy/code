@@ -186,7 +186,7 @@ const messages = defineMessages({
 				size="3rem"
 				no-shadow
 				raised
-				class="!rounded-xl border border-solid border-surface-5"
+				class="m3-lock-reason-avatar !rounded-xl border border-solid border-surface-5"
 			/>
 			<span class="text-2xl font-semibold text-contrast">{{ formatMessage(messages.title) }}</span>
 		</template>
@@ -200,7 +200,7 @@ const messages = defineMessages({
 			<div v-if="reason" class="flex flex-col gap-2">
 				<span class="font-semibold text-contrast">{{ formatMessage(messages.reason) }}</span>
 				<div
-					class="relative overflow-hidden rounded-xl border border-solid border-surface-4 bg-surface-2"
+					class="m3-lock-reason-box relative overflow-hidden rounded-xl border border-solid border-surface-4 bg-surface-2"
 				>
 					<!-- eslint-disable-next-line vue/no-v-html -->
 					<div
@@ -211,12 +211,12 @@ const messages = defineMessages({
 					<div
 						v-if="showTopFade"
 						aria-hidden="true"
-						class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-surface-2 to-transparent"
+						class="m3-lock-reason-fade-top pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-surface-2 to-transparent"
 					/>
 					<div
 						v-if="showBottomFade"
 						aria-hidden="true"
-						class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-surface-2 to-transparent"
+						class="m3-lock-reason-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-surface-2 to-transparent"
 					/>
 				</div>
 			</div>
@@ -243,3 +243,24 @@ const messages = defineMessages({
 		</template>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-lock-reason-avatar {
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-lock-reason-box {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-lock-reason-fade-top {
+	background: linear-gradient(to bottom, var(--md-sys-color-surface-container), transparent);
+}
+
+html.app-frosted:not(.retro-mode) .m3-lock-reason-fade-bottom {
+	background: linear-gradient(to top, var(--md-sys-color-surface-container), transparent);
+}
+</style>

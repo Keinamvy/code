@@ -175,19 +175,19 @@ function getSelectionKey(screenshot: InstanceScreenshot) {
 <template>
 	<div
 		ref="dropTarget"
-		class="group/instance-container relative select-none pb-3 transition-colors"
+		class="group/instance-container relative select-none pb-3 transition-colors motion-reduce:transition-none"
 	>
 		<Transition
-			enter-active-class="transition-opacity duration-150 ease-out"
+			enter-active-class="transition-opacity duration-150 ease-out motion-reduce:transition-none"
 			enter-from-class="!opacity-0"
 			enter-to-class="opacity-100"
-			leave-active-class="transition-opacity duration-150 ease-in"
+			leave-active-class="transition-opacity duration-150 ease-in motion-reduce:transition-none"
 			leave-from-class="opacity-100"
 			leave-to-class="!opacity-0"
 		>
 			<div
 				v-if="showDropOutline"
-				class="pointer-events-none absolute -inset-2 inset-y-0 z-20 rounded-xl border-2 border-dashed border-contrast bg-transparent opacity-40"
+				class="m3-screenshot-drop-outline pointer-events-none absolute -inset-2 inset-y-0 z-20 rounded-xl border-2 border-dashed border-contrast bg-transparent opacity-40"
 			/>
 		</Transition>
 		<ScreenshotSection
@@ -241,3 +241,12 @@ function getSelectionKey(screenshot: InstanceScreenshot) {
 		</ScreenshotSection>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-screenshot-drop-outline {
+	border-color: var(--md-sys-color-primary);
+	background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 16%, transparent);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	opacity: 1;
+}
+</style>

@@ -1,5 +1,5 @@
 <template>
-	<div class="flex flex-col">
+	<div class="m3-project-version flex flex-col">
 		<BackToParentLink :to="buildProjectHref(`/project/${route.params.id}/versions`)">
 			{{ formatMessage(messages.allVersions) }}
 		</BackToParentLink>
@@ -260,3 +260,126 @@ watch([() => props.versions, () => route.params.version], async () => {
 
 await refreshEnrichment()
 </script>
+
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-project-version {
+	:deep(> a:first-child) {
+		color: var(--md-sys-color-primary);
+		border-radius: var(--md-sys-shape-corner-full, 9999px);
+		padding: 0.375rem 0.75rem;
+		margin-left: -0.75rem;
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+
+		&:hover,
+		&:focus-visible {
+			background-color: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+			text-decoration: none;
+		}
+	}
+
+	:deep(hr) {
+		background-color: var(--md-sys-color-outline-variant);
+	}
+
+	:deep(section > h3) {
+		color: var(--md-sys-color-on-surface);
+		letter-spacing: -0.01em;
+	}
+
+	:deep(#dependencies > div > *),
+	:deep(#optional-dependencies > div > *),
+	:deep(#known-incompatibilities > div > *),
+	:deep(#changes > div) {
+		background-color: var(--md-sys-color-surface-container);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		color: var(--md-sys-color-on-surface);
+		box-shadow: var(--shadow-card);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep(#dependencies > div > *),
+	:deep(#optional-dependencies > div > *),
+	:deep(#known-incompatibilities > div > *) {
+		transition:
+			background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+			border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+
+		&:has(a[href]):hover {
+			background-color: var(--md-sys-color-surface-container-high);
+			border-color: var(--md-sys-color-outline);
+		}
+	}
+
+	:deep(#changes .markdown-body) {
+		color: var(--md-sys-color-on-surface);
+
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		p,
+		li,
+		td,
+		th {
+			color: var(--md-sys-color-on-surface);
+		}
+
+		a {
+			color: var(--md-sys-color-primary);
+			text-decoration: underline;
+			text-underline-offset: 2px;
+
+			&:hover,
+			&:focus-visible {
+				filter: none;
+				text-decoration: none;
+			}
+		}
+	}
+
+	:deep(#changes .text-secondary) {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	:deep(#content .m3-table-wrapper),
+	:deep(#supplementary-resources .m3-table-wrapper) {
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		box-shadow: var(--shadow-card);
+	}
+}
+
+@media (max-width: 767px) {
+	html.app-frosted:not(.retro-mode) .m3-project-version :deep(#compatibility > div) {
+		background-color: var(--md-sys-color-surface-container);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		color: var(--md-sys-color-on-surface);
+		box-shadow: var(--shadow-card);
+	}
+}
+
+@media (min-width: 768px) {
+	html.app-frosted:not(.retro-mode) .m3-project-version :deep(#compatibility > div > div) {
+		background-color: var(--md-sys-color-surface-container);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		color: var(--md-sys-color-on-surface);
+		box-shadow: var(--shadow-card);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-project-version {
+		:deep(> a:first-child),
+		:deep(#dependencies > div > *),
+		:deep(#optional-dependencies > div > *),
+		:deep(#known-incompatibilities > div > *) {
+			transition: none !important;
+		}
+	}
+}
+</style>

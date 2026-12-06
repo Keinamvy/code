@@ -128,7 +128,7 @@ function openCurrentDir() {
 		</div>
 
 		<div
-			class="flex flex-col gap-3 rounded-2xl border border-solid border-surface-5 bg-surface-3 p-4"
+			class="m3-app-dir-card flex flex-col gap-3 rounded-2xl border border-solid border-surface-5 bg-surface-3 p-4"
 		>
 			<Button
 				v-if="currentDir"
@@ -196,3 +196,11 @@ function openCurrentDir() {
 		/>
 	</section>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-app-dir-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

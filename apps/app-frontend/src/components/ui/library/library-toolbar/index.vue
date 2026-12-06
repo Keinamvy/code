@@ -27,7 +27,7 @@ function openNewGroup() {
 </script>
 
 <template>
-	<div class="flex flex-col gap-2">
+	<div class="m3-library-toolbar flex flex-col gap-2">
 		<div class="flex flex-wrap gap-2">
 			<Input
 				v-model="search"
@@ -54,3 +54,29 @@ function openNewGroup() {
 	</div>
 	<NewGroupModal />
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-library-toolbar {
+	padding: 0.75rem;
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+	background-color: var(--glass-surface-chrome);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-specular);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-library-toolbar {
+	background-color: var(--md-sys-color-surface-container-low);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-library-toolbar {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+</style>

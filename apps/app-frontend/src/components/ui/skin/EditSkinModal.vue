@@ -7,7 +7,9 @@
 		</template>
 
 		<div class="flex flex-col md:flex-row gap-6">
-			<div class="h-[25rem] w-[16rem] min-w-[16rem] flex-shrink-0 md:self-center">
+			<div
+				class="m3-skin-modal-preview h-[25rem] w-[16rem] min-w-[16rem] flex-shrink-0 md:self-center"
+			>
 				<SkinPreviewRenderer
 					:variant="variant"
 					:texture-src="previewSkin || ''"
@@ -52,16 +54,16 @@
 					<h2 class="text-base font-semibold mb-2">{{ formatMessage(messages.capeSection) }}</h2>
 					<div class="relative w-fit max-w-full">
 						<Transition
-							enter-active-class="transition-all duration-200 ease-out"
+							enter-active-class="transition-all duration-200 ease-out motion-reduce:transition-none"
 							enter-from-class="opacity-0 max-h-0"
 							enter-to-class="opacity-100 max-h-6"
-							leave-active-class="transition-all duration-200 ease-in"
+							leave-active-class="transition-all duration-200 ease-in motion-reduce:transition-none"
 							leave-from-class="opacity-100 max-h-6"
 							leave-to-class="opacity-0 max-h-0"
 						>
 							<div
 								v-if="showCapeTopFade"
-								class="pointer-events-none absolute left-0 right-0 top-0 z-10 h-6 bg-gradient-to-b from-bg-raised to-transparent"
+								class="m3-cape-fade-top pointer-events-none absolute left-0 right-0 top-0 z-10 h-6 bg-gradient-to-b from-bg-raised to-transparent"
 							/>
 						</Transition>
 
@@ -92,16 +94,16 @@
 						</div>
 
 						<Transition
-							enter-active-class="transition-all duration-200 ease-out"
+							enter-active-class="transition-all duration-200 ease-out motion-reduce:transition-none"
 							enter-from-class="opacity-0 max-h-0"
 							enter-to-class="opacity-100 max-h-6"
-							leave-active-class="transition-all duration-200 ease-in"
+							leave-active-class="transition-all duration-200 ease-in motion-reduce:transition-none"
 							leave-from-class="opacity-100 max-h-6"
 							leave-to-class="opacity-0 max-h-0"
 						>
 							<div
 								v-if="showCapeBottomFade"
-								class="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-6 bg-gradient-to-t from-bg-raised to-transparent"
+								class="m3-cape-fade-bottom pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-6 bg-gradient-to-t from-bg-raised to-transparent"
 							/>
 						</Transition>
 					</div>
@@ -548,3 +550,19 @@ defineExpose({
 	hide,
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-skin-modal-preview {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-cape-fade-top {
+	background: linear-gradient(to bottom, var(--md-sys-color-surface-container-low), transparent);
+}
+
+html.app-frosted:not(.retro-mode) .m3-cape-fade-bottom {
+	background: linear-gradient(to top, var(--md-sys-color-surface-container-low), transparent);
+}
+</style>

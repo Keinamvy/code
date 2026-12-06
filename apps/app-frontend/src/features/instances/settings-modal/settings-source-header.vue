@@ -52,7 +52,7 @@ function showDefaultSettings() {
 
 <template>
 	<div
-		class="flex items-center justify-between gap-4 border-0 border-b border-solid border-surface-5 pb-6"
+		class="m3-settings-source-header flex items-center justify-between gap-4 border-0 border-b border-solid border-surface-5 pb-6"
 	>
 		<div class="flex min-w-0 flex-col gap-1">
 			<h2 class="m-0 text-lg font-semibold text-contrast">
@@ -78,3 +78,9 @@ function showDefaultSettings() {
 		</Button>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-source-header {
+	border-bottom-color: var(--md-sys-color-outline-variant);
+}
+</style>

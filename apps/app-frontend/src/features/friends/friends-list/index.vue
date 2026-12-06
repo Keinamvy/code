@@ -217,8 +217,12 @@ const messages = defineMessages({
 <template>
 	<ModalWrapper ref="friendInvitesModal" header="View friend requests">
 		<p v-if="incomingRequests.length === 0">You have no pending friend requests :C</p>
-		<div v-else class="flex flex-col gap-4 min-w-[40rem]">
-			<div v-for="friend in incomingRequests" :key="friend.username" class="flex gap-2">
+		<div v-else class="flex flex-col gap-3 min-w-[40rem]">
+			<div
+				v-for="friend in incomingRequests"
+				:key="friend.username"
+				class="m3-friend-request-row flex gap-3 items-center"
+			>
 				<Avatar :src="friend.avatar" class="w-12 h-12 rounded-full" size="2.25rem" circle />
 				<div class="grid grid-cols-[1fr_auto] w-full gap-4">
 					<div>
@@ -303,7 +307,7 @@ const messages = defineMessages({
 				:placeholder="formatMessage(messages.searchFriends)"
 				clearable
 				input-class="!text-primary !placeholder:text-primary"
-				wrapper-class="flex-1 !border-button-bg [&>span:first-child]:!text-primary [&>span:first-child]:!opacity-100"
+				wrapper-class="m3-friends-search flex-1 !border-button-bg [&>span:first-child]:!text-primary [&>span:first-child]:!opacity-100"
 				@keyup.esc="search = ''"
 			/>
 		</template>
@@ -322,7 +326,7 @@ const messages = defineMessages({
 			<span
 				v-if="incomingRequests.length > 0"
 				aria-hidden="true"
-				class="absolute bg-brand text-brand-inverted text-[8px] top-0.5 px-1 right-0.5 min-w-3 h-3 rounded-full flex items-center justify-center font-bold"
+				class="m3-friends-badge absolute bg-brand text-brand-inverted text-[8px] top-0.5 px-1 right-0.5 min-w-3 h-3 rounded-full flex items-center justify-center font-bold"
 			>
 				{{ incomingRequests.length }}
 			</span>
@@ -333,11 +337,15 @@ const messages = defineMessages({
 			{{ formatMessage(messages.friends) }}
 		</h3>
 		<template v-if="loading">
-			<div v-for="n in 5" :key="n" class="flex gap-2 items-center animate-pulse">
-				<div class="min-w-9 min-h-9 bg-button-bg rounded-full"></div>
+			<div
+				v-for="n in 5"
+				:key="n"
+				class="flex gap-2 items-center animate-pulse motion-reduce:animate-none"
+			>
+				<div class="m3-friends-skeleton min-w-9 min-h-9 bg-button-bg rounded-full"></div>
 				<div class="flex flex-col w-full">
-					<div class="h-3 bg-button-bg rounded-full w-1/2 mb-1"></div>
-					<div class="h-2.5 bg-button-bg rounded-full w-3/4"></div>
+					<div class="m3-friends-skeleton h-3 bg-button-bg rounded-full w-1/2 mb-1"></div>
+					<div class="m3-friends-skeleton h-2.5 bg-button-bg rounded-full w-3/4"></div>
 				</div>
 			</div>
 		</template>
@@ -410,3 +418,31 @@ const messages = defineMessages({
 		</template>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-friend-request-row {
+	padding: 0.75rem 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-friends-search {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container) 75%,
+		transparent
+	) !important;
+	border-color: var(--md-sys-color-outline-variant) !important;
+	border-radius: var(--md-sys-shape-corner-full, 9999px) !important;
+}
+
+html.app-frosted:not(.retro-mode) .m3-friends-badge {
+	background-color: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+}
+
+html.app-frosted:not(.retro-mode) .m3-friends-skeleton {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+</style>

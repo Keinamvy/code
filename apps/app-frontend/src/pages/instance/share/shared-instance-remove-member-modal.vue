@@ -7,7 +7,9 @@
 	>
 		<div class="flex flex-col gap-4">
 			<Admonition type="warning">{{ formatMessage(messages.warning, { username }) }}</Admonition>
-			<div class="flex min-w-0 items-center gap-2 rounded-[20px] bg-surface-2 p-3">
+			<div
+				class="m3-member-preview flex min-w-0 items-center gap-2 rounded-[20px] bg-surface-2 p-3"
+			>
 				<Avatar
 					:src="row?.avatarUrl"
 					:alt="formatMessage(messages.avatarAlt, { username })"
@@ -32,7 +34,11 @@
 				</ul>
 			</div>
 			<div class="flex justify-end gap-2 pt-1">
-				<Button type="outlined" class="!border !border-surface-5" @click="modal?.hide()">
+				<Button
+					type="outlined"
+					class="m3-cancel-btn !border !border-surface-5"
+					@click="modal?.hide()"
+				>
 					<XIcon aria-hidden="true" />{{ formatMessage(commonMessages.cancelButton) }}
 				</Button>
 				<Button type="colored" color="orange" :disabled="!row" @click="confirm">
@@ -116,3 +122,15 @@ function confirm() {
 }
 defineExpose({ show })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-member-preview {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-cancel-btn {
+	border-color: var(--md-sys-color-outline) !important;
+}
+</style>

@@ -109,7 +109,7 @@ watch(
 </script>
 
 <template>
-	<div class="flex items-center justify-between gap-4">
+	<div class="m3-privacy-card flex items-center justify-between gap-4">
 		<div>
 			<h2 class="m-0 text-lg font-semibold text-contrast">
 				{{ formatMessage(messages.discordRichPresenceTitle) }}
@@ -121,7 +121,7 @@ watch(
 		<Toggle id="disable-discord-rpc" v-model="settings.discord_rpc" />
 	</div>
 
-	<div v-if="adConsentAvailable" class="mt-6">
+	<div v-if="adConsentAvailable" class="m3-privacy-card mt-4">
 		<h2 class="m-0 text-lg font-semibold text-contrast">
 			{{ formatMessage(messages.adsConsentTitle) }}
 		</h2>
@@ -136,12 +136,12 @@ watch(
 		</div>
 	</div>
 
-	<section class="mt-8 border-0 border-t border-solid border-divider pt-6">
+	<section class="m3-privacy-divider mt-6 border-0 border-t border-solid border-divider pt-6">
 		<h2 class="m-0 text-xl font-semibold text-contrast">
 			{{ formatMessage(messages.telemetryTitle) }}
 		</h2>
-		<div class="mt-4 flex flex-col gap-6">
-			<div class="flex items-center justify-between gap-4">
+		<div class="mt-4 flex flex-col gap-4">
+			<div class="m3-privacy-card flex items-center justify-between gap-4">
 				<div>
 					<h3 id="enable-telemetry-label" class="m-0 text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.enableTelemetryTitle) }}
@@ -158,7 +158,7 @@ watch(
 				/>
 			</div>
 
-			<div class="select-none">
+			<div class="m3-privacy-card select-none">
 				<h3 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.installationIdTitle) }}
 				</h3>
@@ -177,3 +177,16 @@ watch(
 		</div>
 	</section>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-privacy-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-privacy-divider {
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+</style>

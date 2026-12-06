@@ -584,11 +584,11 @@ onScopeDispose(clearBaseSource)
 
 		<section>
 			<div class="flex flex-col gap-6">
-				<div class="flex flex-col gap-4">
+				<div class="flex flex-col gap-3">
 					<div
 						v-for="row in availableGlobalRows"
 						:key="row.option"
-						class="flex items-center justify-between gap-6"
+						class="m3-syncing-row-card flex items-center justify-between gap-6"
 					>
 						<div class="flex min-w-0 flex-col gap-1">
 							<h2 class="m-0 text-lg font-semibold text-contrast">
@@ -634,3 +634,12 @@ onScopeDispose(clearBaseSource)
 		</section>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-syncing-row-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

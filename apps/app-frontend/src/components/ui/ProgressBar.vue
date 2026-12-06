@@ -39,4 +39,19 @@ defineProps({
 	height: 100%;
 	transition: width 0.3s ease-out;
 }
+
+html.app-frosted:not(.retro-mode) .progress-bar {
+	background-color: var(--md-sys-color-surface-container-highest);
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+html.app-frosted:not(.retro-mode) .progress-bar__fill {
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.progress-bar__fill {
+		transition: none;
+	}
+}
 </style>

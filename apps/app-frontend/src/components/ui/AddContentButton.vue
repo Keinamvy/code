@@ -49,7 +49,7 @@ const handleSearchContent = async () => {
 					action: handleAddContentFromFile,
 				},
 			]"
-			class="!w-auto !px-2.5 !rounded-xl"
+			class="m3-add-content-menu !w-auto !px-2.5 !rounded-xl"
 		>
 			<DropdownIcon />
 			<template #from_file>
@@ -59,3 +59,9 @@ const handleSearchContent = async () => {
 		</TeleportOverflowMenu>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-add-content-menu {
+	border-radius: 0 var(--md-sys-shape-corner-full, 9999px) var(--md-sys-shape-corner-full, 9999px) 0 !important;
+}
+</style>

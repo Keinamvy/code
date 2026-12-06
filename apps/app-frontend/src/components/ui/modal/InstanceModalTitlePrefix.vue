@@ -10,8 +10,14 @@ defineProps<{
 }>()
 </script>
 <template>
-	<span class="flex items-center gap-2 text-lg font-semibold text-primary">
+	<span class="m3-modal-title-prefix flex items-center gap-2 text-lg font-semibold text-primary">
 		<Avatar :src="getInstanceIconUrl(instance.icon_path)" size="24px" :tint-by="instance.id" />
 		{{ instance.name }} <ChevronRightIcon />
 	</span>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-modal-title-prefix {
+	color: var(--md-sys-color-on-surface);
+}
+</style>

@@ -30,6 +30,7 @@ const emit = defineEmits<{
 
 const { formatMessage } = useVIntl()
 const appTheme = useTheme()
+const isFrosted = computed(() => appTheme.active !== 'retro')
 const { hasLoggedIntoMinecraft, hasLoggedIntoModrinth, showChecklist } = injectOnboardingChecklist()
 const showFriendsList = computed(() => !showChecklist.value || hasLoggedIntoModrinth.value)
 const accounts = ref<InstanceType<typeof AccountsCard> | null>(null)
@@ -41,6 +42,21 @@ const promotionPaddingStyle = computed(() =>
 	props.showAd ? { paddingBottom: `calc(1rem + ${upgradeHeight.value}px)` } : undefined,
 )
 const { showTopFade, showBottomFade, checkScrollState } = useScrollIndicator(scrollViewport)
+const showBottomFadeEffective = computed(() => props.showAd || showBottomFade.value)
+const scrollMaskStyle = computed(() => {
+	if (!isFrosted.value || (!showTopFade.value && !showBottomFadeEffective.value)) {
+		return undefined
+	}
+	const topStop = showTopFade.value ? 'transparent 0, black 1.75rem' : 'black 0'
+	const bottomStop = showBottomFadeEffective.value
+		? 'black calc(100% - 1.75rem), transparent 100%'
+		: 'black 100%'
+	const gradient = `linear-gradient(to bottom, ${topStop}, ${bottomStop})`
+	return {
+		maskImage: gradient,
+		WebkitMaskImage: gradient,
+	}
+})
 
 let removeScrollbarListener: (() => void) | undefined
 
@@ -89,16 +105,23 @@ const messages = defineMessages({
 
 <template>
 	<div
-		class="app-sidebar mt-px relative flex h-[calc(100vh-var(--top-bar-height))] w-[300px] shrink-0 flex-col overflow-visible border-0 border-l-[1px] border-solid border-[--brand-gradient-border] before:pointer-events-none before:absolute before:inset-y-0 before:-left-8 before:w-8 before:content-['']"
-		:class="{
-			'before:shadow-[-15px_0_15px_-15px_rgba(0,0,0,0.1)_inset]': appTheme.advancedRendering,
-		}"
+		class="app-sidebar relative flex h-[calc(100vh-var(--top-bar-height))] w-[300px] shrink-0 flex-col overflow-visible before:pointer-events-none before:absolute before:inset-y-0 before:-left-8 before:w-8 before:content-['']"
+		:class="[
+			isFrosted
+				? 'm3-glass-chrome'
+				: 'mt-px border-0 border-l-[1px] border-solid border-[--brand-gradient-border]',
+			{
+				'before:shadow-[-15px_0_15px_-15px_rgba(0,0,0,0.1)_inset]':
+					!isFrosted && appTheme.advancedRendering,
+			},
+		]"
 	>
 		<div class="relative flex min-h-0 grow shrink flex-col">
 			<div
 				ref="scrollContainer"
 				v-overlay-scrollbars="scrollbarOptions"
 				class="app-sidebar-scrollable relative min-h-0 grow shrink"
+				:style="scrollMaskStyle"
 				data-overlayscrollbars-initialize
 			>
 				<OnboardingChecklist
@@ -114,7 +137,7 @@ const messages = defineMessages({
 				<div class="sidebar-default-content hidden" :class="{ 'sidebar-enabled': visible }">
 					<div
 						v-show="hasLoggedIntoMinecraft"
-						class="p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
+						class="sidebar-section-divider p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
 					>
 						<h3 class="text-base text-primary font-medium m-0">
 							{{ formatMessage(messages.playingAs) }}
@@ -125,7 +148,7 @@ const messages = defineMessages({
 					</div>
 					<div
 						v-show="showFriendsList"
-						class="p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
+						class="sidebar-section-divider p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
 					>
 						<Suspense>
 							<FriendsList
@@ -136,17 +159,19 @@ const messages = defineMessages({
 						</Suspense>
 					</div>
 					<PrideFundraiserBanner
-						class="p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
+						class="sidebar-section-divider p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
 					/>
 					<NewsSidebar :style="promotionPaddingStyle" />
 				</div>
 			</div>
 			<div
+				v-if="!isFrosted"
 				class="sidebar-scroll-fade pointer-events-none absolute inset-x-0 top-0 z-10 h-8 rotate-180 transition-opacity duration-200 motion-reduce:transition-none"
 				:class="showTopFade ? 'opacity-100' : 'opacity-0'"
 				aria-hidden="true"
 			/>
 			<div
+				v-if="!isFrosted"
 				class="sidebar-scroll-fade pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 transition-opacity duration-200 motion-reduce:transition-none"
 				:class="showAd || showBottomFade ? 'opacity-100' : 'opacity-0'"
 				aria-hidden="true"
@@ -173,5 +198,53 @@ const messages = defineMessages({
 
 .sidebar-scroll-fade {
 	background: var(--brand-gradient-fade-out-color);
+}
+
+html.app-frosted:not(.retro-mode) .app-sidebar {
+	background-color: var(--glass-surface-chrome);
+	background-image: linear-gradient(
+		180deg,
+		rgba(var(--glass-tint-rgb), 0.12) 0%,
+		rgba(var(--glass-tint-rgb), 0.04) 100%
+	);
+	border-width: 0 0 0 1px;
+	border-style: solid;
+	border-color: var(--glass-border);
+	--color-button-bg: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-high) 72%,
+		transparent
+	);
+	--surface-4: color-mix(in srgb, var(--md-sys-color-surface-container-high) 72%, transparent);
+	--color-button-bg-hover: color-mix(
+		in srgb,
+		var(--md-sys-color-surface-container-highest) 88%,
+		transparent
+	);
+	--surface-5: var(--md-sys-color-outline-variant);
+	--color-divider: var(--md-sys-color-outline-variant);
+	--color-divider-dark: var(--md-sys-color-outline);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .app-sidebar {
+	background-image: none;
+	background-color: var(--md-sys-color-surface-container-low);
+	--color-button-bg: var(--md-sys-color-surface-container-high);
+	--surface-4: var(--md-sys-color-surface-container-high);
+	--color-button-bg-hover: var(--md-sys-color-surface-container-highest);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .app-sidebar {
+		background-image: none;
+		background-color: var(--md-sys-color-surface-container-low);
+		--color-button-bg: var(--md-sys-color-surface-container-high);
+		--surface-4: var(--md-sys-color-surface-container-high);
+		--color-button-bg-hover: var(--md-sys-color-surface-container-highest);
+	}
+}
+
+html.app-frosted:not(.retro-mode) .sidebar-section-divider {
+	border-color: var(--md-sys-color-outline-variant);
 }
 </style>

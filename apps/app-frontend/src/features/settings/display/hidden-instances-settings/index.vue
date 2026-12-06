@@ -32,7 +32,10 @@ const { getSharedInstanceOwner } = useSharedInstanceOwners(hiddenInstances)
 </script>
 
 <template>
-	<section v-if="auth.user.value" class="mt-8 border-0 border-t border-solid border-divider pt-6">
+	<section
+		v-if="auth.user.value"
+		class="m3-hidden-instances-section mt-8 border-0 border-t border-solid border-divider pt-6"
+	>
 		<h2 class="m-0 text-xl font-semibold text-contrast">
 			{{ formatMessage(messages.title) }}
 		</h2>
@@ -52,3 +55,9 @@ const { getSharedInstanceOwner } = useSharedInstanceOwners(hiddenInstances)
 		</p>
 	</section>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-hidden-instances-section {
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+</style>

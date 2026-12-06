@@ -226,8 +226,8 @@ async function handleCopyAdDetails() {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6">
-		<div class="flex flex-col gap-2.5">
+	<div class="flex flex-col gap-4">
+		<div class="m3-settings-card flex flex-col gap-2.5">
 			<ConfirmModalWrapper
 				ref="clearCacheConfirmModal"
 				:title="formatMessage(messages.clearCacheConfirmTitle)"
@@ -248,7 +248,7 @@ async function handleCopyAdDetails() {
 				{{ formatMessage(messages.appCacheDescription) }}
 			</p>
 		</div>
-		<div class="flex flex-col gap-2.5">
+		<div class="m3-settings-card flex flex-col gap-2.5">
 			<h2 class="m-0 text-lg font-semibold text-contrast">
 				{{ formatMessage(messages.appDatabaseBackupsTitle) }}
 			</h2>
@@ -260,7 +260,7 @@ async function handleCopyAdDetails() {
 				{{ formatMessage(messages.appDatabaseBackupsDescription) }}
 			</p>
 		</div>
-		<div class="flex flex-col gap-2.5">
+		<div class="m3-settings-card flex flex-col gap-2.5">
 			<h2 class="m-0 text-lg font-semibold text-contrast">
 				{{ formatMessage(messages.debugInfoTitle) }}
 			</h2>
@@ -283,7 +283,7 @@ async function handleCopyAdDetails() {
 				{{ formatMessage(messages.debugInfoDescription) }}
 			</p>
 		</div>
-		<div class="flex flex-col gap-2.5">
+		<div class="m3-settings-card flex flex-col gap-2.5">
 			<h2 class="m-0 text-lg font-semibold text-contrast">
 				{{ formatMessage(messages.reportAdTitle) }}
 			</h2>
@@ -316,7 +316,7 @@ async function handleCopyAdDetails() {
 				</IntlFormatted>
 			</p>
 		</div>
-		<div class="flex items-center justify-between gap-4">
+		<div class="m3-settings-card flex items-center justify-between gap-4">
 			<div>
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.alwaysShowCopyDetailsTitle) }}
@@ -335,3 +335,12 @@ async function handleCopyAdDetails() {
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

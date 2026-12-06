@@ -1,5 +1,5 @@
 <template>
-	<PageHeader :title="instance.name">
+	<PageHeader class="m3-instance-page-header" :title="instance.name">
 		<template #leading>
 			<Avatar
 				:src="iconSrc"
@@ -18,7 +18,7 @@
 				v-if="instance.launch_blocked"
 				:icon="LockIcon"
 				aria-label="Locked instance information"
-				class="!border-orange !bg-highlight-orange !text-orange"
+				class="m3-instance-badge--locked !border-orange !bg-highlight-orange !text-orange"
 			>
 				Locked
 			</PageHeaderBadgeItem>
@@ -26,7 +26,7 @@
 				v-else
 				:tooltip="sharedInstanceTooltip"
 				aria-label="Shared instance information"
-				class="!border-blue !bg-highlight-blue !text-blue"
+				class="m3-instance-badge--shared !border-blue !bg-highlight-blue !text-blue"
 			>
 				Shared
 				<UnknownIcon class="block size-4 shrink-0 text-current" aria-hidden="true" />
@@ -429,3 +429,40 @@ const moreActions = computed<ButtonMenuOption[]>(() => {
 	return actions
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-instance-page-header {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+html.app-frosted:not(.retro-mode) .m3-instance-badge--locked {
+	background-color: color-mix(
+		in srgb,
+		var(--color-orange) 16%,
+		var(--md-sys-color-surface-container-high)
+	) !important;
+	border-color: color-mix(
+		in srgb,
+		var(--color-orange) 45%,
+		var(--md-sys-color-outline-variant)
+	) !important;
+	color: var(--color-orange) !important;
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+html.app-frosted:not(.retro-mode) .m3-instance-badge--shared {
+	background-color: color-mix(
+		in srgb,
+		var(--color-blue) 16%,
+		var(--md-sys-color-surface-container-high)
+	) !important;
+	border-color: color-mix(
+		in srgb,
+		var(--color-blue) 45%,
+		var(--md-sys-color-outline-variant)
+	) !important;
+	color: var(--color-blue) !important;
+	border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+</style>

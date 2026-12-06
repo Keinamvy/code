@@ -308,7 +308,7 @@ const messages = defineMessages({
 						:icon-only="false"
 						type="quiet"
 						interaction="none"
-						class="m-0 !h-auto cursor-pointer appearance-none border-none bg-transparent !p-0 transition-transform group-active:scale-95"
+						class="m3-instance-icon-trigger m-0 !h-auto cursor-pointer appearance-none border-none bg-transparent !p-0 transition-transform group-active:scale-95 motion-reduce:transition-none motion-reduce:transform-none"
 						:options="[
 							{
 								id: 'select',
@@ -332,13 +332,13 @@ const messages = defineMessages({
 						<Avatar
 							:src="getInstanceIconUrl(icon)"
 							size="108px"
-							class="transition-[filter] group-hover:brightness-75"
+							class="transition-[filter] group-hover:brightness-75 motion-reduce:transition-none"
 							:tint-by="instance.id"
 							no-shadow
 							pad-transparent-corners
 						/>
 						<div
-							class="absolute top-0 h-full w-full flex items-center justify-center opacity-0 transition-all group-hover:opacity-100"
+							class="absolute top-0 h-full w-full flex items-center justify-center opacity-0 transition-all group-hover:opacity-100 motion-reduce:transition-none"
 						>
 							<EditIcon aria-hidden="true" class="h-10 w-10 text-white opacity-70" />
 						</div>
@@ -368,7 +368,7 @@ const messages = defineMessages({
 			/>
 		</div>
 		<template v-if="instance.install_stage == 'installed'">
-			<div class="flex flex-col gap-2.5 mt-6">
+			<div class="m3-settings-section flex flex-col gap-2.5 mt-6">
 				<h2 id="duplicate-instance-label" class="m-0 text-lg font-semibold text-contrast block">
 					{{ formatMessage(messages.duplicateInstance) }}
 				</h2>
@@ -386,7 +386,7 @@ const messages = defineMessages({
 				</p>
 			</div>
 		</template>
-		<div class="flex flex-col gap-2.5 mt-6">
+		<div class="m3-settings-section flex flex-col gap-2.5 mt-6">
 			<h2 class="m-0 text-lg font-semibold text-contrast block">
 				{{ formatMessage(messages.updateChannel) }}
 			</h2>
@@ -403,7 +403,7 @@ const messages = defineMessages({
 			</p>
 		</div>
 
-		<div class="flex flex-col gap-2.5 mt-6">
+		<div class="m3-settings-section m3-settings-section--danger flex flex-col gap-2.5 mt-6">
 			<h2 id="delete-instance-label" class="m-0 text-lg font-semibold text-contrast block">
 				{{ formatMessage(messages.deleteInstance) }}
 			</h2>
@@ -415,7 +415,7 @@ const messages = defineMessages({
 				class="w-fit"
 				@click="deleteConfirmModal.show()"
 			>
-				<SpinnerIcon v-if="removing" class="animate-spin" />
+				<SpinnerIcon v-if="removing" class="animate-spin motion-reduce:animate-none" />
 				<TrashIcon v-else />
 				{{
 					removing
@@ -432,5 +432,20 @@ const messages = defineMessages({
 <style scoped lang="scss">
 .hovering-icon-shadow {
 	box-shadow: var(--shadow-inset-sm), var(--shadow-raised);
+}
+
+html.app-frosted:not(.retro-mode) .m3-instance-icon-trigger {
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-settings-section {
+	padding: 1rem 1.125rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-settings-section--danger {
+	border-color: color-mix(in srgb, var(--color-red) 35%, var(--md-sys-color-outline-variant));
 }
 </style>

@@ -58,7 +58,7 @@ function updateAdPosition() {
 	<a
 		ref="upgradeLink"
 		href="https://modrinth.plus?app"
-		class="absolute bottom-[250px] w-full flex justify-center items-center gap-1 px-4 py-3 text-purple font-medium hover:underline z-10"
+		class="promotion-upgrade-link absolute bottom-[250px] w-full flex justify-center items-center gap-1 px-4 py-3 text-purple font-medium hover:underline z-10"
 		target="_blank"
 	>
 		<ArrowBigUpDashIcon class="text-2xl" />
@@ -66,7 +66,7 @@ function updateAdPosition() {
 	</a>
 	<div
 		ref="adsWrapper"
-		class="ad-parent relative flex w-full justify-center cursor-pointer bg-surface-1"
+		class="promotion-ad-slot ad-parent relative flex w-full justify-center cursor-pointer bg-surface-1"
 	>
 		<a
 			href="https://modrinth.com/hosting?from=app-placeholder"
@@ -86,3 +86,31 @@ function updateAdPosition() {
 		</a>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .promotion-upgrade-link {
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+	background-color: var(--glass-surface-chrome);
+	backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .promotion-upgrade-link {
+	background-color: var(--md-sys-color-surface-container-low);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .promotion-upgrade-link {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+html.app-frosted:not(.retro-mode) .promotion-ad-slot {
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+	background-color: var(--md-sys-color-surface-container-low);
+}
+</style>

@@ -18,7 +18,7 @@
 				/>
 			</template>
 			<template v-else>
-				<div class="flex flex-col gap-1 rounded-2xl bg-button-bg p-4">
+				<div class="m3-relink-preview flex flex-col gap-1 rounded-2xl bg-button-bg p-4">
 					<span class="text-lg font-semibold text-contrast">{{ preview.name }}</span>
 					<span class="text-secondary">
 						{{
@@ -68,7 +68,10 @@
 						:disabled="!input.trim() || previewMutation.isPending.value"
 						@click="findSharedInstance"
 					>
-						<SpinnerIcon v-if="previewMutation.isPending.value" class="animate-spin" />
+						<SpinnerIcon
+							v-if="previewMutation.isPending.value"
+							class="animate-spin motion-reduce:animate-none"
+						/>
 						<SearchIcon v-else />
 						{{ formatMessage(messages.findButton) }}
 					</Button>
@@ -88,7 +91,10 @@
 						:disabled="!!preview.blocker || relinkMutation.isPending.value"
 						@click="confirmRelink"
 					>
-						<SpinnerIcon v-if="relinkMutation.isPending.value" class="animate-spin" />
+						<SpinnerIcon
+							v-if="relinkMutation.isPending.value"
+							class="animate-spin motion-reduce:animate-none"
+						/>
 						<LinkIcon v-else />
 						{{ formatMessage(messages.relinkButton) }}
 					</Button>
@@ -260,3 +266,11 @@ const messages = defineMessages({
 	},
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-relink-preview {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

@@ -208,7 +208,7 @@ defineExpose({ confirmChange, confirmDelete, confirmDesync })
 				<div
 					v-for="item in items"
 					:key="item.id"
-					class="rounded-xl border border-solid border-surface-4 bg-surface-2 p-4"
+					class="m3-synced-item-card rounded-xl border border-solid border-surface-4 bg-surface-2 p-4"
 				>
 					<ContentCardItem
 						:project="
@@ -298,3 +298,11 @@ defineExpose({ confirmChange, confirmDelete, confirmDesync })
 		</template>
 	</NewModal>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-synced-item-card {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

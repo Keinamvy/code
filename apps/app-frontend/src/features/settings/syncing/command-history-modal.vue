@@ -122,4 +122,24 @@ defineExpose({ show })
 .command-history-editor.ace-modrinth.ace_multiselect .ace_selection.ace_start {
 	box-shadow: 0 0 3px 0 var(--surface-2);
 }
+
+html.app-frosted:not(.retro-mode) .command-history-editor.ace-modrinth {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+
+html.app-frosted:not(.retro-mode) .command-history-editor.ace-modrinth .ace_gutter {
+	background: var(--md-sys-color-surface-container);
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+html.app-frosted:not(.retro-mode)
+	.command-history-editor.ace-modrinth
+	.ace_marker-layer
+	.ace_active-line {
+	background: var(--md-sys-color-surface-container-high);
+}
+
+html.app-frosted:not(.retro-mode) .command-history-editor.ace-modrinth .ace_gutter-active-line {
+	background-color: var(--md-sys-color-surface-container-high);
+}
 </style>

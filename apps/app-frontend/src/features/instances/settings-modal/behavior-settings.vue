@@ -127,7 +127,11 @@ async function setTabVisible(tab: InstanceTab, visible: boolean) {
 		</p>
 
 		<div class="flex flex-col gap-4">
-			<div v-for="row in rows" :key="row.tab" class="flex items-center justify-between gap-6">
+			<div
+				v-for="row in rows"
+				:key="row.tab"
+				class="m3-settings-row flex items-center justify-between gap-6"
+			>
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages[row.title]) }}
 				</h2>
@@ -143,3 +147,12 @@ async function setTabVisible(tab: InstanceTab, visible: boolean) {
 		</div>
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-settings-row {
+	padding: 1rem 1.125rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>

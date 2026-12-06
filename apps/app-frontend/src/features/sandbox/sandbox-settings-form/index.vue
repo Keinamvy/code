@@ -182,7 +182,11 @@ onBeforeUnmount(() => clearTimeout(copiedResetTimeout))
 <template>
 	<div class="flex flex-col gap-6">
 		<div class="flex flex-col gap-4">
-			<Admonition type="info" class="transition-opacity" :class="{ 'opacity-60': disabled }">
+			<Admonition
+				type="info"
+				class="transition-opacity motion-reduce:transition-none"
+				:class="{ 'opacity-60': disabled }"
+			>
 				<p class="m-0 leading-6">
 					<IntlFormatted :message-id="messages.info">
 						<template #link="{ children }">
@@ -204,7 +208,7 @@ onBeforeUnmount(() => clearTimeout(copiedResetTimeout))
 				:body="formatMessage(messages.unavailable, { reason: unavailableReason })"
 			/>
 			<div
-				class="flex items-center justify-between gap-4 transition-opacity"
+				class="m3-sandbox-card flex items-center justify-between gap-4 transition-opacity motion-reduce:transition-none"
 				:class="{ 'opacity-60': disabled }"
 				:inert="disabled"
 			>
@@ -227,20 +231,20 @@ onBeforeUnmount(() => clearTimeout(copiedResetTimeout))
 				/>
 			</div>
 		</div>
-		<div class="border-0 border-t border-solid border-surface-5 pt-6">
+		<div class="m3-sandbox-divider border-0 border-t border-solid border-surface-5 pt-6">
 			<div
-				class="transition-opacity"
+				class="transition-opacity motion-reduce:transition-none"
 				:class="{ 'opacity-60': disabled || !sandboxed }"
 				:inert="disabled || !sandboxed"
 			>
 				<h2 class="m-0 text-xl font-semibold text-contrast">
 					{{ formatMessage(messages.settingsTitle) }}
 				</h2>
-				<div class="mt-4 flex flex-col gap-6">
+				<div class="mt-4 flex flex-col gap-4">
 					<div
 						v-for="option in permissionOptions"
 						:key="option.key"
-						class="flex items-center justify-between gap-4"
+						class="m3-sandbox-card flex items-center justify-between gap-4"
 					>
 						<div class="flex min-w-0 flex-col gap-1">
 							<label :for="`${id}-${option.key}`" class="text-lg font-semibold text-contrast">
@@ -258,7 +262,7 @@ onBeforeUnmount(() => clearTimeout(copiedResetTimeout))
 							@update:model-value="(value) => update(option.key, value)"
 						/>
 					</div>
-					<div class="flex flex-col gap-2.5">
+					<div class="m3-sandbox-card flex flex-col gap-2.5">
 						<div class="flex min-w-0 flex-col gap-1">
 							<h3 class="m-0 text-lg font-semibold text-contrast">
 								{{ formatMessage(messages.folders) }}
@@ -338,3 +342,16 @@ onBeforeUnmount(() => clearTimeout(copiedResetTimeout))
 		<DisableSandboxModal ref="disableModal" @confirm="update('mode', 'never')" />
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-sandbox-card {
+	padding: 1rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+
+html.app-frosted:not(.retro-mode) .m3-sandbox-divider {
+	border-top-color: var(--md-sys-color-outline-variant);
+}
+</style>

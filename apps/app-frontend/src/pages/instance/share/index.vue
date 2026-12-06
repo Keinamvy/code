@@ -53,7 +53,11 @@
 			:description="formatMessage(messages.unableToConnectDescription)"
 		/>
 
-		<div v-else-if="membersTableLoading" class="h-64" aria-hidden="true" />
+		<div
+			v-else-if="membersTableLoading"
+			class="m3-share-loading h-64 rounded-2xl"
+			aria-hidden="true"
+		/>
 
 		<SharedInstanceMembersTable v-else-if="showMembersTable" />
 
@@ -476,3 +480,11 @@ watch(
 	{ immediate: true, flush: 'post' },
 )
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-share-loading {
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+}
+</style>

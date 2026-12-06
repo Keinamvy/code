@@ -1595,7 +1595,7 @@ onBeforeUnmount(() => {
 						>
 							<template v-if="group.customGroupId" #actions="{ startEditing }">
 								<div
-									class="flex shrink-0 items-center opacity-0 transition-opacity duration-250 group-hover/header:opacity-100 focus-within:opacity-100"
+									class="flex shrink-0 items-center opacity-0 transition-opacity duration-250 motion-reduce:transition-none group-hover/header:opacity-100 focus-within:opacity-100"
 								>
 									<IconButton
 										v-tooltip="formatMessage(messages.editGroup)"
@@ -1625,7 +1625,7 @@ onBeforeUnmount(() => {
 						<DragOverlay :drop-animation="null">
 							<div
 								v-if="activeDraggedScreenshot"
-								class="w-full transition-all duration-150 ease-out"
+								class="w-full transition-all duration-150 ease-out motion-reduce:transition-none"
 								:class="isGathering ? 'scale-[0.975]' : 'scale-100'"
 							>
 								<ScreenshotDragPreview

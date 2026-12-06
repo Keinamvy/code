@@ -12,13 +12,14 @@
 				<DownloadIcon />
 			</IconButton>
 		</div>
-		<div v-if="offline" class="flex items-center gap-1">
+		<div v-if="offline" class="action-bar-offline flex items-center gap-1.5">
 			<UnplugIcon class="text-secondary" />
 			<span class="text-sm text-contrast"> {{ formatMessage(messages.offline) }} </span>
 		</div>
 		<AppUpdateButton />
 		<div
-			class="flex border-solid border-surface-5 text-sm font-medium items-center gap-2 py-1.5 px-3 rounded-xl border"
+			class="action-bar-status-pill flex border-solid border-surface-5 text-sm font-medium items-center gap-2 py-1.5 px-3 rounded-xl border"
+			:class="{ 'is-running': !!selectedProcess }"
 		>
 			<template v-if="selectedProcess">
 				<OnlineIndicatorIcon />
@@ -58,7 +59,7 @@
 								<div
 									v-for="process in currentProcesses"
 									:key="process.uuid"
-									class="flex w-full items-center gap-2 rounded-xl bg-surface-4 p-2 text-sm"
+									class="action-bar-process-card flex w-full items-center gap-2 rounded-xl bg-surface-4 p-2 text-sm"
 								>
 									<button
 										v-tooltip.left="
@@ -81,14 +82,16 @@
 									</button>
 									<button
 										v-tooltip="formatMessage(messages.stopInstance)"
-										class="active:scale-95 flex"
+										:aria-label="formatMessage(messages.stopInstance)"
+										class="action-bar-icon-btn active:scale-95 flex"
 										@click.stop="stop(process)"
 									>
 										<StopCircleIcon class="text-red size-5" />
 									</button>
 									<button
 										v-tooltip="formatMessage(messages.viewLogs)"
-										class="active:scale-95 flex"
+										:aria-label="formatMessage(messages.viewLogs)"
+										class="action-bar-icon-btn active:scale-95 flex"
 										@click.stop="goToTerminal(process.instance.id)"
 									>
 										<TerminalSquareIcon class="text-secondary size-5" />
@@ -100,14 +103,16 @@
 				</div>
 				<button
 					v-tooltip="formatMessage(messages.stopInstance)"
-					class="active:scale-95 flex"
+					:aria-label="formatMessage(messages.stopInstance)"
+					class="action-bar-icon-btn active:scale-95 flex"
 					@click="stop(selectedProcess)"
 				>
 					<StopCircleIcon class="text-red size-5" />
 				</button>
 				<button
 					v-tooltip="formatMessage(messages.viewLogs)"
-					class="active:scale-95 flex"
+					:aria-label="formatMessage(messages.viewLogs)"
+					class="action-bar-icon-btn active:scale-95 flex"
 					@click="goToTerminal()"
 				>
 					<TerminalSquareIcon class="text-secondary size-5" />
@@ -512,3 +517,56 @@ onBeforeUnmount(() => {
 	window.removeEventListener('online', handleOnline)
 })
 </script>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .action-bar-offline {
+	border-radius: 9999px;
+	padding: 0.25rem 0.625rem;
+	border: 1px solid var(--glass-border);
+	background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 65%, transparent);
+}
+
+html.app-frosted:not(.retro-mode) .action-bar-status-pill {
+	border-radius: 9999px;
+	border-color: var(--glass-border);
+	background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 62%, transparent);
+	padding-block: 0.25rem;
+	min-height: 2rem;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease;
+}
+
+html.app-frosted:not(.retro-mode) .action-bar-status-pill.is-running {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary-container) 45%,
+		var(--md-sys-color-surface-container-high)
+	);
+	border-color: color-mix(in srgb, var(--md-sys-color-primary) 32%, var(--glass-border));
+}
+
+html.app-frosted:not(.retro-mode) .action-bar-icon-btn {
+	border-radius: 9999px;
+	padding: 0.125rem;
+	transition: background-color 150ms ease;
+}
+
+html.app-frosted:not(.retro-mode) .action-bar-icon-btn:hover,
+html.app-frosted:not(.retro-mode) .action-bar-icon-btn:focus-visible {
+	background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+}
+
+html.app-frosted:not(.retro-mode) .action-bar-process-card {
+	background-color: var(--md-sys-color-surface-container-high);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .action-bar-status-pill,
+	html.app-frosted:not(.retro-mode) .action-bar-icon-btn {
+		transition: none;
+	}
+}
+</style>

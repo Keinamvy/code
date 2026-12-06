@@ -40,11 +40,11 @@ const versionRef = ref<HTMLElement | null>(null)
 
 <template>
 	<div
-		class="relative flex w-full min-w-0 select-none overflow-clip border border-solid bg-surface-3 text-left transition-[background-color,border-color,filter]"
+		class="m3-library-card-view relative flex w-full min-w-0 select-none overflow-clip border border-solid bg-surface-3 text-left transition-[background-color,border-color,filter]"
 		:class="{
 			'flex-row items-center justify-start gap-2.5 rounded-xl p-2.5': compactMode,
 			'flex-col items-start justify-end gap-3 rounded-[20px] p-3': !compactMode,
-			'[border-color:color-mix(in_srgb,var(--color-text-primary)_40%,transparent)] brightness-110':
+			'm3-library-card-selected [border-color:color-mix(in_srgb,var(--color-text-primary)_40%,transparent)] brightness-110':
 				selected,
 			'border-surface-4': !selected,
 		}"
@@ -53,7 +53,7 @@ const versionRef = ref<HTMLElement | null>(null)
 			class="relative flex shrink-0 items-center max-w-full overflow-clip"
 			:class="[
 				compactMode ? 'size-10 rounded-lg' : 'aspect-square min-w-full rounded-2xl',
-				{ 'bg-surface-1': dimmed },
+				{ 'm3-library-card-icon-dimmed bg-surface-1': dimmed },
 			]"
 		>
 			<Avatar
@@ -99,3 +99,94 @@ const versionRef = ref<HTMLElement | null>(null)
 		<slot name="overlay" :compact="compactMode" />
 	</div>
 </template>
+
+<style scoped>
+html.app-frosted:not(.retro-mode) .m3-library-card-view {
+	background-color: var(--glass-surface-card);
+	border-color: var(--glass-border);
+	box-shadow: var(--glass-specular), var(--shadow-card);
+	backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	-webkit-backdrop-filter: blur(var(--glass-card-blur)) saturate(1.25);
+	transition:
+		background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+		transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.app-frosted:not(.retro-mode) .m3-library-card-view:hover {
+	background-color: var(--glass-surface-card-hover);
+	border-color: var(--md-sys-color-outline);
+}
+
+html.app-frosted:not(.retro-mode) .m3-library-card-view.m3-library-card-selected {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary-container) 48%,
+		var(--glass-surface-card-hover)
+	);
+	border-color: var(--md-sys-color-primary);
+	box-shadow:
+		0 0 0 1px var(--md-sys-color-primary),
+		var(--glass-specular),
+		var(--shadow-card);
+	filter: none;
+}
+
+html.app-frosted:not(.retro-mode) .m3-library-card-icon-dimmed {
+	background-color: var(--md-sys-color-surface-container-low);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-library-card-view {
+	background-color: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-library-card-view:hover {
+	background-color: var(--md-sys-color-surface-container-high);
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode)
+	.m3-library-card-view.m3-library-card-selected {
+	background-color: color-mix(
+		in srgb,
+		var(--md-sys-color-primary-container) 36%,
+		var(--md-sys-color-surface-container-high)
+	);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-library-card-view {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-library-card-view:hover {
+		background-color: var(--md-sys-color-surface-container-high);
+	}
+
+	html.app-frosted:not(.retro-mode) .m3-library-card-view.m3-library-card-selected {
+		background-color: color-mix(
+			in srgb,
+			var(--md-sys-color-primary-container) 36%,
+			var(--md-sys-color-surface-container-high)
+		);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.app-frosted:not(.retro-mode) .m3-library-card-view:hover {
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-library-card-view {
+		transition: none;
+		transform: none;
+	}
+}
+</style>

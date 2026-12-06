@@ -337,8 +337,159 @@ provideFileManager({
 
 <template>
 	<ReadyTransition :pending="firstPaintPending">
-		<div>
+		<div class="m3-files-page">
 			<FilePageLayout :show-refresh-button="true" />
 		</div>
 	</ReadyTransition>
 </template>
+
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-files-page {
+	:deep(header) {
+		padding: 0.75rem 1rem;
+		border-radius: var(--md-sys-shape-corner-large, 1rem);
+		background-color: var(--glass-surface-chrome);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--glass-specular);
+		backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+		-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+	}
+
+	:deep(header nav button.bg-surface-4) {
+		background-color: var(--md-sys-color-surface-container-high);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-full, 9999px);
+	}
+
+	:deep(.border-surface-4.rounded-\[20px\]) {
+		background-color: var(--md-sys-color-surface-container);
+		border-color: var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		box-shadow: var(--shadow-card);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep(.sticky.top-0.z-10) {
+		background-color: var(--md-sys-color-surface-container-high);
+		border-bottom: 1px solid var(--md-sys-color-outline-variant);
+		border-top-left-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		border-top-right-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+
+		&.shadow-md {
+			border-radius: 0;
+			background-color: var(--glass-surface-chrome);
+			border-color: var(--glass-border);
+			box-shadow: var(--glass-specular), var(--shadow-card);
+			backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+			-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
+
+			&::before {
+				display: none;
+			}
+		}
+	}
+
+	:deep(li[data-file-path]) {
+		border-top-color: var(--md-sys-color-outline-variant);
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+
+		&.bg-surface-2 {
+			background-color: var(--md-sys-color-surface-container);
+		}
+
+		&.bg-surface-1\.5 {
+			background-color: var(--md-sys-color-surface-container-low);
+		}
+
+		&.bg-surface-2\.5 {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+
+		&.cursor-pointer:hover {
+			background-color: var(--md-sys-color-surface-container-high);
+		}
+	}
+
+	:deep(li[data-file-path].rounded-b-\[20px\]) {
+		border-bottom-left-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		border-bottom-right-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	}
+
+	:deep(.bg-surface-2.rounded-b-\[20px\]) {
+		background-color: var(--md-sys-color-surface-container);
+		border-bottom-left-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+		border-bottom-right-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+	}
+
+	:deep(.ace-modrinth),
+	:deep(.bg-bg-raised) {
+		background-color: var(--md-sys-color-surface-container-lowest);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	:deep(.ace-modrinth .ace_gutter) {
+		background-color: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	:deep(.ace-modrinth .ace_active-line) {
+		background-color: var(--md-sys-color-surface-container);
+	}
+
+	:deep(.absolute.right-3.top-3) {
+		background-color: var(--glass-surface-elevated);
+		border-color: var(--glass-border);
+		border-radius: var(--md-sys-shape-corner-large, 1rem);
+		box-shadow: var(--glass-specular), var(--shadow-floating);
+		backdrop-filter: blur(calc(var(--glass-blur) * 1.15)) saturate(1.25);
+		-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.15)) saturate(1.25);
+	}
+}
+
+html.app-frosted.app-frosted-opaque:not(.retro-mode) .m3-files-page {
+	:deep(header),
+	:deep(.sticky.top-0.z-10.shadow-md) {
+		background-color: var(--md-sys-color-surface-container-low);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	:deep(.absolute.right-3.top-3) {
+		background-color: var(--md-sys-color-surface-container-high);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-files-page {
+		:deep(header),
+		:deep(.sticky.top-0.z-10.shadow-md) {
+			background-color: var(--md-sys-color-surface-container-low);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		:deep(.absolute.right-3.top-3) {
+			background-color: var(--md-sys-color-surface-container-high);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.app-frosted:not(.retro-mode) .m3-files-page {
+		:deep(.sticky.top-0.z-10),
+		:deep(li[data-file-path]) {
+			transition: none !important;
+		}
+
+		:deep(.breadcrumbs-scroll),
+		:deep(.animate-spin) {
+			animation: none !important;
+		}
+	}
+}
+</style>

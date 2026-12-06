@@ -37,7 +37,9 @@ const instanceLink = computed(() => {
 </script>
 
 <template>
-	<div class="flex justify-between items-center border-0 border-b border-solid border-divider pb-4">
+	<div
+		class="m3-instance-indicator flex justify-between items-center border-0 border-b border-solid border-divider pb-4"
+	>
 		<router-link :to="instanceLink" tabindex="-1" class="flex flex-col gap-4 text-primary">
 			<span class="flex items-center gap-2">
 				<Avatar
@@ -64,4 +66,11 @@ const instanceLink = computed(() => {
 	</div>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+html.app-frosted:not(.retro-mode) .m3-instance-indicator {
+	padding: 1rem 1.25rem;
+	background-color: var(--md-sys-color-surface-container);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large, 1rem);
+}
+</style>
