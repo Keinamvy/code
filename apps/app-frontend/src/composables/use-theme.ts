@@ -1,12 +1,12 @@
 import { prepareThemeColorTransition } from '@modrinth/ui'
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, readonly, ref, watch } from 'vue'
 
 export const THEME_OPTIONS = ['dark', 'light', 'oled', 'retro', 'system'] as const
 export const DARK_THEMES = ['dark', 'oled', 'retro'] as const
 
 export type ColorTheme = (typeof THEME_OPTIONS)[number]
 export type DarkTheme = (typeof DARK_THEMES)[number]
-type Theme = Exclude<ColorTheme, 'system'>
+export type ActiveTheme = Exclude<ColorTheme, 'system'>
 type NativeTheme = 'light' | 'dark'
 
 const PREFERRED_THEME_KEY = 'modrinth-theme'
@@ -53,8 +53,11 @@ const preferredDark = ref<DarkTheme>(loadPreferredDarkTheme())
 const advancedRendering = ref(true)
 const syncAcrossDevices = ref(false)
 const nativeThemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
+const reducedTransparencyQuery = window.matchMedia('(prefers-reduced-transparency: reduce)')
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 const native = ref<NativeTheme>(nativeThemeQuery.matches ? 'dark' : 'light')
-const active = computed<Theme>(() => {
+const reducedTransparency = ref(reducedTransparencyQuery.matches)
+const active = computed<ActiveTheme>(() => {
 	if (preferred.value !== 'system') {
 		return preferred.value
 	}
@@ -65,6 +68,27 @@ const active = computed<Theme>(() => {
 nativeThemeQuery.addEventListener('change', (event) => {
 	native.value = event.matches ? 'dark' : 'light'
 })
+
+reducedTransparencyQuery.addEventListener('change', (event) => {
+	reducedTransparency.value = event.matches
+})
+
+export function syncFrostedDocumentClasses(
+	currentTheme: ActiveTheme,
+	isAdvancedRendering: boolean,
+	isReducedTransparency: boolean,
+): void {
+	if (typeof document === 'undefined') return
+
+	const html = document.documentElement
+	const isFrosted = currentTheme !== 'retro'
+	const isOpaque = isFrosted && (!isAdvancedRendering || isReducedTransparency)
+
+	html.classList.toggle('app-frosted', isFrosted)
+	html.classList.toggle('app-frosted-opaque', isOpaque)
+}
+
+export const prefersReducedTransparency = readonly(reducedTransparency)
 
 watch(preferred, (selectedTheme) => {
 	if (isDarkTheme(selectedTheme)) {
@@ -95,7 +119,7 @@ watch(preferredDark, (theme) => {
 watch(
 	active,
 	(theme, previousTheme) => {
-		if (previousTheme && previousTheme !== theme) {
+		if (previousTheme && previousTheme !== theme && !reducedMotionQuery.matches) {
 			prepareThemeColorTransition()
 		}
 
@@ -104,6 +128,14 @@ watch(
 			html.classList.remove(`${option}-mode`)
 		}
 		html.classList.add(`${theme}-mode`)
+	},
+	{ immediate: true },
+)
+
+watch(
+	[active, advancedRendering, reducedTransparency],
+	([currentTheme, isAdvancedRendering, isReducedTransparency]) => {
+		syncFrostedDocumentClasses(currentTheme, isAdvancedRendering, isReducedTransparency)
 	},
 	{ immediate: true },
 )

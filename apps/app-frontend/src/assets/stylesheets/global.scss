@@ -237,3 +237,66 @@ textarea {
 		opacity: 0.6;
 	}
 }
+
+html.app-frosted:not(.retro-mode) {
+	--color-text: var(--md-sys-color-on-surface);
+	--color-button-text: var(--md-sys-color-on-surface-variant);
+	--color-button-text-active: var(--md-sys-color-on-surface);
+	--color-focus-ring: var(--md-sys-color-primary);
+	--color-scrollbar: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 34%, transparent);
+	--color-scrollbar-hover: color-mix(
+		in srgb,
+		var(--md-sys-color-on-surface-variant) 56%,
+		transparent
+	);
+	--medal-promotion-bg: var(--md-sys-color-surface-container-lowest);
+	--medal-promotion-bg-orange: color-mix(
+		in srgb,
+		var(--md-sys-color-tertiary-container) 45%,
+		transparent
+	);
+	--medal-promotion-text-orange: var(--md-sys-color-tertiary);
+	--medal-promotion-bg-gradient: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--md-sys-color-tertiary) 15%, transparent),
+		transparent 100%
+	);
+}
+
+:where(html.app-frosted:not(.retro-mode)) * {
+	scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+:where(html.app-frosted:not(.retro-mode)) *::-webkit-scrollbar-thumb:hover {
+	background-color: var(--color-scrollbar-hover);
+}
+
+:where(html.app-frosted:not(.retro-mode)) *::selection {
+	background-color: color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
+	color: var(--md-sys-color-on-surface);
+}
+
+:where(html.app-frosted:not(.retro-mode)) input,
+:where(html.app-frosted:not(.retro-mode)) textarea {
+	background: var(--md-sys-color-surface-container-highest);
+	color: var(--md-sys-color-on-surface);
+	caret-color: var(--md-sys-color-primary);
+
+	&:focus,
+	&:focus-visible {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	&::placeholder {
+		color: var(--md-sys-color-on-surface-variant);
+		opacity: 0.72;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*::-webkit-scrollbar,
+	input,
+	textarea {
+		transition: none;
+	}
+}

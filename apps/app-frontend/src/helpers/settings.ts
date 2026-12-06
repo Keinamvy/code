@@ -33,6 +33,26 @@ Memorysettings {
 
 */
 
+export type DynamicColorMode = 'auto' | 'custom' | 'brand'
+
+export type AppAppearanceSettings = {
+	background_image_path: string | null
+	background_blur: number
+	glass_opacity: number
+	background_dim: number
+	dynamic_color_mode: DynamicColorMode
+	custom_accent_color: string | null
+}
+
+export const DEFAULT_APPEARANCE_SETTINGS: AppAppearanceSettings = {
+	background_image_path: null,
+	background_blur: 20,
+	glass_opacity: 0.72,
+	background_dim: 0.45,
+	dynamic_color_mode: 'auto',
+	custom_accent_color: null,
+}
+
 export type AppSettings = {
 	max_concurrent_downloads: number
 	max_concurrent_writes: number
@@ -79,6 +99,7 @@ export type AppSettings = {
 	skip_non_essential_warnings: boolean
 	hooks: Hooks
 	sandbox: SandboxSettings
+	appearance: AppAppearanceSettings
 
 	custom_dir?: string | null
 	prev_custom_dir?: string | null
@@ -140,4 +161,12 @@ export async function set(settings: AppSettings) {
 
 export async function cancel_directory_change(): Promise<void> {
 	return await invoke('plugin:settings|cancel_directory_change')
+}
+
+export async function setBackgroundImage(sourcePath: string): Promise<string> {
+	return await invoke('plugin:settings|settings_set_background_image', { sourcePath })
+}
+
+export async function clearBackgroundImage(): Promise<void> {
+	return await invoke('plugin:settings|settings_clear_background_image')
 }

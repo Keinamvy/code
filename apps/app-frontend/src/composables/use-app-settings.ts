@@ -1,5 +1,7 @@
 import { reactive, ref } from 'vue'
 
+import { type AppAppearanceSettings, DEFAULT_APPEARANCE_SETTINGS } from '@/helpers/settings.ts'
+
 export const DEFAULT_FEATURE_FLAGS = {
 	project_background: false,
 	page_path: false,
@@ -19,6 +21,8 @@ type FeatureFlags = Record<FeatureFlag, boolean>
 const syncBehaviorAcrossDevices = ref(false)
 const syncFeaturesAcrossDevices = ref(false)
 const featureFlags = reactive<FeatureFlags>({ ...DEFAULT_FEATURE_FLAGS })
+const appearance = reactive<AppAppearanceSettings>({ ...DEFAULT_APPEARANCE_SETTINGS })
+const hasPendingAppearanceEdit = ref(false)
 
 function setBehaviorSyncAcrossDevices(enabled: boolean): void {
 	syncBehaviorAcrossDevices.value = enabled
@@ -58,6 +62,8 @@ const appSettings = reactive({
 	nativeDecorations: false,
 	devMode: false,
 	featureFlags,
+	appearance,
+	hasPendingAppearanceEdit,
 	setBehaviorSyncAcrossDevices,
 	setFeaturesSyncAcrossDevices,
 	getFeatureFlag,
