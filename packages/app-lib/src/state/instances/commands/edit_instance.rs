@@ -82,6 +82,8 @@ pub struct InstanceLaunchOverridesPatch {
         with = "serde_with::rust::double_option"
     )]
     pub game_resolution: Option<Option<WindowSize>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub use_xwayland: Option<bool>,
     pub hooks: Option<Hooks>,
     pub sandbox: Option<SandboxOverrides>,
     pub visible_tabs: Option<InstanceTabVisibility>,
@@ -303,6 +305,9 @@ fn apply_launch_overrides_patch(
     }
     if let Some(game_resolution) = patch.game_resolution {
         overrides.game_resolution = game_resolution;
+    }
+    if let Some(use_xwayland) = patch.use_xwayland {
+        overrides.use_xwayland = use_xwayland;
     }
     if let Some(hooks) = patch.hooks {
         overrides.hooks = hooks;

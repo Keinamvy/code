@@ -30,6 +30,8 @@ pub struct InstanceLaunchOverrides {
     pub memory: Option<MemorySettings>,
     pub force_fullscreen: Option<bool>,
     pub game_resolution: Option<WindowSize>,
+    #[serde(default)]
+    pub use_xwayland: bool,
     pub hooks: Hooks,
     #[serde(default)]
     pub sandbox: SandboxOverrides,
@@ -47,6 +49,7 @@ impl InstanceLaunchOverrides {
             memory: None,
             force_fullscreen: None,
             game_resolution: None,
+            use_xwayland: false,
             hooks: Hooks {
                 pre_launch: None,
                 wrapper: None,
@@ -72,6 +75,8 @@ pub(crate) struct InstanceLaunchOverridesData {
     pub force_fullscreen: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub game_resolution: Option<WindowSize>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub use_xwayland: bool,
     #[serde(default)]
     pub hooks: Hooks,
     #[serde(default, skip_serializing_if = "SandboxOverrides::is_empty")]
@@ -93,6 +98,7 @@ impl InstanceLaunchOverridesData {
             memory: self.memory,
             force_fullscreen: self.force_fullscreen,
             game_resolution: self.game_resolution,
+            use_xwayland: self.use_xwayland,
             hooks: self.hooks,
             sandbox: self.sandbox,
             visible_tabs: self.visible_tabs,
@@ -109,6 +115,7 @@ impl From<&InstanceLaunchOverrides> for InstanceLaunchOverridesData {
             memory: overrides.memory,
             force_fullscreen: overrides.force_fullscreen,
             game_resolution: overrides.game_resolution,
+            use_xwayland: overrides.use_xwayland,
             hooks: overrides.hooks.clone(),
             sandbox: overrides.sandbox.clone(),
             visible_tabs: overrides.visible_tabs,

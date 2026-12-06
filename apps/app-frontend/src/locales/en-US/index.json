@@ -4520,6 +4520,12 @@
   "instance.settings.tabs.window.settings-heading": {
     "message": "Window settings"
   },
+  "instance.settings.tabs.window.use-xwayland": {
+    "message": "Use XWayland (legacy)"
+  },
+  "instance.settings.tabs.window.use-xwayland.description": {
+    "message": "Launch this instance through XWayland instead of native Wayland. Useful as a fallback for older Minecraft versions or mods that do not support Wayland."
+  },
   "instance.settings.tabs.window.width": {
     "message": "Width"
   },

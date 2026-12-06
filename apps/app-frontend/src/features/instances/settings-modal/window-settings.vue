@@ -1,15 +1,24 @@
 <script setup lang="ts">
 import { defineMessages, injectNotificationManager, Input, Toggle, useVIntl } from '@modrinth/ui'
-import { useQuery } from '@tanstack/vue-query'
-import { computed } from 'vue'
+import { useQuery, useQueryClient } from '@tanstack/vue-query'
+import { platform } from '@tauri-apps/plugin-os'
+import { computed, ref } from 'vue'
 
+import { edit } from '@/helpers/instance'
 import { appSettingsQueryOptions } from '@/helpers/settings.ts'
+import type { GameInstance } from '@/helpers/types'
+import { instanceKeys } from '@/pages/instance/query-options'
 
+import { injectInstanceSettings } from './instance-settings-context'
 import SettingsSourceHeader from './settings-source-header.vue'
 import { useSettingsSource } from './use-settings-source'
 
+const { instance } = injectInstanceSettings()
 const { handleError } = injectNotificationManager()
 const { formatMessage } = useVIntl()
+const queryClient = useQueryClient()
+const isLinux = platform() === 'linux'
+const savingXwayland = ref(false)
 
 const settingsQuery = useQuery(appSettingsQueryOptions())
 await settingsQuery.suspense().catch(handleError)
@@ -56,6 +65,58 @@ function saveResolution() {
 
 const width = debouncedField<number | undefined>(() => resolution.value[0], saveResolution)
 const height = debouncedField<number | undefined>(() => resolution.value[1], saveResolution)
+const useXwayland = computed(() => instance.value.use_xwayland ?? false)
+
+async function setUseXwayland(enabled: boolean) {
+	if (savingXwayland.value) return
+
+	const instanceId = instance.value.id
+	const detailKey = instanceKeys.detail(instanceId)
+	const listKey = instanceKeys.list()
+	const previousValue = instance.value.use_xwayland ?? false
+	const applyValue = (current: GameInstance): GameInstance => ({
+		...current,
+		use_xwayland: enabled,
+	})
+
+	savingXwayland.value = true
+	await Promise.all([
+		queryClient.cancelQueries({ queryKey: detailKey }),
+		queryClient.cancelQueries({ queryKey: listKey }),
+	])
+	queryClient.setQueryData<GameInstance>(detailKey, (current) =>
+		applyValue(current ?? instance.value),
+	)
+	queryClient.setQueryData<GameInstance[]>(listKey, (instances) =>
+		instances?.map((candidate) =>
+			candidate.id === instanceId ? applyValue(candidate) : candidate,
+		),
+	)
+
+	try {
+		await edit(instanceId, { use_xwayland: enabled })
+	} catch (error) {
+		const rollback = (current: GameInstance): GameInstance => ({
+			...current,
+			use_xwayland: previousValue,
+		})
+		queryClient.setQueryData<GameInstance>(detailKey, (current) =>
+			current ? rollback(current) : current,
+		)
+		queryClient.setQueryData<GameInstance[]>(listKey, (instances) =>
+			instances?.map((candidate) =>
+				candidate.id === instanceId ? rollback(candidate) : candidate,
+			),
+		)
+		handleError(error as Error)
+	} finally {
+		savingXwayland.value = false
+		await Promise.all([
+			queryClient.invalidateQueries({ queryKey: detailKey, exact: true }),
+			queryClient.invalidateQueries({ queryKey: listKey, exact: true }),
+		])
+	}
+}
 
 const messages = defineMessages({
 	settingsHeading: {
@@ -93,6 +154,15 @@ const messages = defineMessages({
 	enterHeight: {
 		id: 'instance.settings.tabs.window.height.enter',
 		defaultMessage: 'Enter height...',
+	},
+	useXwayland: {
+		id: 'instance.settings.tabs.window.use-xwayland',
+		defaultMessage: 'Use XWayland (legacy)',
+	},
+	useXwaylandDescription: {
+		id: 'instance.settings.tabs.window.use-xwayland.description',
+		defaultMessage:
+			'Launch this instance through XWayland instead of native Wayland. Useful as a fallback for older Minecraft versions or mods that do not support Wayland.',
 	},
 })
 </script>
@@ -173,6 +243,23 @@ const messages = defineMessages({
 					"
 				/>
 			</div>
+		</div>
+
+		<div v-if="isLinux" class="m3-settings-section flex items-center gap-4 justify-between">
+			<div class="flex flex-col gap-1">
+				<h2 class="m-0 text-lg font-semibold text-contrast">
+					{{ formatMessage(messages.useXwayland) }}
+				</h2>
+				<p class="m-0">
+					{{ formatMessage(messages.useXwaylandDescription) }}
+				</p>
+			</div>
+			<Toggle
+				id="use-xwayland"
+				:model-value="useXwayland"
+				:disabled="savingXwayland"
+				@update:model-value="setUseXwayland"
+			/>
 		</div>
 	</div>
 </template>

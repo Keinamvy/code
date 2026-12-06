@@ -48,6 +48,7 @@ export type GameInstance = {
 	memory?: MemorySettings
 	force_fullscreen?: boolean
 	game_resolution?: [number, number]
+	use_xwayland?: boolean
 	hooks: Hooks
 	sandbox: SandboxOverrides
 	visible_tabs: {
